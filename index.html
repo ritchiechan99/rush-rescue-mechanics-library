@@ -2491,7 +2491,8 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
     <h4>What this room follows</h4>
     <ul>
       <li><b>Crab:</b> tap to grip the nearest light or medium object, and tap again to set it down. Light is carried at full speed. Medium is dragged in any direction, more slowly.</li>
-      <li><b>Another droid:</b> can carry light objects, and can only push medium objects by walking into them.</li>
+      <li><b>Another droid:</b> can carry light objects, and cannot grip medium ones.</li>
+      <li><b>Pushing, for every droid, Crab included:</b> walking into a light or medium object pushes it, a light one at three quarters of walking speed and a medium one at half. What is pushed pushes what is behind it, and each further object in the line leaves only 30% of that speed, so two objects are slow and three barely move. A heavy or fixed object or a wall stops the whole line. <span class="tbd">The numbers are placeholders, the same as in the Squad run.</span></li>
       <li>The bar drains while holding and recharges after letting go. If it runs out, the object is dropped.</li>
       <li>Heavy and fixed objects cannot be gripped by either.</li>
       <li>Skills from the skill tree panel only change what Crab can do. They are candidates, not confirmed.</li>
@@ -3809,7 +3810,8 @@ window.CrabDroid=function(H){
   const HOOK={speed:520,cone:.42,turn:5};                 // the tow line's hook: how fast it flies (px/s), how close the aim has to be to an object to lock on (radians), how fast the keys turn the aim (radians/s)
   const TOSS={light:430,medium:250},STACK_SLOW=.85;       // throw speed by weight (px/s), speed kept for each extra object held
   const COL={light:"#F3D58A",medium:"#E9A15B",heavy:"#8C8F9C",fixed:"#4A4F5C"};
-  const tune={carry:10,drag:20,recharge:18,dragSpeed:55,tow:150}; // % of the bar per second (x3), % of full speed, pixels
+  const tune={carry:10,drag:20,recharge:18,dragSpeed:55,tow:150},
+        PUSH={light:.75,medium:.5,stack:.3};   // pushing by walking into an object: share of walking speed, and what is kept for each further object in the line // % of the bar per second (x3), % of full speed, pixels
   const sk=H.sk,say=H.say,keys=H.keys,io=H.io;let S=null,g=null;
   let gripAsk=false,tossAsk=false,aimHeld=false,abDrag=null,tossHeld=false,tbDrag=null;
   const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -4000,13 +4002,19 @@ window.CrabDroid=function(H){
         d[ax]=nd[ax];dragged.forEach((h,i)=>{h.o.x=next[i].x;h.o.y=next[i].y});continue;
       }
       if(pit(nb)||S.walls.some(w=>hit(nb,w))||(H.solid&&H.solid(nb)))continue;
-      const hitObj=S.objs.find(o=>!o.held&&hit(nb,o));
-      if(hitObj){ // every droid can push a medium object by walking into it, at half speed
-        const pk=hitObj.k==="medium"?.5:hitObj.k==="heavy"&&H.pushHeavy?H.pushHeavy:0;   // a host may let a droid push a heavy object, slowly
-        if(!pk)continue;
-        const po={x:hitObj.x,y:hitObj.y,w:hitObj.w,h:hitObj.h};po[ax]+=mv*pk;
-        if(blocked(po,hitObj))continue;
-        hitObj[ax]=po[ax];if(H.pushed)H.pushed(hitObj);const half={x:d.x,y:d.y};half[ax]+=mv*pk;
+      const hits=S.objs.filter(o=>!o.held&&hit(nb,o));
+      if(hits.length){
+        // every droid pushes a light or medium object by walking into it. What is pushed pushes what is behind it,
+        // and each further object in the line leaves only PUSH.stack of the speed. A heavy or fixed object or a wall stops it all
+        const set=hits.slice();let ok=true;
+        for(let i=0;i<set.length&&ok;i++){const o=set[i],pk=PUSH[o.k]||(o.k==="heavy"&&H.pushHeavy)||0;if(!pk){ok=false;break}
+          const pq={x:o.x,y:o.y,w:o.w,h:o.h};pq[ax]+=mv;S.objs.forEach(p=>{if(set.indexOf(p)<0&&!p.held&&hit(pq,p))set.push(p)})}
+        if(!ok)continue;
+        const kk=Math.min.apply(null,set.map(o=>PUSH[o.k]||H.pushHeavy))*Math.max(.04,Math.pow(PUSH.stack,set.length-1));
+        const next=set.map(o=>{const q={x:o.x,y:o.y,w:o.w,h:o.h};q[ax]+=mv*kk;return q});
+        if(next.some(q=>S.walls.some(w=>hit(q,w))||!!(H.solid&&H.solid(q))))continue;
+        set.forEach((o,i)=>{o[ax]=next[i][ax];if(H.pushed)H.pushed(o)});S.pushN=set.length;
+        const half={x:d.x,y:d.y};half[ax]+=mv*kk;
         if(!blocked(box(half))&&!pit(box(half)))d[ax]=half[ax];
         continue;
       }
@@ -4171,7 +4179,7 @@ window.CrabDroid=function(H){
   new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}}).observe(cv);
 
   /* controls around the room */
-  function reset(){S=fresh();say(ROOMS[room].say+" "+(mode==="crab"?"Crab: press Grip to grip, and press it again to let go. Light objects are carried and medium objects are dragged.":"Another droid: it can carry light objects, and has to push medium ones by walking into them."));draw()}
+  function reset(){S=fresh();say(ROOMS[room].say+" "+(mode==="crab"?"Crab: press Grip to grip, and press it again to let go. Light objects are carried and medium objects are dragged. Walking into one pushes it.":"Another droid: it can carry light objects, and pushes light and medium ones by walking into them."));draw()}
   /* a skill was switched on or off in the panel: let go of everything, so the room is never left half in a skill */
   function onSkill(k,on){
     if(!S)return;C.use(S);C.release();
