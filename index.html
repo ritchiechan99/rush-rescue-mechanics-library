@@ -898,6 +898,10 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 
 /* The mobile HUD over each playable lo-fi. Sizes are in --u, which is 1px when the room is 844px wide */
 .cp-stage{container-type:inline-size}
+/* The whole playable (room and button bar) always fits the height of the window: the stage is only as wide as that allows.
+   --ar is the room's width / height, set from its canvas. 204px is the bar, 66px the page header and a little air */
+.cp-stage.hud-fit{max-width:max(300px,calc((100vh - 66px - 204px) * var(--ar,1.65)));scroll-margin-top:58px}
+@supports (height:100dvh){.cp-stage.hud-fit{max-width:max(300px,calc((100dvh - 66px - 204px) * var(--ar,1.65)))}}
 /* It sits in a bar under the room at every width: these rooms are one fixed screen, so a HUD laid over them would hide the corners */
 .hud{position:relative;height:calc(var(--u)*204);background:#22302B;line-height:1.05;--u:min(1px,calc(100cqw / 480));font-family:var(--fb,system-ui,sans-serif)}
 .hud .hud-stick{position:absolute;left:calc(var(--u)*14);bottom:calc(var(--u)*20);width:calc(var(--u)*114);height:calc(var(--u)*114);border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.5);box-sizing:border-box;touch-action:none;cursor:grab}
@@ -6651,6 +6655,7 @@ window.protoHud=function(rootId,cfg){
     let b=el(cfg[k]);if(!b&&label)b=stand(label,key,why);if(!b)return;if(b.parentNode)olds.add(b.parentNode);b.classList.add("hud-btn",c);hud.appendChild(b)});
   olds.forEach(o=>{if(o&&o!==hud)o.classList.add("hud-off")});   // the bar the buttons came from
   stage.appendChild(hud);
+  const cv=stage.querySelector("canvas");if(cv&&cv.height){stage.style.setProperty("--ar",(cv.width/cv.height).toFixed(4));stage.classList.add("hud-fit")}
   // the ability bar, as a ring around slot A
   const bar=el(cfg.bar),a=el(cfg.slots[0]);
   if(bar&&a)setInterval(()=>{if(stage.offsetParent)a.style.setProperty("--bar",parseFloat(bar.style.width)||0)},120);
