@@ -7046,7 +7046,8 @@ window.protoHud=function(rootId,cfg){
     view.addEventListener("wheel",e=>{if(onUi(e))return;e.preventDefault();const p=at(e);zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018)),p[0],p[1])},{passive:false});
     /* drag to pan, two fingers to pinch. A press that does not move is a click on whatever is under it */
     const pts=new Map();let moved=0,pinch=0,dragging=false;
-    view.addEventListener("pointerdown",e=>{if(e.button>0||onUi(e))return;pts.set(e.pointerId,at(e));moved=0;
+    let lastType="mouse";
+    view.addEventListener("pointerdown",e=>{lastType=e.pointerType||"mouse";if(e.button>0||onUi(e))return;pts.set(e.pointerId,at(e));moved=0;
       if(pts.size===2){const a=[...pts.values()];pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
     view.addEventListener("pointermove",e=>{const p=pts.get(e.pointerId);if(!p){hover(e);return}const n=at(e);
       if(pts.size===1){const dx=n[0]-p[0],dy=n[1]-p[1];moved+=Math.abs(dx)+Math.abs(dy);
@@ -7075,11 +7076,15 @@ window.protoHud=function(rootId,cfg){
     function hover(e){if(dragging||pinned||e.pointerType==="touch")return;const t=!onUi(e)&&e.target.closest&&e.target.closest(".mv-spot");
       if(t){const p=at(e);show(t,p[0],p[1])}else tip.hidden=true}
     view.addEventListener("pointerleave",()=>{if(!pinned)tip.hidden=true});
+    /* a tap or click on the bare map lets go of a held card */
+    view.addEventListener("click",e=>{if(pinned&&!onUi(e)&&!(e.target.closest&&e.target.closest(".mv-spot"))&&moved<=4)hide()});
     const spotAt=sp=>{const b=sp.getBoundingClientRect(),vb=view.getBoundingClientRect();return [b.left-vb.left+b.width/2,b.top-vb.top+b.height/2]};
     inner.querySelectorAll(".mv-spot").forEach(sp=>{
       /* a click zooms to the thing and pins its card beside where it lands */
       sp.addEventListener("click",()=>{if(dragging||moved>4)return;if(pinned===sp){hide();return}hide();focus([sp]);
-        const cx=tx+(parseFloat(sp.style.left)+parseFloat(sp.style.width)/2)/100*base*s,cy=ty+(parseFloat(sp.style.top)+parseFloat(sp.style.height)/2)/100*base/AR*s;show(sp,cx+parseFloat(sp.style.width)/200*base*s,cy);pinned=sp});
+        const cx=tx+(parseFloat(sp.style.left)+parseFloat(sp.style.width)/2)/100*base*s,cy=ty+(parseFloat(sp.style.top)+parseFloat(sp.style.height)/2)/100*base/AR*s;show(sp,cx+parseFloat(sp.style.width)/200*base*s,cy);
+        /* with a mouse the card is not held: the next move of the pointer shows whatever is under it. A tap holds it until the next tap */
+        if(lastType!=="mouse")pinned=sp});
       sp.addEventListener("focus",()=>{if(sp.matches(":focus-visible")){const p=spotAt(sp);show(sp,p[0],p[1])}});
       sp.addEventListener("blur",()=>{if(pinned!==sp)tip.hidden=true})});
     /* the legend: picking a name lights up every spot of that name, dims the rest and says what it is */
