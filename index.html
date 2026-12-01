@@ -2463,7 +2463,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
     </div>
   </div>
   <div class="cp-stage">
-    <canvas id="cpCanvas" width="760" height="460" tabindex="0" role="img" aria-label="Test room. Crab starts on the left. A doorway in the middle wall is blocked by a chair, a bench and a fire extinguisher. A survivor waits on the right."></canvas>
+    <canvas id="cpCanvas" width="760" height="460" tabindex="0" role="img" aria-label="Test room. Crab starts on the left. A doorway in the middle wall is blocked by a chair, a bench, a fire extinguisher, two crates and two boxes. A survivor waits on the right."></canvas>
     <div class="cp-btns">
       <button type="button" class="cp-grip cp-toss" id="cpAim" hidden>Hold: aim line</button>
       <button type="button" class="cp-grip cp-toss" id="cpToss" hidden>Hold: aim toss</button>
@@ -4095,6 +4095,7 @@ window.CrabDroid=function(H){
     door:{say:"Clear the doorway and reach the survivor.",at:[110,230],goal:[640,230],need:0,pits:[],
       walls:[{x:372,y:14,w:22,h:156},{x:372,y:290,w:22,h:156}],
       objs:()=>[o("Chair","medium",356,180,40,40),o("Bench","medium",330,232,84,30),o("Fire extinguisher","light",300,192,22,22),
+            o("Crate","medium",400,180,40,40),o("Box","light",296,236,28,28),o("Crate","medium",336,265,74,23),o("Box","light",420,246,28,40),
             o("Chair","medium",200,330,40,40),o("Long table","heavy",470,70,120,44),o("Hawker stall","fixed",470,350,130,60),
             o("Tool box","light",150,90,22,22),o("First aid bag","light",120,330,22,22)]},
     reach:{say:"The survivor needs the first aid bag, which lies across the broken floor. The long way round is at the bottom.",at:[110,110],goal:[120,350],need:1,pits:[PIT],walls:[],
