@@ -86,7 +86,8 @@ svg.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .btns .fail{color:var(--accent);border-color:var(--accent)}
 .act{width:100%;background:var(--ink);color:#fff}
 .act.ghostb{background:var(--panel);color:var(--ink);margin-bottom:6px}
-.side-panel{width:250px;flex:none;display:flex;flex-direction:column;gap:8px;min-height:0}
+.side-panel{width:250px;flex:none;display:flex;flex-direction:column;gap:8px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:2px}
+.side-panel>*{flex:none}
 @media (max-width:1020px){.side-panel{display:none}}
 .card{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:10px 12px}
 .card h2{margin:0 0 6px;font-size:14px}
@@ -903,7 +904,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .cp-stage.hud-fit{max-width:max(300px,calc((100vh - 66px - 204px) * var(--ar,1.65)));scroll-margin-top:58px}
 @supports (height:100dvh){.cp-stage.hud-fit{max-width:max(300px,calc((100dvh - 66px - 204px) * var(--ar,1.65)))}}
 /* It sits in a bar under the room at every width: these rooms are one fixed screen, so a HUD laid over them would hide the corners */
-.hud{position:relative;height:calc(var(--u)*204);background:#22302B;line-height:1.05;--u:min(1px,calc(100cqw / 480));font-family:var(--fb,system-ui,sans-serif)}
+.cp-stage>.hud{position:relative;height:calc(var(--u)*204);background:#22302B;line-height:1.05;--u:min(1px,calc(100cqw / 480));font-family:var(--fb,system-ui,sans-serif)}
 .hud .hud-stick{position:absolute;left:calc(var(--u)*14);bottom:calc(var(--u)*20);width:calc(var(--u)*114);height:calc(var(--u)*114);border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.5);box-sizing:border-box;touch-action:none;cursor:grab}
 .hud .hud-stick.on{border-color:#fff}
 .hud .hud-stick i{transition:transform .07s ease-out;position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:#141A17;border:2px solid rgba(255,255,255,.55);box-sizing:border-box;pointer-events:none}
