@@ -992,15 +992,21 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .mv-note{margin:10px 0 0;border-top:2px dashed rgba(34,48,43,.18);padding-top:7px}
 .mv-about{margin:2px 0 9px;background:#22302B;color:#F4F1E6;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.42}
 .mv-about[hidden]{display:none}
-.mv-group{margin-bottom:8px}
-.mv-key-h{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5B6A63;margin-bottom:4px}
-.mv-key{display:flex;flex-wrap:wrap;gap:5px}
-.mv-key button{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;font-weight:700;border:2px solid rgba(34,48,43,.25);background:#fff;color:#22302B;border-radius:999px;padding:2px 9px 2px 5px;cursor:pointer}
+/* the legend's list: one thing a row, its colour, its name, how many of it at the right; groups under a ruled heading */
+.mv-group{margin-bottom:10px}
+.mv-key-h{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5B6A63;margin-bottom:2px}
+.mv-key-h::after{content:"";flex:1;height:2px;background:rgba(34,48,43,.12);border-radius:2px}
+.mv-key{display:flex;flex-direction:column;gap:1px}
+.mv-key button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:12.5px;font-weight:700;border:0;background:none;color:#22302B;border-radius:7px;padding:4px 7px;cursor:pointer;min-height:26px}
 .mv-key button i{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(0,0,0,.45);flex:none}
-.mv-key button b{font-size:10.5px;background:rgba(0,0,0,.09);border-radius:999px;padding:0 5px;font-variant-numeric:tabular-nums}
-.mv-key button:hover{border-color:#22302B}
-.mv-key button[aria-pressed="true"]{background:#22302B;color:#fff;border-color:#22302B}
-.mv-key button[aria-pressed="true"] b{background:rgba(255,255,255,.22)}
+.mv-key button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-key button b{font-size:11px;font-weight:700;color:#5B6A63;font-variant-numeric:tabular-nums;flex:none}
+.mv-key button b::before{content:"×"}
+.mv-key button:hover{background:rgba(34,48,43,.08)}
+.mv-key button:focus-visible{outline:2px solid #22302B;outline-offset:-2px}
+.mv-key button[aria-pressed="true"]{background:#22302B;color:#fff}
+.mv-key button[aria-pressed="true"] b{color:rgba(255,255,255,.75)}
+.mv-key button[aria-pressed="true"] i{border-color:rgba(255,255,255,.7)}
 .mv-tip{position:absolute;z-index:3;max-width:min(330px,80%);background:#fff;color:#22302B;border:2px solid #22302B;border-radius:12px;padding:8px 11px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none}
 .mv-tip[hidden]{display:none}
 /* a card: head, coloured tags for weight and function, what the player can do, what it is. Used by the hover card and the legend */
