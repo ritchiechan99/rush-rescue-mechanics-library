@@ -1450,6 +1450,17 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
   .hbtn:hover,.act:hover,.btns button:hover,.rot-btn:hover,.hbtn:active,.act:active,.btns button:active,.rot-btn:active,.prep .chip:hover,.prep .chip .r:hover,.totop:active,.fgr:active{transform:none!important}
 }
 
+/* green lit pages: a green dot that glows */
+.navb.lit{flex-direction:row!important;align-items:center;justify-content:space-between;gap:8px}
+.litdot{--c:61,220,132;flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 0 2px rgba(var(--c),.25),0 0 8px 2px rgba(var(--c),.8);animation:litglow 2.2s ease-in-out infinite}
+.litdot.s-wip{--c:245,196,40}
+.litdot.s-no{--c:235,72,60}
+@keyframes litglow{0%,100%{box-shadow:0 0 0 2px rgba(var(--c),.25),0 0 6px 1px rgba(var(--c),.6)}50%{box-shadow:0 0 0 3px rgba(var(--c),.18),0 0 14px 5px rgba(var(--c),.95)}}
+.litkey{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;font-weight:700;color:#5B6A63;margin:0 2px 2px}
+.litkey span{display:inline-flex;align-items:center;gap:5px}
+.litkey .litdot{width:7px;height:7px;animation:none;box-shadow:0 0 5px 1px rgba(var(--c),.7)}
+@media (max-width:900px){.litkey{display:none}}
+@media (prefers-reduced-motion:reduce){.litdot{animation:none}}
 /* the menu's search box and its list of entries inside the pages */
 .libsearch{position:relative;margin:2px 0 4px}
 .libsearch input{width:100%;box-sizing:border-box;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--bg,#F4F1E6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B6A63' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 10px 50%;border:1.5px solid var(--line,#CFDDD3);border-radius:999px;padding:8px 30px 8px 32px;outline:none;transition:border-color .2s,box-shadow .2s}
@@ -1477,43 +1488,44 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
       <input type="search" id="libQ" placeholder="Search" aria-label="Search the library: pages and what is in them" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd>
       <div class="libres" id="libRes" hidden></div>
     </div>
+    <div class="litkey" aria-label="What the dots mean"><span><i class="litdot s-go"></i>Green lit</span><span><i class="litdot s-wip"></i>In progress</span><span><i class="litdot s-no"></i>Not confirmed</span></div>
     <button type="button" class="navg" data-g="lofi" aria-expanded="true" aria-controls="navg-lofi"><span>Playable lo-fi</span><i class="chev" aria-hidden="true"></i></button>
     <div class="navgrp" id="navg-lofi" data-g="lofi"><div class="navin">
-      <button type="button" class="navb" data-view="overall">Overall game lo-fi</button>
-      <button type="button" class="navb" data-view="medkit">Medkit</button>
-      <button type="button" class="navb" data-view="campaign">Campaign</button>
-      <button type="button" class="navb" data-view="shop">Shop</button>
-      <button type="button" class="navb" data-view="checkpoint">Check Point</button>
-      <button type="button" class="navb" data-view="apocalypse">Apocalypse Mode</button>
+      <button type="button" class="navb lit" data-view="overall" title="Not confirmed">Overall game lo-fi<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="medkit" title="Green lit">Medkit<i class="litdot s-go" role="img" aria-label="Green lit"></i></button>
+      <button type="button" class="navb lit" data-view="campaign" title="Green lit">Campaign<i class="litdot s-go" role="img" aria-label="Green lit"></i></button>
+      <button type="button" class="navb lit" data-view="shop" title="Green lit">Shop<i class="litdot s-go" role="img" aria-label="Green lit"></i></button>
+      <button type="button" class="navb lit" data-view="checkpoint" title="Green lit">Check Point<i class="litdot s-go" role="img" aria-label="Green lit"></i></button>
+      <button type="button" class="navb lit" data-view="apocalypse" title="Not confirmed">Apocalypse Mode<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
     </div></div>
     <button type="button" class="navg" data-g="map" aria-expanded="true" aria-controls="navg-map"><span>On the map</span><i class="chev" aria-hidden="true"></i></button>
     <div class="navgrp" id="navg-map" data-g="map"><div class="navin">
-      <button type="button" class="navb" data-view="cat-hazards">Hazards</button>
-      <button type="button" class="navb" data-view="cat-items">Items</button>
-      <button type="button" class="navb" data-view="cat-npcs">NPCs</button>
-      <button type="button" class="navb" data-view="cat-obstacles">Obstacles</button>
-      <button type="button" class="navb" data-view="cat-victims">Victims</button>
+      <button type="button" class="navb lit" data-view="cat-hazards" title="Not confirmed">Hazards<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="cat-items" title="Not confirmed">Items<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="cat-npcs" title="Not confirmed">NPCs<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="cat-obstacles" title="Not confirmed">Obstacles<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="cat-victims" title="Not confirmed">Victims<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
     </div></div>
     <button type="button" class="navg" data-g="mis" aria-expanded="true" aria-controls="navg-mis"><span>Missions</span><i class="chev" aria-hidden="true"></i></button>
     <div class="navgrp" id="navg-mis" data-g="mis"><div class="navin">
-      <button type="button" class="navb" data-view="levels">Levels</button>
-      <button type="button" class="navb" data-view="cat-missions">Mission types</button>
-      <button type="button" class="navb" data-view="cat-environments">Environments</button>
-      <button type="button" class="navb" data-view="cat-survey">Personality test – Work in progress</button>
+      <button type="button" class="navb lit" data-view="levels" title="Not confirmed">Levels<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="cat-missions" title="Not confirmed">Mission types<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="cat-environments" title="Not confirmed">Environments<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="cat-survey" title="In progress">Personality test – Work in progress<i class="litdot s-wip" role="img" aria-label="In progress"></i></button>
     </div></div>
     <button type="button" class="navg" data-g="squad" aria-expanded="true" aria-controls="navg-squad"><span>Squad</span><i class="chev" aria-hidden="true"></i></button>
     <div class="navgrp" id="navg-squad" data-g="squad"><div class="navin">
-      <button type="button" class="navb" data-view="cat-boons">Boons</button>
-      <button type="button" class="navb" data-view="cat-droids">Droids</button>
-      <button type="button" class="navb" data-view="cat-cosmetics">Cosmetics</button>
+      <button type="button" class="navb lit" data-view="cat-boons" title="Not confirmed">Boons<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="cat-droids" title="Not confirmed">Droids<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="cat-cosmetics" title="Not confirmed">Cosmetics<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
     </div></div>
     <button type="button" class="navg" data-g="lore" aria-expanded="true" aria-controls="navg-lore"><span>Lore</span><i class="chev" aria-hidden="true"></i></button>
     <div class="navgrp" id="navg-lore" data-g="lore"><div class="navin">
-      <button type="button" class="navb" data-view="lore-world">World building</button>
-      <button type="button" class="navb" data-view="lore-campaign">Campaign narration</button>
-      <button type="button" class="navb" data-view="lore-missions">Story by mission</button>
-      <button type="button" class="navb" data-view="lore-present">Presenting the lore</button>
-      <button type="button" class="navb" data-view="cat-art">Concept art</button>
+      <button type="button" class="navb lit" data-view="lore-world" title="Not confirmed">World building<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="lore-campaign" title="Not confirmed">Campaign narration<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="lore-missions" title="Not confirmed">Story by mission<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="lore-present" title="Not confirmed">Presenting the lore<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit" data-view="cat-art" title="Not confirmed">Concept art<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
     </div></div>
     <button type="button" class="navg" data-g="rules" aria-expanded="true" aria-controls="navg-rules"><span>Rules only</span><i class="chev" aria-hidden="true"></i></button>
     <div class="navgrp" id="navg-rules" data-g="rules"><div class="navin">
