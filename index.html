@@ -519,42 +519,37 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 /* the three stages of helping a victim: who enters where, then a row of cards with arrows */
 .fl-wrap{margin:10px 0 18px;max-width:900px}
 /* each kind of victim and its steps */
-.fp{list-style:none;margin:6px 0 20px;padding:0;max-width:900px;display:flex;flex-direction:column;gap:8px}
-.fp li{border:1.5px solid rgba(34,48,43,.18);border-radius:12px;background:#fff}
+.fp,.doc ul.fp{list-style:none;margin:10px 0 28px;padding:0;max-width:960px;display:flex;flex-direction:column;gap:14px}
+.fp li{border:1.5px solid rgba(34,48,43,.18);border-radius:14px;background:#fff;container-type:inline-size}
 .fp li:has(details[open]){border-color:#22302B}
-.fp summary{display:grid;grid-template-columns:150px 1fr auto;gap:4px 14px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none;border-radius:12px}
+.fp summary{display:grid;grid-template-columns:180px minmax(0,1fr);gap:12px 28px;align-items:center;padding:18px 22px;cursor:pointer;list-style:none;border-radius:14px}
 .fp summary::-webkit-details-marker{display:none}
 .fp summary:hover{background:#F6F8F6}
 .fp summary:focus-visible{outline:3px solid #2F6FB3;outline-offset:2px}
-.fp-open{grid-column:3;grid-row:1;font-size:12px;font-weight:800;border:2px solid #22302B;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.fp-open::before{content:"▶";display:inline-block;margin-right:5px;transition:transform .28s ease}
+.fp-open{grid-column:1;grid-row:2;justify-self:start;align-self:start;font-size:12.5px;font-weight:800;border:2px solid #22302B;border-radius:999px;padding:5px 13px;white-space:nowrap}
+.fp-open::before{content:"▶";display:inline-block;margin-right:6px;transition:transform .28s ease}
 .fp-open{transition:background .25s,color .25s}
 details[open]>summary .fp-open{background:#22302B;color:#fff}
 details[open]:not(.closing)>summary .fp-open::before{transform:rotate(90deg)}
 details.closing>summary .fp-open{background:none;color:inherit}
 .fp-play{overflow:hidden}
-.fp-play{padding:0 12px 12px}
-.fp-hint{margin:0 0 6px;font-size:13.5px}
+.fp-play{padding:4px 22px 20px}
+.fp-hint{margin:0 0 10px;font-size:14px;line-height:1.55}
 .fp-play .amp{margin:0;max-width:none}
 .fp-play .amp-top{display:none}
-.fp-who b{display:block;font-size:15px}
-.fp-who span{font-size:12.5px;color:#5B6A63}
-.fp-path{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
-.fp-s{font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 11px;color:#fff}
-.fp-s i{font-style:normal;font-weight:600;opacity:.8;font-size:11.5px}
-.vdot{width:9px;height:9px;border-radius:50%;flex:none;margin-right:8px;display:inline-block;vertical-align:1px}
-.vdot.v-ref{background:#22302B;border-radius:2px;transform:rotate(45deg) scale(.85)}.vdot.v-all{background:none;border:2px solid #22302B}
-.vdot.v-calm{background:#C8372D}.vdot.v-diag{background:#2F6FB3}.vdot.v-treat{background:#2E7D57}
-.lvb .vdot{align-self:center;margin-right:-2px}.lvg.lrg{display:flex;align-items:center}
-.vdot.lr-t,.vstep.lr-t{background:#4A5560}.vdot.lr-1,.vstep.lr-1{background:#2F6FB3}.vdot.lr-2,.vstep.lr-2{background:#7A5BD0}
-.vdot.lr-3,.vstep.lr-3{background:#D9771F}.vdot.lr-4,.vstep.lr-4{background:#C8456E}.vdot.lr-b{background:#1F9A9A;border-radius:2px;transform:rotate(45deg) scale(.85)}
-.vstep{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;color:#fff;font-size:10.5px;font-weight:900;margin-right:6px;letter-spacing:0}
-.vstep.v-calm{background:#C8372D}.vstep.v-diag{background:#2F6FB3}.vstep.v-treat{background:#2E7D57}
-.lvg:has(.vstep){display:flex;align-items:center}
+.fp-who b{display:block;font-size:16.5px;margin-bottom:4px}
+.fp-who span{display:block;font-size:13.5px;line-height:1.45;color:#5B6A63}
+.fp-path{grid-column:2;grid-row:1/3;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;min-width:0}
+.fp-s{display:flex;flex-direction:column;justify-content:center;flex:1 1 0;min-width:0;max-width:170px;min-height:52px;box-sizing:border-box;border-radius:12px;padding:6px 14px;color:#fff;line-height:1.25}
+.fp-s b{font-size:13.5px;font-weight:800}
+.fp-s i{font-style:normal;font-weight:600;opacity:.85;font-size:11.5px;margin-top:2px}
+.fp-skip{background:none;color:#8A968F;border:1.5px dashed rgba(34,48,43,.28)}
+.fp-skip i{opacity:1}
 .fp-catch{background:#7A4FB0}.fp-calm{background:#C8372D}.fp-diagnose{background:#2F6FB3}.fp-treat{background:#2E7D57}
-.fp-arrow{font-weight:800;color:#5B6A63}
-.fp-note{grid-column:2/4;margin:2px 0 0;font-size:12.5px;color:#5B6A63}
-@media (max-width:640px){.fp summary{grid-template-columns:1fr auto}.fp-who{grid-column:1}.fp-open{grid-column:2}.fp-path,.fp-note{grid-column:1/3}}
+.fp-arrow{font-weight:800;font-size:15px;color:#5B6A63;flex:none}.fp-arrow-skip{opacity:.35}
+.fp-note{grid-column:2;margin:0;font-size:13.5px;line-height:1.5;color:#5B6A63;max-width:560px}
+@container (max-width:700px){.fp summary{grid-template-columns:1fr auto;padding:16px 18px}.fp-who{grid-column:1;grid-row:1}.fp-open{grid-column:2;grid-row:1;align-self:center}.fp-path{grid-column:1/3;grid-row:2;gap:8px}.fp-note{grid-column:1/3}.fp-s{max-width:none;padding:6px 12px;min-height:56px}}
+@container (max-width:460px){.fp-path{gap:6px}.fp-s{padding:6px 10px}.fp-s b{font-size:12.5px}.fp-arrow{display:none}}
 /* what can go wrong */
 .fw{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;max-width:900px;margin:6px 0 18px}
 .fw-c{border-left:5px solid #E9A15B;background:#FFF8EE;border-radius:10px;padding:10px 12px}
@@ -2308,7 +2303,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
           <div class="lvwrap" data-prefix="victim"><nav class="lvdir" aria-label="Victim directory"><button type="button" class="lvb" data-lv="all" aria-current="true"><b>All victims</b><span>Overview</span></button><div class="lvg">How it works</div><button type="button" class="lvb" data-lv="flow"><i class="vdot v-ref"></i><b>Minigame flow</b><span>Start here</span></button><button type="button" class="lvb" data-lv="meter"><i class="vdot v-ref"></i><b>Agitation meter</b></button><button type="button" class="lvb" data-lv="trap"><i class="vdot v-ref"></i><b>Victims as a trap</b></button><div class="lvg">Minigames in the build</div><button type="button" class="lvb" data-lv="minigames"><i class="vdot v-all"></i><b>All minigames</b><span>Watch all 9</span></button><div class="lvg"><span class="vstep v-calm">1</span>Calm down</div><button type="button" class="lvb" data-lv="calm"><i class="vdot v-calm"></i><b>Calm Breathing</b></button><button type="button" class="lvb" data-lv="cpr"><i class="vdot v-calm"></i><b>Chest Compressions</b></button><div class="lvg"><span class="vstep v-diag">2</span>Find the problem</div><button type="button" class="lvb" data-lv="xray"><i class="vdot v-diag"></i><b>X-ray</b></button><button type="button" class="lvb" data-lv="stethoscope"><i class="vdot v-diag"></i><b>Stethoscope</b></button><button type="button" class="lvb" data-lv="dialogue"><i class="vdot v-diag"></i><b>Dialogue</b></button><div class="lvg"><span class="vstep v-treat">3</span>Treat</div><button type="button" class="lvb" data-lv="pressure"><i class="vdot v-treat"></i><b>Pressure on Wound</b></button><button type="button" class="lvb" data-lv="heimlich"><i class="vdot v-treat"></i><b>Heimlich Maneuver</b></button><button type="button" class="lvb" data-lv="stabilize"><i class="vdot v-treat"></i><b>Head Stabilization</b></button><button type="button" class="lvb" data-lv="splint"><i class="vdot v-treat"></i><b>Makeshift Splint</b></button></nav><div class="lvmain"><section class="lvpanel on" data-lv="all"><header class="lvhead"><h2>All victims</h2></header><p class="lead">Victims are the people the droids rescue, also called survivors. A victim is normal, agitated or unconscious, and helping one takes up to three short minigames: calm them down, find the problem, then treat it.</p>
           <div class="fl-wrap"><ol class="fl"><li class="fl-step fl-calm"><span class="fl-n">Step 1 · Only when needed</span><b>Calm down</b><p>Settle an upset victim. If they are unconscious, revive them instead.</p><span class="fl-games"><a href="#victim-calm">Calm Breathing <i>if upset</i></a><a href="#victim-cpr">Chest Compressions <i>if unconscious</i></a></span></li><li class="fl-step fl-diagnose"><span class="fl-n">Step 2 · Every victim</span><b>Find the problem</b><p>Work out what is wrong.</p><span class="fl-games"><a href="#victim-xray">X-ray</a><a href="#victim-stethoscope">Stethoscope</a><a href="#victim-dialogue">Dialogue</a></span></li><li class="fl-step fl-treat"><span class="fl-n">Step 3 · Every victim</span><b>Treat</b><p>Fix what you found.</p><span class="fl-games"><a href="#victim-pressure">Pressure on Wound</a><a href="#victim-heimlich">Heimlich Maneuver</a><a href="#victim-stabilize">Head Stabilization</a><a href="#victim-splint">Makeshift Splint</a></span></li></ol></div>
           <h3 class="dsub">Which steps does each victim need?</h3>
-          <ul class="fp"><li><details class="fp-d"><summary><div class="fp-who"><b>Normal</b><span>Awake and calm.</span></div><div class="fp-path"><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Walk to the victim and hold Interact: first the diagnosis, then the treatment.</p>
+          <ul class="fp"><li><details class="fp-d"><summary><div class="fp-who"><b>Normal</b><span>Awake and calm.</span></div><div class="fp-path"><span class="fp-s fp-skip"><b>No calming</b><i>Already calm</i></span><span class="fp-arrow fp-arrow-skip" aria-hidden="true">→</span><span class="fp-s fp-diagnose"><b>Find the problem</b></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-treat"><b>Treat</b></span></div><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Walk to the victim and hold Interact: first the diagnosis, then the treatment.</p>
 <div class="amp" data-start="calm">
   <div class="amp-top">
     <h3>Try it</h3>
@@ -2330,7 +2325,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
-</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Agitated</b><span>Upset and won’t keep still.</span></div><div class="fp-path"><span class="fp-s fp-calm">Calm down <i>· Calm Breathing</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><p class="fp-note">Red’s aura calms them with no minigame.</p><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Hold Interact next to them to calm them, then keep holding to diagnose and treat. Switch to Red and turn the aura on to calm them with no minigame. More on the <a href="#victim-meter">Agitation meter</a> page.</p>
+</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Agitated</b><span>Upset and won’t keep still.</span></div><div class="fp-path"><span class="fp-s fp-calm"><b>Calm down</b><i>Calm Breathing</i></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-diagnose"><b>Find the problem</b></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-treat"><b>Treat</b></span></div><p class="fp-note">Red’s aura calms them with no minigame.</p><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Hold Interact next to them to calm them, then keep holding to diagnose and treat. Switch to Red and turn the aura on to calm them with no minigame. More on the <a href="#victim-meter">Agitation meter</a> page.</p>
 <div class="amp" data-start="agitated">
   <div class="amp-top">
     <h3>Try it</h3>
@@ -2352,7 +2347,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
-</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Super agitated</b><span>Panicking, running into things. Rare.</span></div><div class="fp-path"><span class="fp-s fp-calm">Calm down, keeping up <i>· Calm Breathing</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><p class="fp-note">Not calmed in time, they hurt themselves until they pass out. Then they are unconscious and need reviving.</p><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">They run and get hurt each time they hit something. Hold Interact and stay inside the dashed ring around them, moving with them, until they calm down; then diagnose and treat. Red’s aura slows them down a lot and slowly heals them. More on the <a href="#victim-meter">Agitation meter</a> page.</p>
+</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Super agitated</b><span>Panicking, running into things. Rare.</span></div><div class="fp-path"><span class="fp-s fp-calm"><b>Calm down, keeping up</b><i>Calm Breathing</i></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-diagnose"><b>Find the problem</b></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-treat"><b>Treat</b></span></div><p class="fp-note">Not calmed in time, they hurt themselves until they pass out. Then they are unconscious and need reviving.</p><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">They run and get hurt each time they hit something. Hold Interact and stay inside the dashed ring around them, moving with them, until they calm down; then diagnose and treat. Red’s aura slows them down a lot and slowly heals them. More on the <a href="#victim-meter">Agitation meter</a> page.</p>
 <div class="amp" data-start="super">
   <div class="amp-top">
     <h3>Try it</h3>
@@ -2374,7 +2369,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
-</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Unconscious</b><span>Not responding. Rare.</span></div><div class="fp-path"><span class="fp-s fp-calm">Revive <i>· Chest Compressions</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Hold Interact next to them for CPR. Each attempt is a draw from a bag of 50 marbles, 3 of them good, so it may take a few tries. Then keep holding to diagnose and treat.</p>
+</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Unconscious</b><span>Not responding. Rare.</span></div><div class="fp-path"><span class="fp-s fp-calm"><b>Revive</b><i>Chest Compressions</i></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-diagnose"><b>Find the problem</b></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-treat"><b>Treat</b></span></div><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Hold Interact next to them for CPR. Each attempt is a draw from a bag of 50 marbles, 3 of them good, so it may take a few tries. Then keep holding to diagnose and treat.</p>
 <div class="amp" data-start="unc">
   <div class="amp-top">
     <h3>Try it</h3>
@@ -2402,7 +2397,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
           <p>The conditions a victim can have and the treatment minigames are on the <a href="#diagnosis">Diagnosis and treatment</a> page.</p></section><section class="lvpanel" data-lv="flow"><header class="lvhead"><h2>Minigame flow</h2><p class="lvchips"><span class="lvchip">Reference</span><span class="lvchip">Stated 2 Dec 2026</span></p></header><div class="lvpane on" data-t="main"><p class="lead">When a droid reaches a victim, the player helps them in up to three steps, each one a short minigame. Every victim is checked and treated. Only victims who are upset or unconscious need the first step.</p>
           <div class="fl-wrap"><ol class="fl"><li class="fl-step fl-calm"><span class="fl-n">Step 1 · Only when needed</span><b>Calm down</b><p>Settle an upset victim. If they are unconscious, revive them instead.</p><span class="fl-games"><a href="#victim-calm">Calm Breathing <i>if upset</i></a><a href="#victim-cpr">Chest Compressions <i>if unconscious</i></a></span></li><li class="fl-step fl-diagnose"><span class="fl-n">Step 2 · Every victim</span><b>Find the problem</b><p>Work out what is wrong.</p><span class="fl-games"><a href="#victim-xray">X-ray</a><a href="#victim-stethoscope">Stethoscope</a><a href="#victim-dialogue">Dialogue</a></span></li><li class="fl-step fl-treat"><span class="fl-n">Step 3 · Every victim</span><b>Treat</b><p>Fix what you found.</p><span class="fl-games"><a href="#victim-pressure">Pressure on Wound</a><a href="#victim-heimlich">Heimlich Maneuver</a><a href="#victim-stabilize">Head Stabilization</a><a href="#victim-splint">Makeshift Splint</a></span></li></ol></div>
           <h3 class="dsub">Which steps does each victim need?</h3>
-          <ul class="fp"><li><details class="fp-d"><summary><div class="fp-who"><b>Normal</b><span>Awake and calm.</span></div><div class="fp-path"><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Walk to the victim and hold Interact: first the diagnosis, then the treatment.</p>
+          <ul class="fp"><li><details class="fp-d"><summary><div class="fp-who"><b>Normal</b><span>Awake and calm.</span></div><div class="fp-path"><span class="fp-s fp-skip"><b>No calming</b><i>Already calm</i></span><span class="fp-arrow fp-arrow-skip" aria-hidden="true">→</span><span class="fp-s fp-diagnose"><b>Find the problem</b></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-treat"><b>Treat</b></span></div><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Walk to the victim and hold Interact: first the diagnosis, then the treatment.</p>
 <div class="amp" data-start="calm">
   <div class="amp-top">
     <h3>Try it</h3>
@@ -2424,7 +2419,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
-</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Agitated</b><span>Upset and won’t keep still.</span></div><div class="fp-path"><span class="fp-s fp-calm">Calm down <i>· Calm Breathing</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><p class="fp-note">Red’s aura calms them with no minigame.</p><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Hold Interact next to them to calm them, then keep holding to diagnose and treat. Switch to Red and turn the aura on to calm them with no minigame. More on the <a href="#victim-meter">Agitation meter</a> page.</p>
+</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Agitated</b><span>Upset and won’t keep still.</span></div><div class="fp-path"><span class="fp-s fp-calm"><b>Calm down</b><i>Calm Breathing</i></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-diagnose"><b>Find the problem</b></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-treat"><b>Treat</b></span></div><p class="fp-note">Red’s aura calms them with no minigame.</p><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Hold Interact next to them to calm them, then keep holding to diagnose and treat. Switch to Red and turn the aura on to calm them with no minigame. More on the <a href="#victim-meter">Agitation meter</a> page.</p>
 <div class="amp" data-start="agitated">
   <div class="amp-top">
     <h3>Try it</h3>
@@ -2446,7 +2441,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
-</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Super agitated</b><span>Panicking, running into things. Rare.</span></div><div class="fp-path"><span class="fp-s fp-calm">Calm down, keeping up <i>· Calm Breathing</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><p class="fp-note">Not calmed in time, they hurt themselves until they pass out. Then they are unconscious and need reviving.</p><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">They run and get hurt each time they hit something. Hold Interact and stay inside the dashed ring around them, moving with them, until they calm down; then diagnose and treat. Red’s aura slows them down a lot and slowly heals them. More on the <a href="#victim-meter">Agitation meter</a> page.</p>
+</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Super agitated</b><span>Panicking, running into things. Rare.</span></div><div class="fp-path"><span class="fp-s fp-calm"><b>Calm down, keeping up</b><i>Calm Breathing</i></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-diagnose"><b>Find the problem</b></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-treat"><b>Treat</b></span></div><p class="fp-note">Not calmed in time, they hurt themselves until they pass out. Then they are unconscious and need reviving.</p><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">They run and get hurt each time they hit something. Hold Interact and stay inside the dashed ring around them, moving with them, until they calm down; then diagnose and treat. Red’s aura slows them down a lot and slowly heals them. More on the <a href="#victim-meter">Agitation meter</a> page.</p>
 <div class="amp" data-start="super">
   <div class="amp-top">
     <h3>Try it</h3>
@@ -2468,7 +2463,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
-</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Unconscious</b><span>Not responding. Rare.</span></div><div class="fp-path"><span class="fp-s fp-calm">Revive <i>· Chest Compressions</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Hold Interact next to them for CPR. Each attempt is a draw from a bag of 50 marbles, 3 of them good, so it may take a few tries. Then keep holding to diagnose and treat.</p>
+</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Unconscious</b><span>Not responding. Rare.</span></div><div class="fp-path"><span class="fp-s fp-calm"><b>Revive</b><i>Chest Compressions</i></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-diagnose"><b>Find the problem</b></span><span class="fp-arrow" aria-hidden="true">→</span><span class="fp-s fp-treat"><b>Treat</b></span></div><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Hold Interact next to them for CPR. Each attempt is a draw from a bag of 50 marbles, 3 of them good, so it may take a few tries. Then keep holding to diagnose and treat.</p>
 <div class="amp" data-start="unc">
   <div class="amp-top">
     <h3>Try it</h3>
@@ -7719,7 +7714,7 @@ fullReset();fillDocs();paintShell(false);fromHash();
 .upd[hidden]{display:none}.upd button{font:inherit;font-size:13px;font-weight:800;border:2px solid #fff;background:none;color:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}</style><div class="upd" id="upd" role="status" hidden><span>A new version of the library is out. Reloading…</span><button type="button" id="updNo">Not now</button></div>
 <script>
 (function(){
-  const MINE="d27c4543e687",EVERY=30000;let later=false,t=null;
+  const MINE="cebd3181454c",EVERY=30000;let later=false,t=null;
   const box=document.getElementById("upd");
   document.getElementById("updNo").onclick=()=>{later=true;clearTimeout(t);box.hidden=true};
   async function check(){
