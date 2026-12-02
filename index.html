@@ -522,9 +522,12 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .fp summary:hover{background:#F6F8F6}
 .fp summary:focus-visible{outline:3px solid #2F6FB3;outline-offset:2px}
 .fp-open{grid-column:3;grid-row:1;font-size:12px;font-weight:800;border:2px solid #22302B;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.fp-open::before{content:"▶ "}
+.fp-open::before{content:"▶";display:inline-block;margin-right:5px;transition:transform .28s ease}
+.fp-open{transition:background .25s,color .25s}
 details[open]>summary .fp-open{background:#22302B;color:#fff}
-details[open]>summary .fp-open::before{content:"▼ "}
+details[open]:not(.closing)>summary .fp-open::before{transform:rotate(90deg)}
+details.closing>summary .fp-open{background:none;color:inherit}
+.fp-play{overflow:hidden}
 .fp-play{padding:0 12px 12px}
 .fp-hint{margin:0 0 6px;font-size:13.5px}
 .fp-play .amp{margin:0;max-width:none}
@@ -7804,6 +7807,24 @@ window.protoHud=function(rootId,cfg){
   return api;
   }
   window.meterProtos=[...document.querySelectorAll(".amp")].map(make);
+})();
+
+(function(){
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("details.fp-d").forEach(d=>{
+    const sum=d.querySelector("summary"),body=d.querySelector(".fp-play");let anim=null;
+    sum.addEventListener("click",e=>{
+      if(still)return;
+      e.preventDefault();if(anim)anim.cancel();
+      if(!d.open){d.open=true;const h=body.scrollHeight;
+        anim=body.animate([{height:"0px",opacity:0},{height:h+"px",opacity:1}],{duration:320,easing:"cubic-bezier(.2,.7,.2,1)"});
+        anim.onfinish=()=>{anim=null}}
+      else{const h=body.offsetHeight;d.classList.add("closing");
+        anim=body.animate([{height:h+"px",opacity:1},{height:"0px",opacity:0}],{duration:260,easing:"cubic-bezier(.4,0,.6,1)"});
+        anim.onfinish=()=>{d.open=false;d.classList.remove("closing");anim=null};
+        anim.oncancel=()=>{d.classList.remove("closing")}}
+    });
+  });
 })();
 fullReset();fillDocs();paintShell(false);fromHash();
 </script>
