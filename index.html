@@ -1452,13 +1452,13 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
 
 /* green lit pages: a green dot that glows */
 .navb.lit{flex-direction:row!important;align-items:center;justify-content:space-between;gap:8px}
-.litdot{--c:61,220,132;flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 0 2px rgba(var(--c),.25),0 0 8px 2px rgba(var(--c),.8);animation:litglow 2.2s ease-in-out infinite}
+.litdot{--c:61,220,132;flex:none;display:inline-block;width:6px;height:6px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 3px 1px rgba(var(--c),.45);animation:litglow 2.6s ease-in-out infinite}
 .litdot.s-wip{--c:245,196,40}
 .litdot.s-no{--c:235,72,60}
-@keyframes litglow{0%,100%{box-shadow:0 0 0 2px rgba(var(--c),.25),0 0 6px 1px rgba(var(--c),.6)}50%{box-shadow:0 0 0 3px rgba(var(--c),.18),0 0 14px 5px rgba(var(--c),.95)}}
+@keyframes litglow{0%,100%{box-shadow:0 0 2px 0 rgba(var(--c),.35)}50%{box-shadow:0 0 5px 1px rgba(var(--c),.6)}}
 .litkey{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;font-weight:700;color:#5B6A63;margin:0 2px 2px}
 .litkey span{display:inline-flex;align-items:center;gap:5px}
-.litkey .litdot{width:7px;height:7px;animation:none;box-shadow:0 0 5px 1px rgba(var(--c),.7)}
+.litkey .litdot{width:6px;height:6px;animation:none;box-shadow:0 0 3px rgba(var(--c),.5)}
 @media (max-width:900px){.litkey{display:none}}
 @media (prefers-reduced-motion:reduce){.litdot{animation:none}}
 /* the menu's search box and its list of entries inside the pages */
@@ -7984,6 +7984,23 @@ window.protoHud=function(rootId,cfg){
   });
 })();
 fullReset();fillDocs();paintShell(false);fromHash();
+</script>
+<style>.upd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:12px;background:#22302B;color:#fff;border-radius:999px;padding:9px 10px 9px 18px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.upd[hidden]{display:none}.upd button{font:inherit;font-size:13px;font-weight:800;border:2px solid #fff;background:none;color:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}</style><div class="upd" id="upd" role="status" hidden><span>A new version of the library is out. Reloading…</span><button type="button" id="updNo">Not now</button></div>
+<script>
+(function(){
+  const MINE="1c283d13541d",EVERY=30000;let later=false,t=null;
+  const box=document.getElementById("upd");
+  document.getElementById("updNo").onclick=()=>{later=true;clearTimeout(t);box.hidden=true};
+  async function check(){
+    if(later||document.hidden)return;
+    let v=null;try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok){stop();return}v=(await r.json()).stamp}catch(e){stop();return}
+    if(v&&v!==MINE&&box.hidden){box.hidden=false;t=setTimeout(()=>{/* the new stamp in the address skips any cached copy of the old page */location.replace(location.pathname+"?v="+v+location.hash)},3000)}
+  }
+  let iv=setInterval(check,EVERY);function stop(){clearInterval(iv)}
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
+  setTimeout(check,4000);
+})();
 </script>
 </body>
 </html>
