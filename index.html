@@ -1449,12 +1449,34 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
   .rules5 li:hover,.navb:hover,.navb:active,.lvb:active,.lvb:hover .dprev,.lvb[aria-current] .dprev,.lvtabs button:hover,.lvtabs button:active,.seg button:active,.doc .fgl a:hover,.zoom:hover,.zoom:hover img,
   .hbtn:hover,.act:hover,.btns button:hover,.rot-btn:hover,.hbtn:active,.act:active,.btns button:active,.rot-btn:active,.prep .chip:hover,.prep .chip .r:hover,.totop:active,.fgr:active{transform:none!important}
 }
+
+/* the menu's search box and its list of entries inside the pages */
+.libsearch{position:relative;margin:2px 0 4px}
+.libsearch input{width:100%;box-sizing:border-box;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--bg,#F4F1E6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B6A63' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 10px 50%;border:1.5px solid var(--line,#CFDDD3);border-radius:999px;padding:8px 30px 8px 32px;outline:none;transition:border-color .2s,box-shadow .2s}
+.libsearch input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(47,111,179,.25)}
+.libsearch input::-webkit-search-cancel-button{cursor:pointer}
+.libsearch kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:inherit;font-size:11px;font-weight:800;color:#5B6A63;border:1.5px solid #CFDDD3;border-radius:5px;padding:0 5px;pointer-events:none}
+.libsearch input:focus~kbd,.lib.searching .libsearch kbd{display:none}
+.libres{margin-top:6px;border:1.5px solid var(--line,#CFDDD3);border-radius:12px;background:#fff;padding:4px;display:flex;flex-direction:column;gap:1px;max-height:46vh;overflow:auto}
+.libres[hidden]{display:none}
+.libres-h{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5B6A63;padding:4px 8px 2px}
+.libres a{display:flex;flex-direction:column;gap:0;padding:5px 8px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.libres a b{font-size:13.5px}.libres a span{font-size:11.5px;color:#5B6A63}
+.libres a:hover,.libres a:focus-visible{background:#EEF2EF;outline:none}
+.libres mark,.navb mark{background:#F3D58A;color:inherit;border-radius:3px;padding:0 1px}
+.libres-none{font-size:12.5px;color:#5B6A63;padding:6px 8px}
+.navb[hidden],.navg[hidden],.navgrp[hidden]{display:none!important}
+@media (max-width:900px){.libsearch{flex:none;width:170px;margin:0}.libres{position:absolute;left:0;top:100%;width:260px;z-index:30;box-shadow:0 8px 20px rgba(0,0,0,.15)}}
 </style>
 </head>
 <body>
 <div class="shell">
   <nav class="lib" aria-label="Mechanics library">
     <div class="brand"><b>Rush Rescue</b><span>Mechanics library</span></div>
+    <div class="libsearch" role="search">
+      <input type="search" id="libQ" placeholder="Search" aria-label="Search the library: pages and what is in them" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd>
+      <div class="libres" id="libRes" hidden></div>
+    </div>
     <button type="button" class="navg" data-g="lofi" aria-expanded="true" aria-controls="navg-lofi"><span>Playable lo-fi</span><i class="chev" aria-hidden="true"></i></button>
     <div class="navgrp" id="navg-lofi" data-g="lofi"><div class="navin">
       <button type="button" class="navb" data-view="overall">Overall game lo-fi</button>
@@ -4372,6 +4394,47 @@ try{JSON.parse(localStorage.getItem(NAVKEY)||"[]").forEach(g=>navFold(g,true,fal
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector(".lib").classList.remove("noanim")));
 $("tabLofi").onclick=()=>setTab("lofi");$("tabRules").onclick=()=>setTab("rules");
 window.addEventListener("hashchange",fromHash);
+/* ---------- search: filters the menu as you type, and lists matching entries inside the pages (a level, a boon, a hazard...) ---------- */
+(function(){
+  const q=$("libQ"),res=$("libRes"),lib=document.querySelector(".lib");
+  const norm=s=>s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim();
+  const navs=[...document.querySelectorAll(".navb")].map(b=>({b,t:norm(b.textContent),g:b.closest(".navgrp")}));
+  const heads=[...document.querySelectorAll(".navg")];
+  /* every entry of every page's own list, with where it lives */
+  const deep=[];
+  document.querySelectorAll(".lvwrap[data-prefix]").forEach(w=>{const pre=w.dataset.prefix,sec=w.closest(".docsec"),doc=sec&&sec.dataset.doc,page=doc&&VIEWS[doc]?VIEWS[doc].t:"";
+    w.querySelectorAll(".lvdir .lvb[data-lv]").forEach(b=>{if(b.dataset.lv==="all")return;const lab=(b.querySelector("b")||b).textContent.trim();
+      deep.push({lab,t:norm(lab),page,hash:"#"+pre+"-"+b.dataset.lv})})});
+  let folds=null;   /* which groups were folded before the search, put back when it is cleared */
+  const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const mark=(lab,w)=>{const i=norm(lab).indexOf(w);return i<0||lab.length!==norm(lab).length?esc(lab):esc(lab.slice(0,i))+"<mark>"+esc(lab.slice(i,i+w.length))+"</mark>"+esc(lab.slice(i+w.length))};
+  let hits=[];
+  function run(){
+    const w=norm(q.value);lib.classList.toggle("searching",!!w);
+    if(!w){navs.forEach(n=>n.b.hidden=false);heads.forEach(h=>h.hidden=false);document.querySelectorAll(".navgrp").forEach(g=>g.hidden=false);
+      if(folds){heads.forEach(h=>navFold(h.dataset.g,folds.has(h.dataset.g),false));folds=null}res.hidden=true;res.innerHTML="";hits=[];return}
+    if(!folds)folds=new Set(heads.filter(h=>h.getAttribute("aria-expanded")==="false").map(h=>h.dataset.g));
+    heads.forEach(h=>{const g=$("navg-"+h.dataset.g),groupHit=norm(h.textContent).includes(w);let any=false;
+      g.querySelectorAll(".navb").forEach(b=>{const on=groupHit||norm(b.textContent).includes(w);b.hidden=!on;if(on)any=true});
+      h.hidden=!any;g.hidden=!any;if(any)navFold(h.dataset.g,false,false)});
+    hits=deep.filter(d=>d.t.includes(w)).sort((a,b)=>(a.t.indexOf(w)-b.t.indexOf(w))||a.t.length-b.t.length).slice(0,8);
+    const pages=navs.filter(n=>!n.b.hidden).length;
+    res.innerHTML=(hits.length?'<div class="libres-h">Inside the pages</div>'+hits.map((d,i)=>'<a href="'+d.hash+'" data-i="'+i+'"><b>'+mark(d.lab,w)+'</b><span>'+esc(d.page)+'</span></a>').join(""):"")
+      +(!hits.length&&!pages?'<div class="libres-none">Nothing matches “'+esc(q.value.trim())+'”.</div>':"");
+    res.hidden=!res.innerHTML;
+  }
+  q.addEventListener("input",run);
+  q.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){q.value="";run();q.blur();return}
+    if(e.key==="Enter"){e.preventDefault();const first=navs.find(n=>!n.b.hidden&&norm(q.value)&&n.t.includes(norm(q.value)));
+      if(first)first.b.click();else if(hits[0])location.hash=hits[0].hash}
+    if(e.key==="ArrowDown"){const a=res.querySelector("a");if(a){e.preventDefault();a.focus()}}});
+  res.addEventListener("keydown",e=>{const a=document.activeElement;if(e.key==="ArrowDown"&&a.nextElementSibling){e.preventDefault();a.nextElementSibling.focus()}
+    if(e.key==="ArrowUp"){e.preventDefault();(a.previousElementSibling&&a.previousElementSibling.tagName==="A"?a.previousElementSibling:q).focus()}if(e.key==="Escape"){q.focus()}});
+  /* "/" anywhere (outside a text box or a playable) jumps to the search */
+  document.addEventListener("keydown",e=>{if(e.key!=="/"||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;
+    if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.tagName==="CANVAS"||t.isContentEditable))return;e.preventDefault();q.focus();q.select()});
+})();
 
 /* level design catalog: each page has a directory on the left and one entry at a time on the right */
 const DIRS={},DIRPREFIX={};
