@@ -515,7 +515,20 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .fl-wrap{margin:10px 0 18px;max-width:900px}
 /* each kind of victim and its steps */
 .fp{list-style:none;margin:6px 0 20px;padding:0;max-width:900px;display:flex;flex-direction:column;gap:8px}
-.fp li{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;align-items:center;border:1.5px solid rgba(34,48,43,.18);border-radius:12px;padding:10px 12px;background:#fff}
+.fp li{border:1.5px solid rgba(34,48,43,.18);border-radius:12px;background:#fff}
+.fp li:has(details[open]){border-color:#22302B}
+.fp summary{display:grid;grid-template-columns:150px 1fr auto;gap:4px 14px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none;border-radius:12px}
+.fp summary::-webkit-details-marker{display:none}
+.fp summary:hover{background:#F6F8F6}
+.fp summary:focus-visible{outline:3px solid #2F6FB3;outline-offset:2px}
+.fp-open{grid-column:3;grid-row:1;font-size:12px;font-weight:800;border:2px solid #22302B;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.fp-open::before{content:"▶ "}
+details[open]>summary .fp-open{background:#22302B;color:#fff}
+details[open]>summary .fp-open::before{content:"▼ "}
+.fp-play{padding:0 12px 12px}
+.fp-hint{margin:0 0 6px;font-size:13.5px}
+.fp-play .amp{margin:0;max-width:none}
+.fp-play .amp-top{display:none}
 .fp-who b{display:block;font-size:15px}
 .fp-who span{font-size:12.5px;color:#5B6A63}
 .fp-path{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
@@ -523,8 +536,8 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .fp-s i{font-style:normal;font-weight:600;opacity:.8;font-size:11.5px}
 .fp-catch{background:#7A4FB0}.fp-calm{background:#C8372D}.fp-diagnose{background:#2F6FB3}.fp-treat{background:#2E7D57}
 .fp-arrow{font-weight:800;color:#5B6A63}
-.fp-note{grid-column:2;margin:2px 0 0;font-size:12.5px;color:#5B6A63}
-@media (max-width:640px){.fp li{grid-template-columns:1fr}.fp-note{grid-column:1}}
+.fp-note{grid-column:2/4;margin:2px 0 0;font-size:12.5px;color:#5B6A63}
+@media (max-width:640px){.fp summary{grid-template-columns:1fr auto}.fp-who{grid-column:1}.fp-open{grid-column:2}.fp-path,.fp-note{grid-column:1/3}}
 /* what can go wrong */
 .fw{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;max-width:900px;margin:6px 0 18px}
 .fw-c{border-left:5px solid #E9A15B;background:#FFF8EE;border-radius:10px;padding:10px 12px}
@@ -2583,13 +2596,181 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
           <div class="lvwrap" data-prefix="victim"><nav class="lvdir" aria-label="Victim directory"><button type="button" class="lvb" data-lv="all" aria-current="true"><b>All victims</b><span>Overview</span></button><div class="lvg">Reference</div><button type="button" class="lvb" data-lv="flow"><b>Minigame flow</b><span>3 stages</span></button><button type="button" class="lvb" data-lv="trap"><b>Victims as a trap</b></button><button type="button" class="lvb" data-lv="meter"><b>Agitation meter</b></button><div class="lvg">Types</div><button type="button" class="lvb" data-lv="unconscious"><b>Unconscious</b></button><button type="button" class="lvb" data-lv="agitated"><b>Agitated</b></button><button type="button" class="lvb" data-lv="normal"><b>Normal</b></button><div class="lvg">In the build</div><button type="button" class="lvb" data-lv="minigames"><b>All minigames</b><span>9 clips</span></button><div class="lvg">Stage 1 minigames</div><button type="button" class="lvb" data-lv="calm"><b>Calm Breathing</b></button><button type="button" class="lvb" data-lv="cpr"><b>Chest Compressions</b></button><div class="lvg">Diagnosis tools</div><button type="button" class="lvb" data-lv="xray"><b>X-ray</b></button><button type="button" class="lvb" data-lv="stethoscope"><b>Stethoscope</b></button><button type="button" class="lvb" data-lv="dialogue"><b>Dialogue</b></button><div class="lvg">Treatment minigames</div><button type="button" class="lvb" data-lv="pressure"><b>Pressure on Wound</b></button><button type="button" class="lvb" data-lv="heimlich"><b>Heimlich Maneuver</b></button><button type="button" class="lvb" data-lv="stabilize"><b>Head Stabilization</b></button><button type="button" class="lvb" data-lv="splint"><b>Makeshift Splint</b></button></nav><div class="lvmain"><section class="lvpanel on" data-lv="all"><header class="lvhead"><h2>All victims</h2></header><p class="lead">Victims are the people the droids rescue (the GDD calls them survivors). A victim is normal, agitated or unconscious, and helping one takes up to three short minigames: calm them down, find the problem, then treat it.</p>
           <div class="fl-wrap"><ol class="fl"><li class="fl-step fl-calm"><span class="fl-n">Step 1 · Only when needed</span><b>Calm down</b><p>Settle an upset victim. If they are unconscious, revive them instead.</p><span class="fl-games"><a href="#victim-calm">Calm Breathing <i>if upset</i></a><a href="#victim-cpr">Chest Compressions <i>if unconscious</i></a></span></li><li class="fl-step fl-diagnose"><span class="fl-n">Step 2 · Every victim</span><b>Find the problem</b><p>Work out what is wrong.</p><span class="fl-games"><a href="#victim-xray">X-ray</a><a href="#victim-stethoscope">Stethoscope</a><a href="#victim-dialogue">Dialogue</a></span></li><li class="fl-step fl-treat"><span class="fl-n">Step 3 · Every victim</span><b>Treat</b><p>Fix what you found.</p><span class="fl-games"><a href="#victim-pressure">Pressure on Wound</a><a href="#victim-heimlich">Heimlich Maneuver</a><a href="#victim-stabilize">Head Stabilization</a><a href="#victim-splint">Makeshift Splint</a></span></li></ol></div>
           <h3 class="dsub">Which steps does each victim need?</h3>
-          <ul class="fp"><li><div class="fp-who"><b><a href="#victim-normal">Normal</a></b><span>Awake and calm.</span></div><div class="fp-path"><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div></li><li><div class="fp-who"><b><a href="#victim-agitated">Agitated</a></b><span>Upset and won’t keep still.</span></div><div class="fp-path"><span class="fp-s fp-calm">Calm down <i>· Calm Breathing</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><p class="fp-note">Red’s aura calms them with no minigame.</p></li><li><div class="fp-who"><b><a href="#victim-unconscious">Unconscious</a></b><span>Not responding. Rare.</span></div><div class="fp-path"><span class="fp-s fp-calm">Revive <i>· Chest Compressions</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div></li><li><div class="fp-who"><b><a href="#victim-meter">Super agitated</a></b><span>Panicking, running into things. Rare.</span></div><div class="fp-path"><span class="fp-s fp-catch">Catch them</span><span class="fp-arrow">→</span><span class="fp-s fp-calm">Calm down <i>· Calm Breathing</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><p class="fp-note">Not caught in time, they hurt themselves until they pass out. Then they are unconscious and need reviving.</p></li></ul>
+          <ul class="fp"><li><details class="fp-d"><summary><div class="fp-who"><b>Normal</b><span>Awake and calm.</span></div><div class="fp-path"><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Walk to the victim and hold Interact: first the diagnosis, then the treatment. More on the <a href="#victim-normal">Normal victim</a> page.</p>
+<div class="amp" data-start="calm">
+  <div class="amp-top">
+    <h3>Try it</h3>
+
+  </div>
+  <div class="amp-stage">
+    <canvas width="640" height="340" tabindex="0" role="img" aria-label="A room with one victim and a droid. The bar at the top shows the victim's hidden agitation meter."></canvas>
+    <button type="button" data-a="act" class="amp-main" aria-label="Hold to interact">Interact<kbd>E</kbd></button>
+  </div>
+  <p class="amp-say" role="status">Walk to the victim and hold E (or the Interact button) to calm them.</p>
+  <div class="amp-btns">
+    <button type="button" data-a="boom">Explosion nearby</button>
+    <button type="button" data-a="hazard">Hazard close by</button>
+    <span class="amp-gap"></span>
+    <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
+    <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
+    <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+  </div>
+  <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
+</div>
+</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Agitated</b><span>Upset and won’t keep still.</span></div><div class="fp-path"><span class="fp-s fp-calm">Calm down <i>· Calm Breathing</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><p class="fp-note">Red’s aura calms them with no minigame.</p><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Hold Interact next to them to calm them, then keep holding to diagnose and treat. Switch to Red and turn the aura on to calm them with no minigame. More on the <a href="#victim-agitated">Agitated victim</a> page.</p>
+<div class="amp" data-start="agitated">
+  <div class="amp-top">
+    <h3>Try it</h3>
+
+  </div>
+  <div class="amp-stage">
+    <canvas width="640" height="340" tabindex="0" role="img" aria-label="A room with one victim and a droid. The bar at the top shows the victim's hidden agitation meter."></canvas>
+    <button type="button" data-a="act" class="amp-main" aria-label="Hold to interact">Interact<kbd>E</kbd></button>
+  </div>
+  <p class="amp-say" role="status">Walk to the victim and hold E (or the Interact button) to calm them.</p>
+  <div class="amp-btns">
+    <button type="button" data-a="boom">Explosion nearby</button>
+    <button type="button" data-a="hazard">Hazard close by</button>
+    <span class="amp-gap"></span>
+    <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
+    <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
+    <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+  </div>
+  <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
+</div>
+</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Unconscious</b><span>Not responding. Rare.</span></div><div class="fp-path"><span class="fp-s fp-calm">Revive <i>· Chest Compressions</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Hold Interact next to them for CPR, then keep holding to diagnose and treat. More on the <a href="#victim-unconscious">Unconscious victim</a> page.</p>
+<div class="amp" data-start="unc">
+  <div class="amp-top">
+    <h3>Try it</h3>
+
+  </div>
+  <div class="amp-stage">
+    <canvas width="640" height="340" tabindex="0" role="img" aria-label="A room with one victim and a droid. The bar at the top shows the victim's hidden agitation meter."></canvas>
+    <button type="button" data-a="act" class="amp-main" aria-label="Hold to interact">Interact<kbd>E</kbd></button>
+  </div>
+  <p class="amp-say" role="status">Walk to the victim and hold E (or the Interact button) to calm them.</p>
+  <div class="amp-btns">
+    <button type="button" data-a="boom">Explosion nearby</button>
+    <button type="button" data-a="hazard">Hazard close by</button>
+    <span class="amp-gap"></span>
+    <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
+    <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
+    <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+  </div>
+  <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
+</div>
+</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Super agitated</b><span>Panicking, running into things. Rare.</span></div><div class="fp-path"><span class="fp-s fp-catch">Catch them</span><span class="fp-arrow">→</span><span class="fp-s fp-calm">Calm down <i>· Calm Breathing</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><p class="fp-note">Not caught in time, they hurt themselves until they pass out. Then they are unconscious and need reviving.</p><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">They run and get hurt each time they hit something. Hold Interact next to them to catch them, then calm, diagnose and treat. Or wait and watch them pass out. More on the <a href="#victim-meter">Agitation meter</a> page.</p>
+<div class="amp" data-start="super">
+  <div class="amp-top">
+    <h3>Try it</h3>
+
+  </div>
+  <div class="amp-stage">
+    <canvas width="640" height="340" tabindex="0" role="img" aria-label="A room with one victim and a droid. The bar at the top shows the victim's hidden agitation meter."></canvas>
+    <button type="button" data-a="act" class="amp-main" aria-label="Hold to interact">Interact<kbd>E</kbd></button>
+  </div>
+  <p class="amp-say" role="status">Walk to the victim and hold E (or the Interact button) to calm them.</p>
+  <div class="amp-btns">
+    <button type="button" data-a="boom">Explosion nearby</button>
+    <button type="button" data-a="hazard">Hazard close by</button>
+    <span class="amp-gap"></span>
+    <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
+    <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
+    <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+  </div>
+  <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
+</div>
+</div></details></li></ul>
           <h3 class="dsub">Good to know</h3>
           <div class="fw"><div class="fw-c"><b>Red calms a crowd</b><p><a href="#droid-red">Red</a>’s aura calms every agitated victim around it at once. Any other droid calms one victim at a time through the minigame.</p></div><div class="fw-c"><b>Cam shows who is who</b><p><a href="#droid-cam">Cam</a>’s highlight shows each victim’s type from a distance, so the player knows who needs calming first.</p></div><div class="fw-c"><b>A victim can be a trap</b><p>A hidden <a href="#victim-meter">agitation meter</a> rises when an explosion or a hazard comes close, so a calm victim can become agitated again. See <a href="#victim-trap">Victims as a trap</a>.</p></div></div>
           <p>The conditions a victim can have and the treatment minigames are on the <a href="#diagnosis">Diagnosis and treatment</a> page.</p></section><section class="lvpanel" data-lv="flow"><header class="lvhead"><h2>Minigame flow</h2><p class="lvchips"><span class="lvchip">Reference</span><span class="lvchip">Stated 2 Dec 2026</span><span class="lvchip">Not yet in the GDD</span></p></header><div class="lvpane on" data-t="main"><p class="lead">When a droid reaches a victim, the player helps them in up to three steps, each one a short minigame. Every victim is checked and treated. Only victims who are upset or unconscious need the first step.</p>
           <div class="fl-wrap"><ol class="fl"><li class="fl-step fl-calm"><span class="fl-n">Step 1 · Only when needed</span><b>Calm down</b><p>Settle an upset victim. If they are unconscious, revive them instead.</p><span class="fl-games"><a href="#victim-calm">Calm Breathing <i>if upset</i></a><a href="#victim-cpr">Chest Compressions <i>if unconscious</i></a></span></li><li class="fl-step fl-diagnose"><span class="fl-n">Step 2 · Every victim</span><b>Find the problem</b><p>Work out what is wrong.</p><span class="fl-games"><a href="#victim-xray">X-ray</a><a href="#victim-stethoscope">Stethoscope</a><a href="#victim-dialogue">Dialogue</a></span></li><li class="fl-step fl-treat"><span class="fl-n">Step 3 · Every victim</span><b>Treat</b><p>Fix what you found.</p><span class="fl-games"><a href="#victim-pressure">Pressure on Wound</a><a href="#victim-heimlich">Heimlich Maneuver</a><a href="#victim-stabilize">Head Stabilization</a><a href="#victim-splint">Makeshift Splint</a></span></li></ol></div>
           <h3 class="dsub">Which steps does each victim need?</h3>
-          <ul class="fp"><li><div class="fp-who"><b><a href="#victim-normal">Normal</a></b><span>Awake and calm.</span></div><div class="fp-path"><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div></li><li><div class="fp-who"><b><a href="#victim-agitated">Agitated</a></b><span>Upset and won’t keep still.</span></div><div class="fp-path"><span class="fp-s fp-calm">Calm down <i>· Calm Breathing</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><p class="fp-note">Red’s aura calms them with no minigame.</p></li><li><div class="fp-who"><b><a href="#victim-unconscious">Unconscious</a></b><span>Not responding. Rare.</span></div><div class="fp-path"><span class="fp-s fp-calm">Revive <i>· Chest Compressions</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div></li><li><div class="fp-who"><b><a href="#victim-meter">Super agitated</a></b><span>Panicking, running into things. Rare.</span></div><div class="fp-path"><span class="fp-s fp-catch">Catch them</span><span class="fp-arrow">→</span><span class="fp-s fp-calm">Calm down <i>· Calm Breathing</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><p class="fp-note">Not caught in time, they hurt themselves until they pass out. Then they are unconscious and need reviving.</p></li></ul>
+          <ul class="fp"><li><details class="fp-d"><summary><div class="fp-who"><b>Normal</b><span>Awake and calm.</span></div><div class="fp-path"><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Walk to the victim and hold Interact: first the diagnosis, then the treatment. More on the <a href="#victim-normal">Normal victim</a> page.</p>
+<div class="amp" data-start="calm">
+  <div class="amp-top">
+    <h3>Try it</h3>
+
+  </div>
+  <div class="amp-stage">
+    <canvas width="640" height="340" tabindex="0" role="img" aria-label="A room with one victim and a droid. The bar at the top shows the victim's hidden agitation meter."></canvas>
+    <button type="button" data-a="act" class="amp-main" aria-label="Hold to interact">Interact<kbd>E</kbd></button>
+  </div>
+  <p class="amp-say" role="status">Walk to the victim and hold E (or the Interact button) to calm them.</p>
+  <div class="amp-btns">
+    <button type="button" data-a="boom">Explosion nearby</button>
+    <button type="button" data-a="hazard">Hazard close by</button>
+    <span class="amp-gap"></span>
+    <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
+    <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
+    <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+  </div>
+  <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
+</div>
+</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Agitated</b><span>Upset and won’t keep still.</span></div><div class="fp-path"><span class="fp-s fp-calm">Calm down <i>· Calm Breathing</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><p class="fp-note">Red’s aura calms them with no minigame.</p><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Hold Interact next to them to calm them, then keep holding to diagnose and treat. Switch to Red and turn the aura on to calm them with no minigame. More on the <a href="#victim-agitated">Agitated victim</a> page.</p>
+<div class="amp" data-start="agitated">
+  <div class="amp-top">
+    <h3>Try it</h3>
+
+  </div>
+  <div class="amp-stage">
+    <canvas width="640" height="340" tabindex="0" role="img" aria-label="A room with one victim and a droid. The bar at the top shows the victim's hidden agitation meter."></canvas>
+    <button type="button" data-a="act" class="amp-main" aria-label="Hold to interact">Interact<kbd>E</kbd></button>
+  </div>
+  <p class="amp-say" role="status">Walk to the victim and hold E (or the Interact button) to calm them.</p>
+  <div class="amp-btns">
+    <button type="button" data-a="boom">Explosion nearby</button>
+    <button type="button" data-a="hazard">Hazard close by</button>
+    <span class="amp-gap"></span>
+    <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
+    <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
+    <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+  </div>
+  <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
+</div>
+</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Unconscious</b><span>Not responding. Rare.</span></div><div class="fp-path"><span class="fp-s fp-calm">Revive <i>· Chest Compressions</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">Hold Interact next to them for CPR, then keep holding to diagnose and treat. More on the <a href="#victim-unconscious">Unconscious victim</a> page.</p>
+<div class="amp" data-start="unc">
+  <div class="amp-top">
+    <h3>Try it</h3>
+
+  </div>
+  <div class="amp-stage">
+    <canvas width="640" height="340" tabindex="0" role="img" aria-label="A room with one victim and a droid. The bar at the top shows the victim's hidden agitation meter."></canvas>
+    <button type="button" data-a="act" class="amp-main" aria-label="Hold to interact">Interact<kbd>E</kbd></button>
+  </div>
+  <p class="amp-say" role="status">Walk to the victim and hold E (or the Interact button) to calm them.</p>
+  <div class="amp-btns">
+    <button type="button" data-a="boom">Explosion nearby</button>
+    <button type="button" data-a="hazard">Hazard close by</button>
+    <span class="amp-gap"></span>
+    <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
+    <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
+    <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+  </div>
+  <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
+</div>
+</div></details></li><li><details class="fp-d"><summary><div class="fp-who"><b>Super agitated</b><span>Panicking, running into things. Rare.</span></div><div class="fp-path"><span class="fp-s fp-catch">Catch them</span><span class="fp-arrow">→</span><span class="fp-s fp-calm">Calm down <i>· Calm Breathing</i></span><span class="fp-arrow">→</span><span class="fp-s fp-diagnose">Find the problem</span><span class="fp-arrow">→</span><span class="fp-s fp-treat">Treat</span></div><p class="fp-note">Not caught in time, they hurt themselves until they pass out. Then they are unconscious and need reviving.</p><span class="fp-open" aria-hidden="true">Try it</span></summary><div class="fp-play"><p class="fp-hint">They run and get hurt each time they hit something. Hold Interact next to them to catch them, then calm, diagnose and treat. Or wait and watch them pass out. More on the <a href="#victim-meter">Agitation meter</a> page.</p>
+<div class="amp" data-start="super">
+  <div class="amp-top">
+    <h3>Try it</h3>
+
+  </div>
+  <div class="amp-stage">
+    <canvas width="640" height="340" tabindex="0" role="img" aria-label="A room with one victim and a droid. The bar at the top shows the victim's hidden agitation meter."></canvas>
+    <button type="button" data-a="act" class="amp-main" aria-label="Hold to interact">Interact<kbd>E</kbd></button>
+  </div>
+  <p class="amp-say" role="status">Walk to the victim and hold E (or the Interact button) to calm them.</p>
+  <div class="amp-btns">
+    <button type="button" data-a="boom">Explosion nearby</button>
+    <button type="button" data-a="hazard">Hazard close by</button>
+    <span class="amp-gap"></span>
+    <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
+    <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
+    <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+  </div>
+  <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
+</div>
+</div></details></li></ul>
           <h3 class="dsub">What can go wrong</h3>
           <div class="fw"><div class="fw-c"><b>A calm victim gets upset again</b><p>An explosion nearby, or fire, smoke or water reaching them, makes a calm victim agitated again. They have to be calmed again before anything else.</p></div><div class="fw-c"><b>It happens in the middle of a minigame</b><p>The minigame stops and the victim goes back to step 1. Whatever was already found in step 2 is kept, so it does not have to be done twice.</p></div><div class="fw-c"><b>Catching a runner</b><p>Any droid can catch a super agitated victim by cutting them off or pinning them against a wall or a piece of furniture. <a href="#droid-red">Red</a>’s aura slows them down, which makes this easier.</p></div></div>
           <details class="fl-team"><summary>For the team: what changed and where it comes from</summary><ul><li><a href="#victim-calm">Calm Breathing</a> and <a href="#victim-cpr">Chest Compressions</a> were treatments in the UAT1 build. On 2 Dec both moved to step 1 and are used as they are, with no change for now. What the GDD had Calm treat is now handled in step 1.</li><li>That leaves four treatments in step 3. The <a href="#diagnosis">Diagnosis and treatment</a> page is the GDD’s own text and still lists six.</li><li>How a victim gets upset is tracked by a hidden <a href="#victim-meter">agitation meter</a> with two stages: agitated, then super agitated.</li><li>Without Red, any droid calms one victim at a time through the minigame (decided 25 and 26 Nov).</li><li>Sources: stated by Ritchie on 2 Dec 2026, and the agenda of 25 and 26 Nov.</li></ul></details></div></section>
@@ -2597,7 +2778,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
           <div class="tw"><table class="camp def"><thead><tr><th scope="col">Field</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row">Type of trap</th><td>Trigger-based, in the mission sheet’s terms: it is set off by something that happens, not by time passing.</td></tr><tr><th scope="row">What sets it off</th><td>An event happening around a victim who has been calmed: an explosion nearby, or a hazard close by, such as fire, smoke or water reaching the victim. Chosen 2 Dec.</td></tr><tr><th scope="row">What happens</th><td>The victim becomes agitated again, and has to be calmed again before it can be diagnosed.</td></tr><tr><th scope="row">What the player can do</th><td>Calm the victim with <a href="#droid-red">Red</a>’s aura or the calm minigame. Check a victim’s type from a distance with <a href="#droid-cam">Cam</a>’s highlight.</td></tr><tr><th scope="row">Listed with</th><td>The other traps, on the <a href="#cat-hazards">Hazards</a> page.</td></tr><tr><th scope="row">Hazard rules</th><td>The five <a href="#hazard-designrules">hazard design rules</a> apply. Rule 1 is met: an agitated victim can be calmed without Red, through the minigame.</td></tr><tr><th scope="row">Sources</th><td><span class="scs"><span class="sc" title="Decisions of 25 and 26 Nov 2026">Agenda 25, 26 Nov</span></span></td></tr></tbody></table></div></div></section>
           <section class="lvpanel" data-lv="meter"><header class="lvhead"><h2>Agitation meter</h2><p class="lvchips"><span class="lvchip">Reference</span><span class="lvchip">Decided 26 Nov 2026</span><span class="lvchip">Not yet in the GDD</span></p></header><div class="lvpane on" data-t="main"><p class="lead">Each agitated victim has a hidden meter that decides whether it is calm, agitated or super agitated.</p>
           
-<div class="amp" id="meterProto">
+<div class="amp" id="meterProto" data-start="agitated">
   <div class="amp-top">
     <h3>Try it</h3>
     <div class="amp-seg" role="group" aria-label="Start the victim as">
@@ -7496,7 +7677,7 @@ window.protoHud=function(rootId,cfg){
 
 /* ===== Agitation meter playable ===== */
 (function(){
-  const root=document.getElementById("meterProto");if(!root)return;
+  function make(root){
   const cv=root.querySelector("canvas"),g=cv.getContext("2d"),sayEl=root.querySelector(".amp-say");
   const W=640,H=340,R=11,VR=12,SPEED=140,RUN=125;
   const AGIT=40,SUPER=80;                                     /* the meter's stage lines: agitated from 40, super agitated from 80 */
@@ -7507,12 +7688,12 @@ window.protoHud=function(rootId,cfg){
   const box=(p,r)=>({x:p.x-r,y:p.y-r,w:2*r,h:2*r});
   const solid=b=>b.x<12||b.y<12||b.x+b.w>W-12||b.y+b.h>H-12||OBJ.some(o=>hit(b,o));
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-  const keys={};let ptr=null,holdBtn=false,S,last="",start="agitated",red=false,aura=false,show=true;
+  const keys={};let ptr=null,holdBtn=false,S,last="",start=root.dataset.start||"agitated",red=false,aura=false,show=true;
   function say(t,tone){if(t===last)return;last=t;sayEl.textContent=t;sayEl.className="amp-say"+(tone?" "+tone:"")}
   const stage=v=>v.unc?"unc":v.meter>=SUPER?"super":v.meter>=AGIT?"agitated":"calm";
   const NAME={calm:"Calm",agitated:"Agitated",super:"Super agitated",unc:"Unconscious"};
   function reset(){
-    const v={x:470,y:120,meter:{calm:0,agitated:60,super:92,unc:0}[start],health:100,unc:start==="unc",vx:RUN*.8,vy:RUN*.6,ouch:0,diag:0,diagDone:false,rev:0,flame:0};
+    const v={x:470,y:120,meter:{calm:0,agitated:60,super:92,unc:0}[start],health:100,unc:start==="unc",vx:RUN*.8,vy:RUN*.6,ouch:0,diag:0,diagDone:false,treat:0,treated:false,rev:0,flame:0};
     S={t:0,droid:{x:90,y:170},v,shake:0,boom:0,hold:0,prev:stage(v),hits:[]};
     say({calm:"A calm victim. Hold Interact next to them to diagnose.",agitated:"An agitated victim. Walk to them and hold Interact to calm them.",super:"A super agitated victim is running into things and getting hurt. Catch them.",unc:"An unconscious victim. Hold Interact next to them to revive them with CPR."}[start]);
   }
@@ -7521,7 +7702,7 @@ window.protoHud=function(rootId,cfg){
     const before=stage(v);v.meter=Math.min(100,v.meter+ADD[kind]);
     if(kind==="boom"){S.shake=.5;S.boom=.6}else v.flame=3;
     const now=stage(v),what=kind==="boom"?"An explosion nearby":"A hazard reached the victim";
-    if(v.diag>0&&!v.diagDone&&now!=="calm"){v.diag=0;say(what+" in the middle of the diagnosis minigame. The minigame stopped and the victim is back at step 1: calm them first.","bad");return}
+    if((v.diag>0||v.treat>0)&&now!=="calm"){const which=v.treat>0?"treatment":"diagnosis";v.diag=0;v.treat=0;say(what+" in the middle of the "+which+" minigame. The minigame stopped and the victim is back at step 1: calm them first.","bad");return}
     if(before==="calm"&&now!=="calm")say(what+". The calm victim is "+NAME[now].toLowerCase()+" again"+(v.diagDone?". The diagnosis already found is kept.":"."),"bad");
     else if(now==="super"&&before!=="super")say(what+". The meter passed stage 1: the victim is super agitated and starts running.","bad");
     else say(what+". The meter rose"+(now===before?", still "+NAME[now].toLowerCase()+".":"."),"bad");
@@ -7547,8 +7728,9 @@ window.protoHud=function(rootId,cfg){
       if(st==="unc"){v.rev+=dt/CPR;S.hold=v.rev;say("CPR (Chest Compressions). Keep holding.");if(v.rev>=1){v.unc=false;v.rev=0;v.meter=0;v.health=Math.max(v.health,30);say("The victim is breathing again and calm. Hold Interact to diagnose.","good")}}
       else if(st==="super"){v.meter=SUPER-1;say("Caught. The victim drops back to agitated and stops running. Keep holding to calm them.","good")}
       else if(st==="agitated"){v.meter-=CALM*dt;S.hold=1-(v.meter-AGIT)/(SUPER-AGIT);say("The calm minigame (Calm Breathing). Keep holding.");if(v.meter<AGIT){v.meter=0;say("The victim is calm. Hold Interact to diagnose.","good")}}
-      else if(!v.diagDone){v.diag+=dt/DIAG;S.hold=v.diag;say("Diagnosing. Try an event button now to see the minigame stop.");if(v.diag>=1){v.diagDone=true;v.diag=0;say("Diagnosed. The victim is ready for treatment, step 3. An event now makes them agitated, but the diagnosis is kept.","good")}}
-      else say("Already diagnosed: ready for treatment.");
+      else if(v.diagDone&&!v.treated){v.treat+=dt/DIAG;S.hold=v.treat;say("Treating (step 3). Keep holding.");if(v.treat>=1){v.treated=true;v.treat=0;say("Treated. The victim is ready to be carried to the triage zone.","good")}}
+      else if(!v.diagDone){v.diag+=dt/DIAG;S.hold=v.diag;say("Diagnosing. Try an event button now to see the minigame stop.");if(v.diag>=1){v.diagDone=true;v.diag=0;say("Diagnosed. Keep holding Interact to treat them (step 3). An event now makes them agitated, but the diagnosis is kept.","good")}}
+      else say("Treated: ready to be carried to the triage zone.");
     }else if(holding&&!near)say("Get closer to the victim.");
     if(v.flame>0)v.flame-=dt;if(S.shake>0)S.shake-=dt;if(S.boom>0)S.boom-=dt;
     S.hits=S.hits.filter(h=>(h.t-=dt)>0);
@@ -7569,7 +7751,7 @@ window.protoHud=function(rootId,cfg){
     if(v.flame>0){for(let i=0;i<3;i++){const fx=v.x-26+i*26,fy=v.y+22+Math.sin(S.t*9+i)*2;g.fillStyle="#FF9A1F";g.beginPath();g.ellipse(fx,fy,7,10,0,0,7);g.fill();g.fillStyle="#FFE07A";g.beginPath();g.ellipse(fx,fy+2,3.5,5,0,0,7);g.fill()}}
     g.fillStyle={calm:"#9EDDC4",agitated:"#F08A5D",super:"#D0453A",unc:"#9AA5B1"}[st];g.beginPath();g.arc(x,y,VR,0,7);g.fill();g.strokeStyle="#22302B";g.lineWidth=2;g.stroke();
     if(S.hold>0){g.strokeStyle="#1E7A4C";g.lineWidth=4;g.beginPath();g.arc(x,y,VR+6,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,S.hold));g.stroke()}
-    label(NAME[st]+(v.diagDone&&st==="calm"?" · diagnosed":""),x,y-VR-10,{calm:"#1E5C40",agitated:"#9A4A16",super:"#B3342B",unc:"#4A5560"}[st]);
+    label(NAME[st]+(st==="calm"?(v.treated?" · treated":v.diagDone?" · diagnosed":""):""),x,y-VR-10,{calm:"#1E5C40",agitated:"#9A4A16",super:"#B3342B",unc:"#4A5560"}[st]);
     if(st==="super"||v.health<100){g.fillStyle="#22302B";g.fillRect(x-18,y+VR+6,36,5);g.fillStyle=v.health>40?"#3F8F6B":"#D0453A";g.fillRect(x-18,y+VR+6,36*v.health/100,5)}
     /* the droid */
     g.fillStyle=red?"#E2513C":"#6E8FB8";g.beginPath();g.arc(d.x,d.y,R,0,7);g.fill();g.strokeStyle="#22302B";g.lineWidth=2;g.stroke();label(red?"Red":"Droid",d.x,d.y+R+13);
@@ -7600,11 +7782,15 @@ window.protoHud=function(rootId,cfg){
   db.onclick=()=>{red=!red;db.setAttribute("aria-pressed",red);db.textContent="Droid: "+(red?"Red":"other");ab.disabled=!red;if(!red){aura=false;ab.setAttribute("aria-pressed","false")}say(red?"Playing as Red. Switch the aura on to calm without a minigame.":"Playing as another droid: no aura, the calm minigame instead.");cv.focus({preventScroll:true})};
   ab.onclick=()=>{aura=!aura;ab.setAttribute("aria-pressed",aura);say(aura?"Red’s aura is on.":"Red’s aura is off.");cv.focus({preventScroll:true})};
   root.querySelector('[data-a="show"]').onchange=e=>{show=e.target.checked};
-  root.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{start=b.dataset.start;root.querySelectorAll("[data-start]").forEach(x=>x.setAttribute("aria-pressed",x===b));reset();cv.focus({preventScroll:true})});
+  root.querySelectorAll(".amp-seg [data-start]").forEach(b=>b.onclick=()=>{start=b.dataset.start;root.querySelectorAll("[data-start]").forEach(x=>x.setAttribute("aria-pressed",x===b));reset();cv.focus({preventScroll:true})});
   reset();
   let lt=0;function loop(t){const dt=Math.min(.05,(t-lt)/1000||0);lt=t;if(cv.offsetParent){step(dt);draw()}requestAnimationFrame(loop)}
   requestAnimationFrame(loop);
-  window.meterProto={state:()=>S,step,event,keys,setHold:b=>{holdBtn=b},setRed:(r,a)=>{if(r!==red)db.click();if(a!==undefined&&a!==aura)ab.click()},start:k=>root.querySelector('[data-start="'+k+'"]').click()};
+  const api={root,state:()=>S,step,event,keys,setHold:b=>{holdBtn=b},setRed:(r,a)=>{if(r!==red)db.click();if(a!==undefined&&a!==aura)ab.click()},start:k=>{start=k;reset()}};
+  if(root.id==="meterProto")window.meterProto=api;
+  return api;
+  }
+  window.meterProtos=[...document.querySelectorAll(".amp")].map(make);
 })();
 fullReset();fillDocs();paintShell(false);fromHash();
 </script>
