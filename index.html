@@ -2614,6 +2614,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
     <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
     <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
     <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+    <button type="button" data-a="reset">Reset</button>
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
@@ -2635,6 +2636,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
     <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
     <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
     <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+    <button type="button" data-a="reset">Reset</button>
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
@@ -2656,6 +2658,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
     <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
     <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
     <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+    <button type="button" data-a="reset">Reset</button>
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
@@ -2677,6 +2680,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
     <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
     <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
     <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+    <button type="button" data-a="reset">Reset</button>
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
@@ -2704,6 +2708,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
     <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
     <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
     <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+    <button type="button" data-a="reset">Reset</button>
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
@@ -2725,6 +2730,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
     <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
     <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
     <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+    <button type="button" data-a="reset">Reset</button>
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
@@ -2746,6 +2752,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
     <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
     <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
     <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+    <button type="button" data-a="reset">Reset</button>
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
@@ -2767,6 +2774,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
     <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
     <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
     <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+    <button type="button" data-a="reset">Reset</button>
   </div>
   <p class="amp-note">Lo-fi. In the game the meter is hidden; it is shown here to see what happens. How much each event adds and how fast calming goes are placeholders.</p>
 </div>
@@ -2798,6 +2806,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
     <button type="button" data-a="droid" aria-pressed="false">Droid: other</button>
     <button type="button" data-a="aura" aria-pressed="false" disabled>Red’s aura</button>
     <label class="amp-chk"><input type="checkbox" data-a="show" checked> Show the meter</label>
+    <button type="button" data-a="reset">Reset</button>
   </div>
   <ul class="amp-how">
     <li>Hold the round <b>Interact</b> button on the room, or E, next to the victim.</li>
@@ -7780,6 +7789,10 @@ window.protoHud=function(rootId,cfg){
   ab.onclick=()=>{aura=!aura;ab.setAttribute("aria-pressed",aura);say(aura?"Red’s aura is on.":"Red’s aura is off.");cv.focus({preventScroll:true})};
   root.querySelector('[data-a="show"]').onchange=e=>{show=e.target.checked};
   root.querySelectorAll(".amp-seg [data-start]").forEach(b=>b.onclick=()=>{start=b.dataset.start;root.querySelectorAll("[data-start]").forEach(x=>x.setAttribute("aria-pressed",x===b));reset();cv.focus({preventScroll:true})});
+  root.querySelector('[data-a="reset"]').onclick=()=>{reset();cv.focus({preventScroll:true})};
+  /* inside a row that opens (the victim rows): start fresh and take the keyboard as soon as it opens */
+  const det=root.closest("details");
+  if(det)det.addEventListener("toggle",()=>{if(det.open){reset();requestAnimationFrame(()=>cv.focus({preventScroll:true}))}});
   reset();
   let lt=0;function loop(t){const dt=Math.min(.05,(t-lt)/1000||0);lt=t;if(cv.offsetParent){step(dt);draw()}requestAnimationFrame(loop)}
   requestAnimationFrame(loop);
