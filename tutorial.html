@@ -164,7 +164,8 @@ table.deb td:first-child{font-weight:800;white-space:nowrap}
   <button class="x" type="button" data-close="help" aria-label="Close">✕</button>
   <h2>How this prototype works</h2>
   <h3>The seven areas</h3>
-  <p><b>1</b> Start and first triage zone. <b>2</b> A heavy shelf blocks the way in: push it. Heath is hurt; bring him to a triage zone. Fallen debris blocks area 3 and cannot be moved: after Heath is safe an explosion shoves it aside. <b>3</b> The door north is locked. The lower half is flooded. Save the victim there, and Cam bursts through the door. <b>4</b> Two victims on the left, the triage zone on the right, a first responder by it. Bring both in and he removes the safety barricade. <b>5</b> Two burst pipes flood the room and their current pushes droids back. Push a storage chest against each pipe, clear the drain, and the anti-flood door opens once the room is dry. <b>6</b> Fire spreads from the generator and smoke overheats droids. Put the fire out with the extinguisher. <b>7</b> A timed run: three victims to the ambulance.</p>
+  <p>The rooms follow the Tutorial level design board. The board is drawn at an angle; here the same plan is seen from straight above, so sizes are close but not exact, the pipe positions are approximate and the raised paths with slopes in area 5 are not modelled.</p>
+  <p><b>1</b> Start and first triage zone. <b>2</b> A heavy shelf blocks the corridor north: push it. Heath is hurt; bring him to a triage zone. Fallen debris blocks area 3 and cannot be moved: after Heath is safe an explosion shoves it aside. <b>3</b> The rest area. The door north is locked, and the room to the south is flooded. Save the victim there, and Cam bursts through the door. <b>4</b> Two victims on the left, the triage zone on the right, a first responder by it. Bring both in and he removes the safety barricade. <b>5</b> Two burst pipes flood the room and their current pushes droids back. Push a storage chest against each pipe, clear the drain, and the anti-flood door opens once the room is dry. <b>6</b> Fire spreads from the generator and smoke overheats droids. Put the fire out with the extinguisher; its side door back to area 4 is jammed until then. <b>7</b> The responder clears the two exits on the left of area 4. A timed run: three victims to the ambulance in the yard.</p>
   <h3>Victims</h3>
   <p>Interact next to a victim to open their menu. An agitated victim must be calmed first (Calm Breathing, or Red’s aura near them). An unconscious one needs Chest Compressions. Then use Talk, X-ray and Stethoscope to work out what is wrong, and pick the treatment. A treatment that does not match is a misdiagnosis. Victims in water or fire must be moved out before treatment. Any victim can be carried out treated or not.</p>
   <h3>Controls</h3>
@@ -183,22 +184,33 @@ const cv=$("game"),g=cv.getContext("2d");
 const coarse=matchMedia("(pointer:coarse)").matches;if(coarse)document.body.classList.add("coarse");
 const IMG={};for(const k of["red","cam"]){const i=new Image();i.src="head-"+k+".png";IMG[k]=i}
 // ------------------------------------------------------------------ world
+// Laid out from the Tutorial level design board (ld-m0-map): the board is drawn at an angle, this is the same plan seen from straight above
 const AREAS=[
- {id:1,x:0,y:1000,w:420,h:400},
- {id:2,x:0,y:560,w:620,h:400},
- {id:3,x:660,y:560,w:500,h:400},
- {id:4,x:480,y:80,w:820,h:440},
- {id:5,x:1340,y:300,w:560,h:500},
- {id:6,x:1940,y:300,w:460,h:500},
- {id:7,x:400,y:-420,w:1000,h:460}];
+ {id:1,x:1024,y:2040,w:241,h:425,main:1},
+ {id:2,x:856,y:1381,w:381,h:263,main:1},
+ {id:3,x:400,y:1381,w:412,h:264,main:1},
+ {id:3,x:525,y:1645,w:125,h:105},
+ {id:3,x:356,y:1750,w:369,h:325},
+ {id:4,x:381,y:938,w:856,h:406,main:1},
+ {id:5,x:1467,y:1866,w:754,h:368,main:1},
+ {id:6,x:1742,y:1029,w:449,h:581,main:1},
+ {id:7,x:62,y:610,w:282,h:690,main:1},
+ {id:7,x:340,y:610,w:429,h:290},
+ {id:7,x:42,y:37,w:745,h:538}];
 const DOORS=[
- {x:170,y:960,w:80,h:40,a:1,b:2},
- {x:620,y:700,w:40,h:80,a:2,b:3},
- {x:880,y:520,w:80,h:40,a:3,b:4},
- {x:1300,y:380,w:40,h:80,a:4,b:5},
- {x:1900,y:520,w:40,h:80,a:5,b:6},
- {x:880,y:40,w:80,h:40,a:4,b:7}];
-const FLOODA3={x:660,y:780,w:500,h:180};
+ {x:1075,y:1644,w:150,h:396,a:1,b:2},
+ {x:812,y:1562,w:44,h:75,a:2,b:3},
+ {x:612,y:1344,w:100,h:37,a:3,b:4},
+ {x:1237,y:1100,w:468,h:100,a:4,b:5},
+ {x:1475,y:1200,w:100,h:666,a:4,b:5},
+ {x:1705,y:1100,w:37,h:100,a:4,b:6},
+ {x:2012,y:1610,w:113,h:256,a:5,b:6},
+ {x:344,y:987,w:37,h:100,a:4,b:7},
+ {x:400,y:900,w:100,h:38,a:4,b:7},
+ {x:200,y:575,w:100,h:35,a:7,b:7},
+ {x:437,y:575,w:100,h:35,a:7,b:7}];
+const FLOODA3={x:356,y:1750,w:369,h:325};
+const rectsOf=id=>AREAS.filter(a=>a.id===id);
 // Dash: in Unity (PlayerController.RequestDash) but not in the library droid controls yet. Off until it has a place.
 const DASH=false;
 const C={holdCheck:.45,speed:150,R:14,dash:3,dashT:.18,dashCD:1.1,carry:.7,push:{light:.75,medium:.5,heavy:.25},
@@ -206,62 +218,64 @@ const C={holdCheck:.45,speed:150,R:14,dash:3,dashT:.18,dashCD:1.1,carry:.7,push:
 let S;
 function newState(){
  const obs=[
-  {id:"shelf",kind:"shelf",label:"Shelf (heavy)",x:172,y:960,w:76,h:40,push:"heavy",col:"#6B5540",tag:false},
-  {id:"debris",kind:"debris",label:"Fallen debris (fixed)",x:620,y:700,w:40,h:80,push:false,col:"#6E6A64",tag:false},
-  {id:"door34",kind:"door",label:"Locked door",x:880,y:520,w:80,h:40,push:false,col:"#5867C9",tag:false},
-  {id:"barricade",kind:"barricade",label:"Safety barricade (fixed)",x:1300,y:380,w:40,h:80,push:false,col:"#D9483B",tag:false},
-  {id:"flooddoor",kind:"door",label:"Anti-flood door",x:1900,y:520,w:40,h:80,push:false,col:"#5867C9",tag:false},
-  {id:"exitdebris",kind:"debris",label:"Debris at the main exit",x:880,y:40,w:80,h:40,push:false,col:"#6E6A64",tag:false},
-  // area 1 set pieces
-  {id:"shelves",kind:"decor",label:"Storage shelves",x:10,y:1020,w:120,h:34,push:false,col:"#8A6B4E"},
-  // area 2
-  {kind:"decor",label:"Shelf",x:30,y:600,w:30,h:130,push:false,col:"#6B5540"},
-  // area 3
-  {kind:"decor",label:"Sofa (rest area)",x:700,y:580,w:110,h:30,push:false,col:"#E58A3C"},
+  {id:"shelf",kind:"shelf",label:"Shelf (heavy)",x:1077,y:1650,w:146,h:40,push:"heavy",col:"#6B5540",tag:false},
+  {id:"debris",kind:"debris",label:"Fallen debris (fixed)",x:812,y:1562,w:44,h:75,push:false,col:"#6E6A64",tag:false},
+  {id:"door34",kind:"door",label:"Locked door",x:612,y:1344,w:100,h:37,push:false,col:"#5867C9",tag:false},
+  {id:"barricade",kind:"barricade",label:"Safety barricade (fixed)",x:1237,y:1100,w:38,h:100,push:false,col:"#D9483B",tag:false},
+  {id:"firedoor",kind:"door",label:"Side door (jammed)",x:1705,y:1100,w:37,h:100,push:false,col:"#5867C9",tag:false},
+  {id:"flooddoor",kind:"door",label:"Anti-flood door",x:2012,y:1836,w:113,h:30,push:false,col:"#5867C9",tag:false},
+  {id:"exitdebris",kind:"debris",label:"Debris at the exit",x:344,y:987,w:37,h:100,push:false,col:"#6E6A64",tag:false},
+  {id:"exitdebris2",kind:"debris",label:"Debris at the exit",x:400,y:900,w:100,h:38,push:false,col:"#6E6A64",tag:false},
+  // area 1: the first aid shelves with Heath's photo
+  {id:"shelves",kind:"decor",label:"Storage shelves",x:1030,y:2090,w:34,h:140,push:false,col:"#8A6B4E"},
+  // area 3: rest area sofa, and the heavy shelf in the flooded room
+  {kind:"decor",label:"Sofa (rest area)",x:410,y:1388,w:110,h:28,push:false,col:"#E58A3C"},
+  {kind:"shelf",label:"Shelf (heavy)",x:551,y:1844,w:30,h:120,push:"heavy",col:"#6B5540"},
   // area 4 tables and benches
-  {kind:"table",label:"Long table (heavy)",x:700,y:140,w:30,h:130,push:"heavy",col:"#F3D58A"},
-  {kind:"table",label:"Long table (heavy)",x:820,y:300,w:150,h:30,push:"heavy",col:"#F3D58A"},
-  {kind:"table",label:"Long table (heavy)",x:690,y:420,w:120,h:28,push:"heavy",col:"#F3D58A"},
-  {kind:"bench",label:"Bench (medium)",x:910,y:130,w:26,h:110,push:"medium",col:"#8BD07A"},
-  {kind:"bench",label:"Bench (medium)",x:1010,y:400,w:110,h:26,push:"medium",col:"#8BD07A"},
+  {kind:"bench",label:"Bench (medium)",x:494,y:1167,w:110,h:26,push:"medium",col:"#8BD07A"},
+  {kind:"table",label:"Long table (heavy)",x:652,y:984,w:30,h:130,push:"heavy",col:"#F3D58A"},
+  {kind:"bench",label:"Bench (medium)",x:757,y:1099,w:26,h:110,push:"medium",col:"#8BD07A"},
+  {kind:"table",label:"Long table (heavy)",x:819,y:1069,w:150,h:30,push:"heavy",col:"#F3D58A"},
+  {kind:"bench",label:"Bench (medium)",x:925,y:987,w:110,h:26,push:"medium",col:"#8BD07A"},
+  {kind:"table",label:"Long table (heavy)",x:831,y:1236,w:120,h:28,push:"heavy",col:"#F3D58A"},
   // area 5
-  {id:"pipe1",kind:"pipe",label:"Burst water pipe",x:1700,y:395,w:34,h:70,push:false,col:"#7B8794",tag:false},
-  {id:"pipe2",kind:"pipe",label:"Burst water pipe",x:1700,y:635,w:34,h:70,push:false,col:"#7B8794",tag:false},
-  {id:"chest1",kind:"chest",label:"Storage chest (medium)",x:1450,y:404,w:56,h:56,push:"medium",col:"#C24FD6",tag:false},
-  {id:"chest2",kind:"chest",label:"Storage chest (medium)",x:1470,y:642,w:56,h:56,push:"medium",col:"#C24FD6",tag:false},
-  {id:"drainrock",kind:"rock",label:"Debris on the drain (medium)",x:1806,y:712,w:48,h:48,push:"medium",col:"#8C8F9C",tag:false},
+  {id:"pipe1",kind:"pipe",label:"Burst water pipe",x:1834,y:1915,w:34,h:70,push:false,col:"#7B8794",tag:false},
+  {id:"pipe2",kind:"pipe",label:"Burst water pipe",x:2010,y:2115,w:34,h:70,push:false,col:"#7B8794",tag:false},
+  {id:"chest1",kind:"chest",label:"Storage chest (medium)",x:1518,y:1922,w:56,h:56,push:"medium",col:"#C24FD6",tag:false},
+  {id:"chest2",kind:"chest",label:"Storage chest (medium)",x:1572,y:2122,w:56,h:56,push:"medium",col:"#C24FD6",tag:false},
+  {id:"drainrock",kind:"rock",label:"Debris on the drain (medium)",x:2159,y:2150,w:48,h:48,push:"medium",col:"#8C8F9C",tag:false},
   // area 6
-  {id:"gen",kind:"gen",label:"Power generator",x:2300,y:350,w:76,h:64,push:false,col:"#B3342B",tag:false},
+  {id:"gen",kind:"gen",label:"Power generator",x:2022,y:1202,w:76,h:64,push:false,col:"#B3342B",tag:false},
   // area 7
-  {kind:"rock",label:"Fallen debris",x:860,y:-300,w:90,h:80,push:false,col:"#6E6A64"},
-  {kind:"table",label:"Long table (heavy)",x:600,y:-210,w:150,h:30,push:"heavy",col:"#F3D58A"},
-  {kind:"table",label:"Long table (heavy)",x:1020,y:-260,w:30,h:140,push:"heavy",col:"#F3D58A"},
-  {kind:"bench",label:"Bench (medium)",x:690,y:-70,w:120,h:26,push:"medium",col:"#8BD07A"},
-  {id:"amb",kind:"amb",label:"Ambulance",x:1250,y:-405,w:120,h:56,push:false,col:"#F2D23C"}];
+  {kind:"rock",label:"Fallen debris",x:62,y:1048,w:90,h:80,push:false,col:"#6E6A64"},
+  {kind:"table",label:"Long table (heavy)",x:175,y:705,w:150,h:30,push:"heavy",col:"#F3D58A"},
+  {kind:"bench",label:"Bench (medium)",x:201,y:1061,w:26,h:110,push:"medium",col:"#8BD07A"},
+  {kind:"shelf",label:"Shelf (heavy)",x:597,y:742,w:30,h:120,push:"heavy",col:"#6B5540"},
+  {id:"amb",kind:"amb",label:"Ambulance",x:329,y:240,w:120,h:56,push:false,col:"#F2D23C"}];
  const V=(id,name,x,y,state,conds,extra)=>Object.assign({id,name,x,y,state,conds,treated:[],extracted:false,lost:false,tag:false,known:false,settle:0,clues:{},kind:"victim"},extra||{});
  return {
   t:0,time:0,over:false,started:false,
-  P:{x:200,y:1330,vx:0,vy:0,face:{x:0,y:-1},dashT:0,dashCD:0,wl:0,carry:null,ext:false},
+  P:{x:1075,y:2387,vx:0,vy:0,face:{x:0,y:-1},dashT:0,dashCD:0,wl:0,carry:null,ext:false},
   d:"red",party:["red"],D:{red:{hp:100,ab:100,on:false},cam:{hp:100,ab:100,on:false}},
   obs,
   vic:[
-   V("heath","Heath",430,780,"normal",["bleeding"],{npc:true}),
-   V("v2","Mei",1040,890,"normal",["fracture"]),
-   V("v3","Arif",560,170,"agitated",["head"]),
-   V("v4","Siti",585,470,"normal",["choking"]),
-   V("v5","Jun",520,-330,"unconscious",["bleeding"]),
-   V("v6","Rana",800,-150,"normal",["fracture"]),
-   V("v7","Tom",1180,-60,"agitated",["panic"])],
+   V("heath","Heath",944,1440,"normal",["bleeding"],{npc:true}),
+   V("v2","Mei",437,1876,"normal",["fracture"]),
+   V("v3","Arif",441,1287,"agitated",["head"]),
+   V("v4","Siti",717,999,"normal",["choking"]),
+   V("v5","Jun",144,670,"unconscious",["bleeding"]),
+   V("v6","Rana",155,1219,"normal",["fracture"]),
+   V("v7","Tom",707,832,"agitated",["panic"])],
   zones:[
-   {id:"t1",label:"Triage zone",x:110,y:1300,r:62,area:1,tag:false},
-   {id:"t2",label:"Rest area (triage zone)",x:760,y:650,r:56,area:3,tag:false},
-   {id:"t3",label:"Triage zone",x:1210,y:180,r:58,area:4,tag:false},
-   {id:"amb",label:"Extraction zone (ambulance)",x:1310,y:-290,r:85,area:7,amb:true,tag:false}],
-  npc:{x:1150,y:270,tag:false,talked:false,label:"First responder"},
-  ext:{x:1975,y:740,held:false,tag:false,label:"Fire extinguisher"},
-  drain:{x:1830,y:736,tag:false,label:"Drain"},
+   {id:"t1",label:"Triage zone",x:1159,y:2350,r:62,area:1,tag:false},
+   {id:"t2",label:"Rest area (triage zone)",x:460,y:1475,r:56,area:3,tag:false},
+   {id:"t3",label:"Triage zone",x:1110,y:1226,r:58,area:4,tag:false},
+   {id:"amb",label:"Extraction zone (ambulance)",x:389,y:400,r:110,area:7,amb:true,tag:false}],
+  npc:{x:1131,y:1074,tag:false,talked:false,label:"First responder"},
+  ext:{x:1790,y:1536,held:false,tag:false,label:"Fire extinguisher"},
+  drain:{x:2183,y:2174,tag:false,label:"Drain"},
   water:1,
-  fires:[[2250,560,1],[2320,520,1],[2180,470,1],[2100,390,0],[2120,620,0],[2200,720,0],[2050,500,0],[2330,640,0],[2040,360,0]].map(f=>({x:f[0],y:f[1],on:!!f[2],hp:1,tag:false,label:"Fire"})),
+  fires:[[2132,1334,1],[1944,1314,1],[2120,1480,1],[1990,1420,0],[1869,1254,0],[1770,1305,0],[1770,1243,0],[1885,1460,0],[1896,1569,0]].map(f=>({x:f[0],y:f[1],on:!!f[2],hp:1,tag:false,label:"Fire"})),
   spread:0,smoke:0,heat:0,
   explored:{1:true},
   F:{shelfMoved:false,heathSaved:false,debrisClear:false,v2Saved:false,cam:false,a4:0,barricade:false,drained:false,floodOpen:false,firesOut:false,rush:false,rushT:0,ended:false,timeUp:false},
@@ -348,7 +362,7 @@ function explosion(){S.shake=.6;S.flash=.5}
 function heathSaved(){
  S.F.heathSaved=true;
  say([["heath","Red? You came for me… thank you."],["heath","My team is still in there. Please, save them."],["red","I will! Leave it to me."]],()=>{
-  explosion();const d=S.obs.find(o=>o.id==="debris");d.x=545;d.y=880;d.w=60;d.h=60;d.label="Fallen debris (shoved aside)";S.F.debrisClear=true;
+  explosion();const d=S.obs.find(o=>o.id==="debris");d.x=870;d.y=1470;d.w=60;d.h=60;d.label="Fallen debris (shoved aside)";S.F.debrisClear=true;
   setTimeout(()=>toast("Another explosion! Something shifted in area 2."),300)});
 }
 function v2Saved(){
@@ -363,7 +377,7 @@ function a4Done(){
 }
 function startRush(){
  S.F.rush=true;S.F.rushT=C.rushTime;
- say([["resp","You made it back! I cleared the main exit."],["resp","Three more people are trapped past it, and the building won’t hold much longer. Get them to the ambulance, fast!"]],()=>{S.obs.find(o=>o.id==="exitdebris").gone=true;explosion()});
+ say([["resp","You made it back! I cleared the main exit."],["resp","Three more people are trapped past it, and the building won’t hold much longer. Get them to the ambulance, fast!"]],()=>{S.obs.find(o=>o.id==="exitdebris").gone=true;S.obs.find(o=>o.id==="exitdebris2").gone=true;explosion()});
 }
 function finishMission(){
  if(S.over)return;S.over=true;
@@ -391,6 +405,7 @@ function context(){
  if(!r.e&&S.F.firesOut&&!S.F.rush&&dist(S.npc,P)<90)r.e="Talk";
  const door=S.obs.find(o=>o.id==="door34");if(!r.e&&!door.gone&&dist(ctr(door),P)<60)r.e="Try door";
  const fd=S.obs.find(o=>o.id==="flooddoor");if(!r.e&&!fd.gone&&dist(ctr(fd),P)<64)r.e="Try door";
+ const sd=S.obs.find(o=>o.id==="firedoor");if(!r.e&&!sd.gone&&dist(ctr(sd),P)<64)r.e="Try door";
  if(!r.e&&!P.ext&&!S.ext.held&&dist(S.ext,P)<50)r.e="Pick up";
  if(!r.e&&P.ext)r.e="Hold: spray";
  if(!r.e&&areaAt(P.x,P.y)===7&&dist(S.zones[3],P)<S.zones[3].r)r.e="End mission";
@@ -409,6 +424,7 @@ function interact(){
  if(c.e==="Try door"){
   const fd=S.obs.find(o=>o.id==="flooddoor");
   if(!fd.gone&&dist(ctr(fd),P)<64){say([["red","An anti-flood door. It won’t open while the room is still flooded."]]);return}
+  const sd=S.obs.find(o=>o.id==="firedoor");if(!sd.gone&&dist(ctr(sd),P)<64){say([["red","It’s jammed, and smoke is leaking under it. There must be another way in."]]);return}
   S.M.doorTried=true;say([["red","It’s locked tight. Somebody is calling for help on the flooded side of the room. I should look there first."]]);return}
  if(c.e==="Pick up"){P.ext=true;S.ext.held=true;toast("Picked up the fire extinguisher. Hold Interact near a fire to spray. X drops it.");return}
  if(c.e==="End mission"){
@@ -573,7 +589,7 @@ function moveAxis(dx,dy){
 }
 function jets(){
  // each open pipe pushes water west along its band; a chest touching the pipe blocks it; a chest between droid and pipe shields the droid
- const out=[];for(const id of ["pipe1","pipe2"]){const p=S.obs.find(o=>o.id===id);const band={x:1340,y:id==="pipe1"?300:550,w:p.x-1340,h:250};
+ const out=[];for(const id of ["pipe1","pipe2"]){const p=S.obs.find(o=>o.id===id);const A5=rectsOf(5)[0];const band={x:A5.x,y:id==="pipe1"?A5.y:A5.y+A5.h/2,w:p.x-A5.x,h:A5.h/2};
   const blocked=S.obs.some(o=>o.kind==="chest"&&o.x+o.w>=p.x-6&&o.x<p.x&&Math.min(o.y+o.h,p.y+p.h)-Math.max(o.y,p.y)>=28);
   out.push({p,band,blocked})}return out}
 function update(dt){
@@ -614,21 +630,29 @@ function update(dt){
  // area 5 water
  if(S.F.barricade){const J=jets();const open=J.filter(j=>!j.blocked).length;const rock=S.obs.find(o=>o.id==="drainrock");const drainClear=!circRect(S.drain.x,S.drain.y,14,rock)&&!(Math.hypot(P.x-S.drain.x,P.y-S.drain.y)<20);
   S.drainClear=drainClear;
-  if(open)S.water=Math.min(1,S.water+.05*dt*open);else if(drainClear)S.water=Math.max(0,S.water-.07*dt);
+  // water comes in through each open pipe and goes out through a clear drain, so the level always reacts
+  const flow=.05*open-(drainClear?.08:0);S.waterFlow=flow;S.water=Math.max(0,Math.min(1,S.water+flow*dt));
+  if(drainClear&&!S._drainMsg&&areaAt(P.x,P.y)===5){S._drainMsg=true;toast(open?"The drain is clear and gurgling. Block the pipes so it can keep up.":"The drain is clear. The water is going down!",3.2)}
   if(S.water<=0&&!S.F.drained){S.F.drained=true;S.obs.find(o=>o.id==="flooddoor").gone=true;toast("Beep beep! The room is dry and the anti-flood door opens.",3.5);S.F.floodOpen=true}}
  // area 6 fire
  const spreadFires=S.fires.filter(f=>f.on).length;
  if(S.explored[6]&&!S.F.firesOut){
-  S.spread+=dt;if(S.spread>7){S.spread=0;const off=S.fires.filter(f=>!f.on&&S.fires.some(o=>o.on&&dist(o,f)<170));if(off.length){const f=off[Math.random()*off.length|0];f.on=true;f.hp=1}}
-  S.smoke=Math.min(1,S.smoke+.022*dt*Math.max(1,spreadFires/2));
+  const inRoom=areaAt(P.x,P.y)===6;
+  if(inRoom)S.spread+=dt;if(S.spread>7){S.spread=0;const off=S.fires.filter(f=>!f.on&&S.fires.some(o=>o.on&&dist(o,f)<170));if(off.length){const f=off[Math.random()*off.length|0];f.on=true;f.hp=1}}
+  // smoke builds up the longer a droid lingers in the room, and clears while nobody is in it
+  if(inRoom)S.smoke=Math.min(1,S.smoke+.022*dt*Math.max(1,spreadFires/2));else S.smoke=Math.max(0,S.smoke-.08*dt);
  }
- if(!spreadFires&&S.explored[6]){S.smoke=Math.max(0,S.smoke-.1*dt);if(!S.F.firesOut){S.F.firesOut=true;moveResponder();say([["red","Phew, the fire is out. The generator is still burning, but it isn’t spreading now."],["cam","Let’s head back to the first responder. He was waving at us!"]])}}
+ if(!spreadFires&&S.explored[6]){S.smoke=Math.max(0,S.smoke-.1*dt);if(!S.F.firesOut){S.F.firesOut=true;moveResponder();say([["red","Phew, the fire is out. The generator is still burning, but it isn’t spreading now."],["cam","The side door is free now. Let’s head back to the first responder, he was waving at us!"]],()=>{S.obs.find(o=>o.id==="firedoor").gone=true;explosion()})}}
+ // the generator's own fire relights a moment after it is sprayed
+ if(S.genOut>0){S.genOut-=dt}else S.genHp=Math.min(1,(S.genHp??1)+dt*.5);
  // spraying
- if(P.ext&&held.E){S.sprayT=(S.sprayT||0)+dt;for(const f of S.fires){if(f.on&&dist(f,P)<95){f.hp-=dt*.9;if(f.hp<=0){f.on=false}}}if(Math.random()<.8)S.sprays.push({x:P.x+P.face.x*16,y:P.y+P.face.y*16,vx:P.face.x*220+(Math.random()-.5)*80,vy:P.face.y*220+(Math.random()-.5)*80,t:0})}
+ if(P.ext&&held.E){S.sprayT=(S.sprayT||0)+dt;const hit=(x,y)=>{const dx=x-P.x,dy=y-P.y,d=Math.hypot(dx,dy);return d<45||(d<130&&(dx*P.face.x+dy*P.face.y)/d>.6)};
+  for(const f of S.fires){if(f.on&&hit(f.x,f.y)){f.hp-=dt*.9;if(f.hp<=0){f.on=false}}}
+  const ge=ctr(S.obs.find(o=>o.id==="gen"));if(hit(ge.x,ge.y)){S.genHp=Math.max(.25,(S.genHp??1)-dt*.8);S.genOut=2.5;if(!S._genMsg){S._genMsg=true;toast("The generator keeps sparking back into flame. Put out the fires that spread from it.",3.5)}}if(Math.random()<.8)S.sprays.push({x:P.x+P.face.x*16,y:P.y+P.face.y*16,vx:P.face.x*220+(Math.random()-.5)*80,vy:P.face.y*220+(Math.random()-.5)*80,t:0})}
  // damage
  let dmg=0;
  for(const f of S.fires)if(f.on&&dist(f,P)<26)dmg+=C.fireDmg;
- const gen=S.obs.find(o=>o.id==="gen");if(dist(ctr(gen),P)<62)dmg+=C.fireDmg;
+ const gen=S.obs.find(o=>o.id==="gen");if(dist(ctr(gen),P)<62)dmg+=C.fireDmg*(S.genHp??1);
  if(ar===6&&S.smoke>.05){S.heat=Math.min(3,S.heat+S.smoke*dt*.6);dmg+=S.smoke*6}else S.heat=Math.max(0,S.heat-dt/2.5);
  if(dmg){d.hp-=dmg*dt;S.M.minHp=Math.min(S.M.minHp,d.hp);if(d.hp<=0)knockout()}
  else d.hp=Math.min(100,d.hp+(ar===1||zoneAt(P.x,P.y)?6:0)*dt);
@@ -646,7 +670,7 @@ function update(dt){
 }
 function adjArea(t){return 0}
 function taggables(){const o=S.obs.filter(o=>o.tag!==undefined);return [...S.vic,...S.zones,S.npc,S.ext,S.drain,...S.fires.filter(f=>f.on),...o]}
-function moveResponder(){S.npc.x=930;S.npc.y=110}
+function moveResponder(){S.npc.x=440;S.npc.y=1045}
 function knockout(){
  const P=S.P,d=D();S.M.ko++;
  if(P.carry){P.carry.x=P.x;P.carry.y=P.y;P.carry=null}
@@ -657,10 +681,10 @@ function knockout(){
 }
 function onEnter(a){
  if(a===2)toast("Area 2. Look around: things get tagged once you see them.");
- if(a===3)toast("Area 3. The lower half is flooded: water slows droids down.");
+ if(a===3)toast("Area 3. The room south of the rest area is flooded: water slows droids down.");
  if(a===4){toast("Area 4. Find the triage zone before you pick anyone up.",3.5)}
  if(a===5)say([["red","Whoa, the pipes burst! The current is too strong to walk against."],["cam","Those storage chests look heavy enough to block the water."]]);
- if(a===6)say([["red","The generator’s fire is spreading, and the smoke is making me overheat!"],["cam","There’s an extinguisher by the door. Grab it!"]]);
+ if(a===6)say([["red","The generator’s fire is spreading, and the smoke is making me overheat!"],["cam","There’s an extinguisher on the wall. Grab it!"]]);
  if(a===7)toast("Area 7. Get all three victims to the ambulance before time runs out.",3.5);
 }
 // ------------------------------------------------------------------ objective text
@@ -668,7 +692,7 @@ function objective(){
  const F=S.F,P=S.P;
  if(S.over)return"Mission complete.";
  const heath=S.vic[0];
- if(!F.shelfMoved){const sh=S.obs.find(o=>o.id==="shelf");if(sh.y<955||sh.y>965){F.shelfMoved=true}}
+ if(!F.shelfMoved){const sh=S.obs.find(o=>o.id==="shelf");if(sh.y<1645||sh.y>1655){F.shelfMoved=true}}
  if(!F.shelfMoved)return S.explored[2]?"Find out who is hurt in <b>area 2</b>.":"A heavy shelf blocks the way north. <b>Walk into it to push it</b> into area 2.";
  if(!F.heathSaved){
   if(P.carry===heath)return"Carry Heath to the <b>triage zone in area 1</b>, then put him down (<b>C</b>).";
@@ -676,30 +700,32 @@ function objective(){
   if(!heath.known)return"Stand next to Heath and <b>hold Interact</b> (E) to check on him.";
   return"Treat Heath if you like, then <b>Carry</b> him (C) to the triage zone in area 1.";}
  if(!F.v2Saved){const v=S.vic[1];
-  if(!S.explored[3])return"The debris has moved. Go east into <b>area 3</b>.";
+  if(!S.explored[3])return"The debris has moved. Go through to <b>area 3</b>.";
   if(P.carry===v)return"Get Mei out of the water and into a <b>triage zone</b> (the rest area works).";
-  if(!v.tag)return"The door north is locked. Search the <b>flooded part of area 3</b>.";
+  if(!v.tag)return"The door north is locked. Search the <b>flooded room south of the rest area</b>.";
   if(inHazard(v)&&!v.treated.length)return"Mei is in the water. <b>Carry her out first</b>, then treat her.";
   if(!v.treated.length)return"Hold <b>Interact</b> next to Mei to check her: Talk, X-ray or Stethoscope, then treat her.";
   return"Carry Mei to a <b>triage zone</b>.";}
  if(F.a4<2){if(!S.explored[4])return"Cam opened the door. Go north into <b>area 4</b>.";
   if(!S.zones[2].tag)return"Find the <b>triage zone</b> before picking anyone up. Switch to Cam (portrait on the right, or 2) and turn on the <b>Highlight</b> (F).";
   return`Treat both victims and bring them to the <b>triage zone</b> (${F.a4}/2). The responder can tell you more.`;}
- if(!F.drained){if(!S.explored[5])return"The barricade is gone. Go east into <b>area 5</b>.";
+ if(!F.drained){if(!S.explored[5])return"The barricade is gone. Follow the corridor down to <b>area 5</b>.";
   const J=jets(),b=J.filter(j=>j.blocked).length;
-  if(b<2)return`Push a <b>storage chest</b> against each burst pipe (${b}/2). Stand behind a chest to shelter from the current.`;
-  if(!S.drainClear)return"The water can’t drain. <b>Push the debris off the drain</b>, and don’t stand on it.";
+  const lvl=`Water ${Math.round(S.water*100)}%${S.waterFlow<0?", going down":S.waterFlow>0?", rising":""}.`;
+  if(b<2&&!S.drainClear)return`${lvl} Push a <b>storage chest</b> against each burst pipe (${b}/2), and <b>push the debris off the drain</b>.`;
+  if(b<2)return`${lvl} Push a <b>storage chest</b> against each burst pipe (${b}/2) so the drain can keep up. Stand behind a chest to shelter from the current.`;
+  if(!S.drainClear)return`${lvl} The water can’t drain. <b>Push the debris off the drain</b>, and don’t stand on it.`;
   return`The room is draining… ${Math.round(S.water*100)}% water left.`;}
- if(!F.firesOut){if(!S.explored[6])return"The anti-flood door is open. Go into <b>area 6</b>.";
+ if(!F.firesOut){if(!S.explored[6])return"The anti-flood door is open. Go up into <b>area 6</b>.";
   if(!P.ext)return"Pick up the <b>fire extinguisher</b> (Interact) near the door. X drops it.";
   return`Hold <b>Interact</b> next to the fires to put them out (${S.fires.filter(f=>f.on).length} left). The generator itself keeps burning.`;}
- if(!F.rush)return"Go back through area 5 to the <b>first responder</b> in area 4.";
+ if(!F.rush)return"The side door is open. Go back to the <b>first responder</b> in area 4.";
  const left=["v5","v6","v7"].map(id=>S.vic.find(v=>v.id===id)).filter(v=>!v.extracted&&!v.lost);
  if(left.length)return`Get the victims to the <b>ambulance</b> (${3-left.length}/3). Treat them if there’s time.`;
  return"Press <b>Interact</b> in the ambulance’s extraction zone to end the mission.";
 }
 // ------------------------------------------------------------------ rendering
-let W=0,H=0,dpr=1,scale=1,cam={x:200,y:1300};
+let W=0,H=0,dpr=1,scale=1,cam={x:1075,y:2387};
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;scale=Math.max(.55,Math.min(1.6,Math.min(W,H)/560))}
 addEventListener("resize",resize);
 function draw(){
@@ -709,21 +735,24 @@ function draw(){
  g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle="#1B2522";g.fillRect(0,0,W,H);
  g.setTransform(dpr*scale,0,0,dpr*scale,dpr*(W/2-cam.x*scale+sx),dpr*(H/2-cam.y*scale+sy));
  // rooms
- for(const a of AREAS){g.fillStyle=S.explored[a.id]?"#F4F1E6":"#2E3B37";g.fillRect(a.x,a.y,a.w,a.h);g.strokeStyle="#0f1513";g.lineWidth=6;g.strokeRect(a.x-3,a.y-3,a.w+6,a.h+6)}
- for(const d of DOORS){g.fillStyle=(S.explored[d.a]||S.explored[d.b])?"#E9E3D0":"#2E3B37";g.fillRect(d.x,d.y-2,d.w,d.h+4)}
- for(const a of AREAS){if(!S.explored[a.id]){g.fillStyle="rgba(244,241,230,.18)";g.font="900 40px system-ui";g.textAlign="center";g.fillText(a.id,a.x+a.w/2,a.y+a.h/2+14)}else{g.fillStyle="rgba(34,48,43,.12)";g.font="900 60px system-ui";g.textAlign="center";g.fillText(a.id,a.x+a.w/2,a.y+a.h/2+20)}}
+ g.strokeStyle="#0f1513";g.lineWidth=6;for(const a of [...AREAS,...DOORS])g.strokeRect(a.x-3,a.y-3,a.w+6,a.h+6);
+ for(const a of AREAS){g.fillStyle=S.explored[a.id]?"#F4F1E6":"#2E3B37";g.fillRect(a.x,a.y,a.w,a.h)}
+ for(const d of DOORS){g.fillStyle=(S.explored[d.a]||S.explored[d.b])?"#E9E3D0":"#2E3B37";g.fillRect(d.x,d.y,d.w,d.h)}
+ for(const a of AREAS){if(!a.main)continue;if(!S.explored[a.id]){g.fillStyle="rgba(244,241,230,.18)";g.font="900 40px system-ui";g.textAlign="center";g.fillText(a.id,a.x+a.w/2,a.y+a.h/2+14)}else{g.fillStyle="rgba(34,48,43,.12)";g.font="900 60px system-ui";g.textAlign="center";g.fillText(a.id,a.x+a.w/2,a.y+a.h/2+20)}}
  // water
  if(S.explored[3]){g.fillStyle="rgba(79,163,219,.45)";g.fillRect(FLOODA3.x,FLOODA3.y,FLOODA3.w,FLOODA3.h);wave(FLOODA3)}
- if(S.explored[5]&&S.water>0){const a=AREAS[4];g.fillStyle=`rgba(79,163,219,${.12+.38*S.water})`;g.fillRect(a.x,a.y,a.w,a.h);if(S.water>.15)wave(a)}
- if(S.explored[5]){for(const j of jets()){if(j.blocked)continue;g.strokeStyle="rgba(40,110,180,.55)";g.lineWidth=2;for(let i=0;i<7;i++){const y=j.band.y+20+i*33;const off=(S.t*160+i*47)%120;for(let x=j.band.x+j.band.w-off;x>j.band.x;x-=120){g.beginPath();g.moveTo(x,y);g.lineTo(x-26,y);g.lineTo(x-20,y-5);g.moveTo(x-26,y);g.lineTo(x-20,y+5);g.stroke()}}}
+ if(S.explored[5]&&S.water>0){const a=rectsOf(5)[0];g.fillStyle=`rgba(79,163,219,${.12+.38*S.water})`;g.fillRect(a.x,a.y,a.w,a.h);if(S.water>.15)wave(a)}
+ if(S.explored[5]){for(const j of jets()){if(j.blocked)continue;g.strokeStyle="rgba(40,110,180,.55)";g.lineWidth=2;for(let i=0;i<Math.floor(j.band.h/33);i++){const y=j.band.y+20+i*33;const off=(S.t*160+i*47)%120;for(let x=j.band.x+j.band.w-off;x-26>j.band.x;x-=120){g.beginPath();g.moveTo(x,y);g.lineTo(x-26,y);g.lineTo(x-20,y-5);g.moveTo(x-26,y);g.lineTo(x-20,y+5);g.stroke()}}}
   // drain
-  g.fillStyle="#4A4F5C";g.beginPath();g.arc(S.drain.x,S.drain.y,18,0,7);g.fill();g.strokeStyle="#9aa";g.lineWidth=2;for(let i=-12;i<=12;i+=6){g.beginPath();g.moveTo(S.drain.x+i,S.drain.y-14);g.lineTo(S.drain.x+i,S.drain.y+14);g.stroke()}}
+  g.fillStyle="#4A4F5C";g.beginPath();g.arc(S.drain.x,S.drain.y,18,0,7);g.fill();
+  if(S.drainClear&&S.water>0){g.strokeStyle="rgba(255,255,255,.85)";g.lineWidth=2.5;for(let i=0;i<3;i++){const a=S.t*5+i*2.1;g.beginPath();g.arc(S.drain.x,S.drain.y,24+i*7,a,a+1.4);g.stroke()}}
+  if(S.water>0)label(`Water ${Math.round(S.water*100)}%`,S.drain.x-10,S.drain.y-34,S.waterFlow<0?"#1d5c3d":"#2F5D8A");g.strokeStyle="#9aa";g.lineWidth=2;for(let i=-12;i<=12;i+=6){g.beginPath();g.moveTo(S.drain.x+i,S.drain.y-14);g.lineTo(S.drain.x+i,S.drain.y+14);g.stroke()}}
  // zones
  for(const z of S.zones){if(!S.explored[z.area])continue;if(!z.tag&&dist(z,P)>(S.d==="cam"&&D().on?C.camView:C.view))continue;g.fillStyle=z.amb?"rgba(69,192,138,.28)":"rgba(69,192,138,.35)";g.beginPath();g.arc(z.x,z.y,z.r,0,7);g.fill();g.strokeStyle="#2c8a5c";g.lineWidth=3;g.setLineDash([8,6]);g.stroke();g.setLineDash([]);label(z.amb?"Extraction":"Triage",z.x,z.y+z.r+14,"#2c8a5c")}
  // obstacles
  for(const o of S.obs){if(o.gone)continue;const a=areaAt(o.x+o.w/2,o.y+o.h/2);const vis=S.explored[a]||DOORS.some(d=>inR(o.x+o.w/2,o.y+o.h/2,d)&&(S.explored[d.a]||S.explored[d.b]));if(!vis)continue;drawObs(o)}
  // fires
- if(S.explored[6]){for(const f of S.fires)if(f.on)fire(f.x,f.y,16*Math.max(.4,f.hp));const ge=ctr(S.obs.find(o=>o.id==="gen"));fire(ge.x-14,ge.y-10,18);fire(ge.x+16,ge.y-6,15)}
+ if(S.explored[6]){for(const f of S.fires)if(f.on)fire(f.x,f.y,16*Math.max(.4,f.hp));const ge=ctr(S.obs.find(o=>o.id==="gen"));const gs=S.genHp??1;fire(ge.x-14,ge.y-10,18*gs);fire(ge.x+16,ge.y-6,15*gs)}
  // extinguisher
  if(S.explored[6]&&!S.ext.held){g.fillStyle="#D9483B";g.fillRect(S.ext.x-7,S.ext.y-14,14,28);g.fillStyle="#22302B";g.fillRect(S.ext.x-4,S.ext.y-19,8,6);if(dist(S.ext,P)<120)label("Extinguisher",S.ext.x,S.ext.y+28,"#B3342B")}
  // npc
@@ -738,7 +767,7 @@ function draw(){
  // sprays
  g.fillStyle="rgba(255,255,255,.9)";for(const p of S.sprays){g.beginPath();g.arc(p.x,p.y,4+p.t*14,0,7);g.fill()}
  // smoke
- if(S.explored[6]&&S.smoke>0){const a=AREAS[5];g.fillStyle=`rgba(60,64,70,${S.smoke*.55})`;g.fillRect(a.x,a.y,a.w,a.h)}
+ if(S.explored[6]&&S.smoke>0){g.fillStyle=`rgba(60,64,70,${S.smoke*.4})`;for(const a of rectsOf(6))g.fillRect(a.x,a.y,a.w,a.h)}
  // tag pops
  for(const p of S.parts){g.globalAlpha=1-p.t;g.fillStyle="#EE8A2B";g.beginPath();g.arc(p.x,p.y-p.t*20,10,0,7);g.fill();g.fillStyle="#fff";g.font="900 13px system-ui";g.textAlign="center";g.fillText("!",p.x,p.y-p.t*20+5);g.globalAlpha=1}
  // interaction prompt
