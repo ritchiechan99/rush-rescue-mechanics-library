@@ -167,11 +167,11 @@ table.deb td:first-child{font-weight:800;white-space:nowrap}
   <p>The rooms follow the Tutorial level design board. The board is drawn at an angle; here the same plan is seen from straight above, so sizes are close but not exact, the pipe positions are approximate and the raised paths with slopes in area 5 are not modelled.</p>
   <p><b>1</b> Start and first triage zone. <b>2</b> A heavy shelf blocks the corridor north: push it. Heath is hurt; bring him to a triage zone. Fallen debris blocks area 3 and cannot be moved: after Heath is safe an explosion shoves it aside. <b>3</b> The rest area. The door north is locked, and the room to the south is flooded. Save the victim there, and Cam bursts through the door. <b>4</b> Two victims on the left, the triage zone on the right, a first responder by it. Bring both in and he removes the safety barricade. <b>5</b> Two burst pipes flood the room and their current pushes droids back. Push a storage chest against each pipe, clear the drain, and the anti-flood door opens once the room is dry. <b>6</b> Fire spreads from the generator and smoke overheats droids. Put the fire out with the extinguisher; its side door back to area 4 is jammed until then. <b>7</b> The responder clears the two exits on the left of area 4. A timed run: three victims to the ambulance in the yard.</p>
   <h3>Victims</h3>
-  <p>Interact next to a victim to open their menu. An agitated victim must be calmed first (Calm Breathing, or Red’s aura near them). An unconscious one needs Chest Compressions. Then use Talk, X-ray and Stethoscope to work out what is wrong, and pick the treatment. A treatment that does not match is a misdiagnosis. Victims in water or fire must be moved out before treatment. Any victim can be carried out treated or not.</p>
+  <p>Interact next to a victim to open their menu. An agitated victim must be calmed first: Red’s aura near them, or Calm Breathing when another droid (Cam) handles them. An unconscious one needs Chest Compressions. Then use Talk, X-ray and Stethoscope to work out what is wrong, and pick the treatment. A treatment that does not match is a misdiagnosis. Victims in water or fire must be moved out before treatment. Any victim can be carried out treated or not.</p>
   <h3>Controls</h3>
   <p>Taken from the library’s droid rooms (the shared droid control layout), written down in the Obsidian vault’s Droids note under Controls. Dash is in the Unity build but has no button or key in that layout yet, so it is left out here for now.</p>
   <h3>Stand-ins</h3>
-  <p class="small">All numbers (speeds, damage, timers, radius of the aura and highlight, water and smoke rates), the layout of each room, which conditions each victim has, the 150 second timer in area 7, how the end-of-mission traits are judged and the minigame details are placeholders. Conditions use the GDD’s six (the sheet’s Minor wounds, Burns and Heatstroke have no treatment yet, so none is used). In Chest Compressions the tutorial revives on the first good round; the campaign rule is a bag of marbles. Droids switch in place, as in the library’s squad run (the Unity build currently moves control to the other droid’s body instead).</p>
+  <p class="small">All numbers (speeds, damage, timers, radius of the aura and highlight, water and smoke rates), the layout of each room, which conditions each victim has, the 150 second timer in area 7, how the end-of-mission traits are judged and the minigame details are placeholders. Conditions use the GDD’s treatable ones (the sheet’s Minor wounds, Burns and Heatstroke have no treatment yet, so none is used). Calm Breathing is no longer a treatment: it is the calm step for an agitated victim when a droid other than Red handles them, and Red uses its aura instead. In Chest Compressions the tutorial revives on the first good round; the campaign rule is a bag of marbles. Droids switch in place, as in the library’s squad run (the Unity build currently moves control to the other droid’s body instead).</p>
 </div>
 
 <div class="panel" id="end"></div>
@@ -214,7 +214,7 @@ const rectsOf=id=>AREAS.filter(a=>a.id===id);
 // Dash: in Unity (PlayerController.RequestDash) but not in the library droid controls yet. Off until it has a place.
 const DASH=false;
 const C={holdCheck:.45,speed:150,R:14,dash:3,dashT:.18,dashCD:1.1,carry:.7,push:{light:.75,medium:.5,heavy:.25},
- view:230,camView:430,aura:130,settle:2.5,drain:12,recharge:9,fireDmg:18,current:210,rushTime:150,pickR:46};
+ view:230,camView:430,aura:130,settle:2.5,drain:12,recharge:9,fireDmg:18,current:210,rushTime:150,pickR:46,stream:56};
 let S;
 function newState(){
  const obs=[
@@ -265,7 +265,7 @@ function newState(){
    V("v4","Siti",717,999,"normal",["choking"]),
    V("v5","Jun",144,670,"unconscious",["bleeding"]),
    V("v6","Rana",155,1219,"normal",["fracture"]),
-   V("v7","Tom",707,832,"agitated",["panic"])],
+   V("v7","Tom",707,832,"agitated",["head"])],
   zones:[
    {id:"t1",label:"Triage zone",x:1159,y:2350,r:62,area:1,tag:false},
    {id:"t2",label:"Rest area (triage zone)",x:460,y:1475,r:56,area:3,tag:false},
@@ -462,10 +462,9 @@ const COND={
  bleeding:{n:"Bleeding",talk:"“I’m bleeding a lot! It won’t stop… I’m feeling weak.”",xray:"Nothing shows.",steth:"Nothing unusual.",tr:"pressure",face:"😣",seen:"A deep wound is bleeding."},
  choking:{n:"Choking",talk:"Gasping and choking sounds. “…can’t… breathe…”",xray:"Nothing shows.",steth:"A sound at the lungs.",tr:"heimlich",face:"😵"},
  head:{n:"Head or neck injury",talk:"“My head and neck really hurt. I feel dizzy… please don’t move me.”",xray:"Something shows at the head.",steth:"Nothing unusual.",tr:"stabilize",face:"🤕"},
- fracture:{n:"Fracture",talk:"“My arm hurts really badly! I heard something crack when I fell.”",xray:"A break shows in an arm.",steth:"A sound at the bone.",tr:"splint",face:"😖"},
- panic:{n:"Panic",talk:"“I can’t calm down… my heart is racing. Please stay with me.”",xray:"Nothing shows.",steth:"Nothing unusual.",tr:"calm",face:"😰"}};
-const ORDER=["choking","head","bleeding","fracture","panic"];
-const TR={pressure:"Pressure on Wound",heimlich:"Heimlich Maneuver",stabilize:"Head Stabilization",splint:"Makeshift Splint",calm:"Calm Breathing"};
+ fracture:{n:"Fracture",talk:"“My arm hurts really badly! I heard something crack when I fell.”",xray:"A break shows in an arm.",steth:"A sound at the bone.",tr:"splint",face:"😖"}};
+const ORDER=["choking","head","bleeding","fracture"];
+const TR={pressure:"Pressure on Wound",heimlich:"Heimlich Maneuver",stabilize:"Head Stabilization",splint:"Makeshift Splint"};
 function inHazard(v){if(inR(v.x,v.y,FLOODA3))return"water";if(areaAt(v.x,v.y)===5&&S.water>.15)return"water";for(const f of S.fires)if(f.on&&Math.hypot(f.x-v.x,f.y-v.y)<40)return"fire";return null}
 function openMenu(v){S.menu={v,clue:null,msg:null};v.known=true;stick={x:0,y:0};drawMenu()}
 function closeMenu(){S.menu=null;$("menu").classList.remove("show");cv.focus()}
@@ -479,7 +478,7 @@ function drawMenu(){
  if(!left.length&&v.state==="normal"){h+=`<div class="okmsg">Treated. Carry ${v.name} to a triage zone or the ambulance (C).</div>`}
  else if(hz){h+=`<div class="warn">${v.name} is in the ${hz==="water"?"water":"fire"}. Move them out of it before treating (close this, then Carry).</div>`}
  else if(v.state==="agitated"){
-  h+=`<h3>Step 1 · Calm down</h3><p>${v.name} is too upset to be checked.${S.d==="red"?" Red’s Calming aura (F) calms them without a minigame if you stand near.":" Red’s aura calms them without a minigame."}</p><div class="row"><button class="pb main" data-mg="calm1">Calm Breathing</button></div>`}
+  h+=S.d==="red"?`<h3>Step 1 · Calm down</h3><p>${v.name} is too upset to be checked. Close this and turn on Red’s <b>Calming aura</b> (F) while standing near ${v.name}.</p>`:`<h3>Step 1 · Calm down</h3><p>${v.name} is too upset to be checked. ${WHO[S.d].n} has no calming aura, so talk them through it with Calm Breathing. (Red’s aura does this without a minigame.)</p><div class="row"><button class="pb main" data-mg="calm1">Calm Breathing</button></div>`}
  else if(v.state==="unconscious"){
   h+=`<h3>Step 1 · Revive</h3><p>No reply, and not breathing normally.</p><div class="row"><button class="pb main" data-mg="cpr">Chest Compressions</button></div>`}
  else{
@@ -498,8 +497,8 @@ function drawMenu(){
 const MG={
  pressure:{t:"Pressure on Wound",help:"Hold down (or Space) to press. Keep the needle in the green until the bar fills.",
   init:m=>{m.n=.25;m.p=0;m.blood=1},
-  up:(m,dt)=>{const push=m.down||m.key;m.n+=(push?.75:-.55)*dt+Math.sin(m.t*2.7)*.22*dt+Math.sin(m.t*6.1)*.1*dt;m.n=Math.max(0,Math.min(1,m.n));const ok=m.n>.55&&m.n<.75;if(ok)m.p+=dt/2.5;else{m.p=Math.max(0,m.p-dt*.8);m.blood-=dt/9}if(m.blood<=0){m.fail("Too much blood lost. Try again.")}if(m.p>=1)m.win()},
-  dr:(m,x)=>{const cx=210,cy=190,r=120;x.lineWidth=18;x.strokeStyle="#e6e0cf";arc(x,cx,cy,r,Math.PI,2*Math.PI);x.strokeStyle="#45C08A";arc(x,cx,cy,r,Math.PI+.55*Math.PI,Math.PI+.75*Math.PI);const a=Math.PI+m.n*Math.PI;x.strokeStyle="#22302B";x.lineWidth=5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*(r-6),cy+Math.sin(a)*(r-6));x.stroke();bar(x,60,222,300,12,m.p,"#45C08A","Progress");bar(x,60,252,300,12,m.blood,"#D9483B","Blood")}},
+  up:(m,dt)=>{const push=m.down||m.key;m.n+=(push?.6:-.45)*dt+Math.sin(m.t*2.7)*.08*dt;m.n=Math.max(0,Math.min(1,m.n));const ok=m.n>.48&&m.n<.82;if(ok)m.p+=dt/1.8;else{m.p=Math.max(0,m.p-dt*.3);m.blood-=dt/16}if(m.blood<=0){m.fail("Too much blood lost. Try again.")}if(m.p>=1)m.win()},
+  dr:(m,x)=>{const cx=210,cy=190,r=120;x.lineWidth=18;x.strokeStyle="#e6e0cf";arc(x,cx,cy,r,Math.PI,2*Math.PI);x.strokeStyle="#45C08A";arc(x,cx,cy,r,Math.PI+.48*Math.PI,Math.PI+.82*Math.PI);const a=Math.PI+m.n*Math.PI;x.strokeStyle="#22302B";x.lineWidth=5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*(r-6),cy+Math.sin(a)*(r-6));x.stroke();bar(x,60,222,300,12,m.p,"#45C08A","Progress");bar(x,60,252,300,12,m.blood,"#D9483B","Blood")}},
  heimlich:{t:"Heimlich Maneuver",help:"Drag the handle all the way to the right, fast. Three good thrusts clear the airway.",
   init:m=>{m.h=0;m.good=0;m.drag=false;m.ts=0;m.back=0},
   up:(m,dt)=>{if(m.back>0){m.back-=dt;m.h=Math.max(0,m.h-dt*4);return}
@@ -588,8 +587,8 @@ function moveAxis(dx,dy){
  return false;
 }
 function jets(){
- // each open pipe pushes water west along its band; a chest touching the pipe blocks it; a chest between droid and pipe shields the droid
- const out=[];for(const id of ["pipe1","pipe2"]){const p=S.obs.find(o=>o.id===id);const A5=rectsOf(5)[0];const band={x:A5.x,y:id==="pipe1"?A5.y:A5.y+A5.h/2,w:p.x-A5.x,h:A5.h/2};
+ // each open pipe shoots one stream of water west from its nozzle (only that lane pushes); a chest touching the pipe blocks it; a chest between droid and pipe shields the droid
+ const out=[];for(const id of ["pipe1","pipe2"]){const p=S.obs.find(o=>o.id===id);const A5=rectsOf(5)[0];const cy=p.y+p.h/2;const band={x:A5.x,y:cy-C.stream/2,w:p.x-A5.x,h:C.stream};
   const blocked=S.obs.some(o=>o.kind==="chest"&&o.x+o.w>=p.x-6&&o.x<p.x&&Math.min(o.y+o.h,p.y+p.h)-Math.max(o.y,p.y)>=28);
   out.push({p,band,blocked})}return out}
 function update(dt){
@@ -609,7 +608,7 @@ function update(dt){
  let cur=0;
  if(ar===5){for(const j of jets()){if(j.blocked)continue;if(inR(P.x,P.y,j.band)){const shield=S.obs.some(o=>o.kind==="chest"&&P.y>o.y-6&&P.y<o.y+o.h+6&&o.x>P.x);if(!shield)cur=C.current*(.5+.5*S.water)}}}
  // deep water (area 3) and being pushed by the current stack Waterlogged; the shallow flood in area 5 only slows a little
- if(deep||cur){P.wl=Math.min(3,P.wl+(deep?dt/2.6:0)+(cur?dt/1.6:0));if(deep)S.M.waterT+=dt}else P.wl=Math.max(0,P.wl-dt/3);
+ if(deep||cur){P.wl=Math.min(3,Math.max(P.wl,1)+(deep?dt/2.6:0)+(cur?dt/1.6:0));if(deep)S.M.waterT+=dt}else P.wl=Math.max(0,P.wl-dt/3);
  S.M.maxWl=Math.max(S.M.maxWl,P.wl);
  let sp=C.speed*(1-.17*P.wl)*(P.carry?C.carry:1)*(P.ext?.9:1)*(shallow?.85:1);
  if(P.dashT>0){P.dashT-=dt;sp*=C.dash}if(P.dashCD>0)P.dashCD-=dt;
@@ -742,7 +741,7 @@ function draw(){
  // water
  if(S.explored[3]){g.fillStyle="rgba(79,163,219,.45)";g.fillRect(FLOODA3.x,FLOODA3.y,FLOODA3.w,FLOODA3.h);wave(FLOODA3)}
  if(S.explored[5]&&S.water>0){const a=rectsOf(5)[0];g.fillStyle=`rgba(79,163,219,${.12+.38*S.water})`;g.fillRect(a.x,a.y,a.w,a.h);if(S.water>.15)wave(a)}
- if(S.explored[5]){for(const j of jets()){if(j.blocked)continue;g.strokeStyle="rgba(40,110,180,.55)";g.lineWidth=2;for(let i=0;i<Math.floor(j.band.h/33);i++){const y=j.band.y+20+i*33;const off=(S.t*160+i*47)%120;for(let x=j.band.x+j.band.w-off;x-26>j.band.x;x-=120){g.beginPath();g.moveTo(x,y);g.lineTo(x-26,y);g.lineTo(x-20,y-5);g.moveTo(x-26,y);g.lineTo(x-20,y+5);g.stroke()}}}
+ if(S.explored[5]){for(const j of jets()){if(j.blocked)continue;g.strokeStyle="rgba(40,110,180,.55)";g.lineWidth=2;for(let i=0;i<3;i++){const y=j.band.y+j.band.h*(i+1)/4;const off=(S.t*160+i*47)%120;for(let x=j.band.x+j.band.w-off;x-26>j.band.x;x-=120){g.beginPath();g.moveTo(x,y);g.lineTo(x-26,y);g.lineTo(x-20,y-5);g.moveTo(x-26,y);g.lineTo(x-20,y+5);g.stroke()}}}
   // drain
   g.fillStyle="#4A4F5C";g.beginPath();g.arc(S.drain.x,S.drain.y,18,0,7);g.fill();
   if(S.drainClear&&S.water>0){g.strokeStyle="rgba(255,255,255,.85)";g.lineWidth=2.5;for(let i=0;i<3;i++){const a=S.t*5+i*2.1;g.beginPath();g.arc(S.drain.x,S.drain.y,24+i*7,a,a+1.4);g.stroke()}}
@@ -821,7 +820,7 @@ function hud(){
  // droid widget: the active droid's health and status
  const av=$("wdAv");if(av.dataset.k!==k){av.dataset.k=k;av.style.background=k==="red"?"#E2513C":"#3FA796";av.innerHTML=`<img src="head-${k}.png" alt="">`;$("wdName").textContent=k==="red"?"Red":"Cam"}
  $("wdHp").style.width=Math.max(0,d.hp)+"%";$("wdHp").style.background=d.hp<35?"#D9483B":"#45C08A";$("wdHpT").textContent=Math.max(0,Math.round(d.hp));
- const st=[];const wl=Math.floor(S.P.wl);if(wl)st.push(`<span class="chip">Waterlogged ×${wl}</span>`);const h=Math.floor(S.heat);if(h)st.push(`<span class="chip hot">Overheat ×${h}</span>`);
+ const st=[];const wl=Math.ceil(S.P.wl-.001);if(wl)st.push(`<span class="chip">Waterlogged ×${wl}</span>`);const h=Math.floor(S.heat);if(h)st.push(`<span class="chip hot">Overheat ×${h}</span>`);
  const sh=st.join("");if($("status").innerHTML!==sh)$("status").innerHTML=sh;
  // party column
  for(const b of document.querySelectorAll("#partyCol button")){const kk=b.dataset.d;b.setAttribute("aria-pressed",kk===k?"true":"false");$("pb-"+kk).style.width=S.D[kk].ab+"%"}
