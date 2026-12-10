@@ -165,7 +165,7 @@ table.deb td:first-child{font-weight:800;white-space:nowrap}
   <h2>How this prototype works</h2>
   <h3>The seven areas</h3>
   <p>The rooms follow the Tutorial level design board. The board is drawn at an angle; here the same plan is seen from straight above, so sizes are close but not exact, the pipe positions are approximate and the raised paths with slopes in area 5 are not modelled.</p>
-  <p><b>1</b> Start and first triage zone. <b>2</b> A heavy shelf blocks the corridor north: push it. Heath is hurt; bring him to a triage zone. Fallen debris blocks area 3 and cannot be moved: after Heath is safe an explosion shoves it aside. <b>3</b> The rest area. The door north is locked, and the room to the south is flooded. Save the victim there, and Cam bursts through the door. <b>4</b> Two victims on the left, the triage zone on the right, a first responder by it. Bring both in and he removes the safety barricade. <b>5</b> Two burst pipes flood the room and their current pushes droids back. Push a storage chest against each pipe, clear the drain, and the anti-flood door opens once the room is dry. <b>6</b> Fire spreads from the generator and smoke overheats droids. Put the fire out with the extinguisher; its side door back to area 4 is jammed until then. <b>7</b> The responder clears the two exits on the left of area 4. A timed run: three victims to the ambulance in the yard.</p>
+  <p><b>1</b> Start and first triage zone. <b>2</b> A heavy shelf blocks the corridor north: push it. Heath is hurt; bring him to a triage zone. Fallen debris blocks area 3 and cannot be moved: after Heath is safe an explosion shoves it aside. <b>3</b> The rest area. The door north is locked, and the room to the south is flooded. Save the victim there, and Cam bursts through the door. <b>4</b> Two victims on the left, the triage zone on the right, a first responder by it. Bring both in and he removes the safety barricade. <b>5</b> Two burst pipes flood the room and their current pushes droids back. Push a storage chest against each pipe, clear the drain, and the anti-flood door opens once the room is dry. <b>6</b> Fire spreads from the generator and smoke overheats droids. Put the fire out with the extinguisher; its side door back to area 4 is jammed until then. <b>7</b> The responder clears the two exits on the left of area 4. A timed run: three victims to the ambulance in the yard. Only the ambulance takes them, not a triage zone, and the timer keeps running while you treat them.</p>
   <h3>Victims</h3>
   <p>Interact next to a victim to open their menu. An agitated victim must be calmed first: any droid can do it by hand with Calm Breathing, and Red’s aura does it automatically. An unconscious one needs Chest Compressions. Then use Talk, X-ray and Stethoscope to work out what is wrong, and pick the treatment. A treatment that does not match is a misdiagnosis. Victims in water or fire must be moved out before treatment. A victim has to be fully treated before a triage zone or the ambulance takes them; until then you can only carry them and put them down. A victim who finishes treatment while lying in a triage zone or the extraction zone is taken in straight away.</p>
   <h3>Unstuck</h3>
@@ -402,7 +402,7 @@ function nearVictim(){let b=null,bd=C.pickR;for(const v of S.vic){if(v.extracted
 function zoneAt(x,y){for(const z of S.zones)if(Math.hypot(x-z.x,y-z.y)<z.r)return z;return null}
 function context(){
  const P=S.P;
- if(P.carry){return{e:null,c:zoneAt(P.x,P.y)&&ready(P.carry)?(zoneAt(P.x,P.y).amb?"Drop off":"Extract"):"Put down"}}
+ if(P.carry){return{e:null,c:zoneAt(P.x,P.y)&&canTake(P.carry,zoneAt(P.x,P.y))?(zoneAt(P.x,P.y).amb?"Drop off":"Extract"):"Put down"}}
  const r={e:null,c:null};
  const v=nearVictim();if(v){r.e="Hold: check";r.c="Carry"}
  if(!r.e&&!S.F.rush&&dist(S.npc,P)<60)r.e="Talk";
@@ -449,6 +449,9 @@ function unstuck(){
  toast(n?`Moved ${n} object${n>1?"s":""} in this room back to where ${n>1?"they":"it"} started.`:"Nothing in this room needed moving back.",3);
 }
 function dropExt(){const P=S.P;if(!P.ext)return;P.ext=false;S.ext.held=false;S.ext.x=P.x+18;S.ext.y=P.y+10;if(!floorAt(S.ext.x,S.ext.y)||solidAt(S.ext.x,S.ext.y,6)){S.ext.x=P.x;S.ext.y=P.y}}
+const RUSH=["v5","v6","v7"];
+// area 7 victims only count once they are in the ambulance
+function canTake(v,z){return ready(v)&&(z.amb||!RUSH.includes(v.id))}
 function ready(v){return v.state==="normal"&&v.conds.every(c=>v.treated.includes(c))}
 function carry(){
  if(S.dlg.length||S.menu||S.mg||S.over)return;
@@ -458,6 +461,7 @@ function carry(){
   P.carry=null;v.x=P.x+P.face.x*20;v.y=P.y+P.face.y*20;
   if(!floorAt(v.x,v.y)){v.x=P.x;v.y=P.y}
   if(z&&!ready(v)){toast(`Treat ${v.name} first: hold Interact next to them to check and treat, then carry them in.`,3.5);return}
+  if(z&&!canTake(v,z)){toast(`${v.name} needs the ambulance. Carry them to the extraction zone.`,3.5);return}
   if(z)extract(v,z);
   return}
  if(P.ext){toast("Drop the extinguisher first (X).");return}
@@ -586,7 +590,7 @@ const mgUp=()=>{if(S.mg)S.mg.down=false};mgc.addEventListener("pointerup",mgUp);
 $("mgQuit").onclick=quitMg;
 function startMg(k,done){
  const def=MG[k];const m={k,def,t:0,down:false,key:false,px:0,py:0,done};
- m.win=()=>{if(m.over)return;m.over=true;S.mg=null;$("mg").classList.remove("show");done();const v=S.menu&&S.menu.v,z=v&&zoneAt(v.x,v.y);if(v&&z&&ready(v)&&!v.extracted){closeMenu();extract(v,z);return}drawMenu()};
+ m.win=()=>{if(m.over)return;m.over=true;S.mg=null;$("mg").classList.remove("show");done();const v=S.menu&&S.menu.v,z=v&&zoneAt(v.x,v.y);if(v&&z&&canTake(v,z)&&!v.extracted){closeMenu();extract(v,z);return}drawMenu()};
  m.fail=t=>{def.init(m);m.t=0;m.note=t;toast(t)};
  def.init(m);S.mg=m;$("mgTitle").textContent=def.t;$("mgHelp").textContent=def.help;$("menu").classList.remove("show");$("mg").classList.add("show");
 }
@@ -612,7 +616,15 @@ function jets(){
   let stop=band.x;for(const o of S.obs){if(o.kind!=="chest"||o.x+o.w>p.x)continue;if(Math.min(o.y+o.h,band.y+band.h)-Math.max(o.y,band.y)>=band.h*.5)stop=Math.max(stop,o.x+o.w)}
   band.w=p.x-stop;band.x=stop;
   out.push({p,band,blocked})}return out}
+function tickRush(dt){
+ const P=S.P;
+ if(S.F.rush&&!S.F.timeUp&&!S.over){S.F.rushT-=dt;if(S.F.rushT<=0){S.F.rushT=0;S.F.timeUp=true;
+  if(S.mg&&S.mg.v&&RUSH.includes(S.mg.v.id)||S.menu&&RUSH.includes(S.menu.v.id)){S.mg=null;$("mg").classList.remove("show");closeMenu()}
+  for(const id of RUSH){const v=S.vic.find(x=>x.id===id);if(!v.extracted){v.lost=true;if(P.carry===v)P.carry=null}}explosion();say([["resp","That’s it, the ceiling is coming down in there! Get to the ambulance!"]])}}
+}
 function update(dt){
+ // the rush timer keeps running while a victim menu or minigame is open
+ if(S.started&&!S.dlg.length&&(S.menu||S.mg))tickRush(dt);
  if(!S.started||S.dlg.length||S.menu||S.mg){if(S.mg)stepMg(dt);return}
  S.t+=dt;if(!S.over)S.time+=dt;
  const P=S.P,d=D();
@@ -651,7 +663,7 @@ function update(dt){
  if(S.F.barricade){const J=jets();const open=J.filter(j=>!j.blocked).length;const rock=S.obs.find(o=>o.id==="drainrock");const drainClear=!circRect(S.drain.x,S.drain.y,14,rock)&&!(Math.hypot(P.x-S.drain.x,P.y-S.drain.y)<20);
   S.drainClear=drainClear;
   // water comes in through each open pipe and goes out through a clear drain, so the level always reacts
-  const flow=.05*open-(drainClear?.08:0);S.waterFlow=flow;S.water=Math.max(0,Math.min(1,S.water+flow*dt));
+  const flow=.1*open-(drainClear?.08:0);S.waterFlow=flow;S.water=Math.max(0,Math.min(1,S.water+flow*dt));
   if(drainClear&&!S._drainMsg&&areaAt(P.x,P.y)===5){S._drainMsg=true;toast(open?"The drain is clear and gurgling. Block the pipes so it can keep up.":"The drain is clear. The water is going down!",3.2)}
   if(S.water<=0&&!S.F.drained){S.F.drained=true;S.obs.find(o=>o.id==="flooddoor").gone=true;toast("Beep beep! The room is dry and the anti-flood door opens.",3.5);S.F.floodOpen=true}}
  // area 6 fire
@@ -678,7 +690,7 @@ function update(dt){
  else d.hp=Math.min(100,d.hp+(ar===1||zoneAt(P.x,P.y)?6:0)*dt);
  // victims in fire are hurt only visually here
  // rush timer
- if(S.F.rush&&!S.F.timeUp&&!S.over){S.F.rushT-=dt;if(S.F.rushT<=0){S.F.rushT=0;S.F.timeUp=true;for(const id of ["v5","v6","v7"]){const v=S.vic.find(x=>x.id===id);if(!v.extracted){v.lost=true;if(P.carry===v)P.carry=null}}explosion();say([["resp","That’s it, the ceiling is coming down in there! Get to the ambulance!"]])}}
+ tickRush(dt);
  if(S.F.rush&&!S.F.cutRush)S.F.cutRush=true;
  // effects
  if(S.shake>0)S.shake-=dt;if(S.flash>0)S.flash-=dt;
@@ -733,7 +745,7 @@ function objective(){
   const J=jets(),b=J.filter(j=>j.blocked).length;
   const lvl=`Water ${Math.round(S.water*100)}%${S.waterFlow<0?", going down":S.waterFlow>0?", rising":""}.`;
   if(b<2&&!S.drainClear)return`${lvl} Push a <b>storage chest</b> against each burst pipe (${b}/2), and <b>push the debris off the drain</b>.`;
-  if(b<2)return`${lvl} Push a <b>storage chest</b> against each burst pipe (${b}/2) so the drain can keep up. Stand behind a chest to shelter from the current.`;
+  if(b<2)return`${lvl} Push a <b>storage chest</b> against each burst pipe (${b}/2). The drain can’t keep up while any pipe is open. Stand behind a chest to shelter from the current.`;
   if(!S.drainClear)return`${lvl} The water can’t drain. <b>Push the debris off the drain</b>, and don’t stand on it.`;
   return`The room is draining… ${Math.round(S.water*100)}% water left.`;}
  if(!F.firesOut){if(!S.explored[6])return"The anti-flood door is open. Go up into <b>area 6</b>.";
