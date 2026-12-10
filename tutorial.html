@@ -64,7 +64,7 @@ kbd{font:inherit;font-size:10px;font-weight:800;border:1px solid currentColor;bo
 #status{display:flex;gap:4px;flex-wrap:wrap;max-width:220px}
 .chip{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#2F8FC4;color:#fff}
 .chip.hot{background:var(--orange)}
-#top{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:4;max-width:min(560px,46vw);text-align:center;pointer-events:none}
+#top{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:4;max-width:min(560px,40vw);text-align:center;pointer-events:none}
 #obj{background:rgba(34,48,43,.88);color:#fff;border-radius:12px;padding:7px 14px;font-size:13px;line-height:1.35;font-weight:600}
 #obj b{color:#FFE08A}
 #timer{display:none;margin:6px auto 0;width:max-content;background:var(--red);color:#fff;font-weight:900;border-radius:999px;padding:3px 14px;font-size:15px}
@@ -108,7 +108,7 @@ table.deb td:first-child{font-weight:800;white-space:nowrap}
 .tk{font-weight:900}.tk.y{color:#2c8a5c}.tk.n{color:var(--red)}
 #start ul{margin:6px 0;padding-left:18px;font-size:13.5px;line-height:1.5}
 .small{font-size:12px!important;opacity:.75}
-@media (max-height:500px){#partyCol{width:58px;gap:5px;top:calc(48px + env(safe-area-inset-top))}#partyCol button{padding:3px 3px 9px;font-size:10px;gap:2px}#partyCol button .dot{width:20px;height:20px}.wd{min-width:130px}.wd .av{width:30px;height:30px}#obj{font-size:12px;padding:5px 10px}}
+@media (max-height:500px){#partyCol{width:58px;gap:5px;top:calc(48px + env(safe-area-inset-top))}#partyCol button{padding:3px 3px 9px;font-size:10px;gap:2px}#partyCol button .dot{width:20px;height:20px}.wd{min-width:130px}.wd .av{width:30px;height:30px}#obj{font-size:12px;padding:5px 10px}#corner button{padding:5px 8px;font-size:11px}}
 @media (max-width:640px) and (orientation:portrait){#top{max-width:92vw;top:calc(120px + env(safe-area-inset-top))}}
 </style>
 </head>
@@ -120,7 +120,7 @@ table.deb td:first-child{font-weight:800;white-space:nowrap}
   <div id="status"></div>
 </div>
 <div id="top"><div id="obj">Loading…</div><div id="timer"></div></div>
-<div id="corner"><button id="bHelp" type="button">Help</button><button id="bRestart" type="button">Restart</button></div>
+<div id="corner"><button id="bHelp" type="button">Help</button><button id="bUnstuck" type="button" title="Put the movable objects in this room back where they started">Unstuck</button><button id="bRestart" type="button">Restart</button></div>
 <div id="toast"></div>
 <div id="partyCol" role="group" aria-label="Party: switch droid">
   <button type="button" data-d="red" style="--c:#FF8A75" aria-pressed="true"><kbd>1</kbd><span class="dot"><img src="head-red.png" alt=""></span><span>Red</span><i><b id="pb-red"></b></i></button>
@@ -252,6 +252,7 @@ function newState(){
   {kind:"bench",label:"Bench (medium)",x:201,y:1061,w:26,h:110,push:"medium",col:"#8BD07A"},
   {kind:"shelf",label:"Shelf (heavy)",x:597,y:742,w:30,h:120,push:"heavy",col:"#6B5540"},
   {id:"amb",kind:"amb",label:"Ambulance",x:329,y:240,w:120,h:56,push:false,col:"#F2D23C"}];
+ for(const o of obs)if(o.push)o.home={x:o.x,y:o.y,area:areaAt(o.x+o.w/2,o.y+o.h/2)};
  const V=(id,name,x,y,state,conds,extra)=>Object.assign({id,name,x,y,state,conds,treated:[],extracted:false,lost:false,tag:false,known:false,settle:0,clues:{},kind:"victim"},extra||{});
  return {
   t:0,time:0,over:false,started:false,
@@ -338,6 +339,7 @@ for(const pc of document.querySelectorAll("#partyCol button"))pc.addEventListene
 $("dlg").addEventListener("pointerdown",nextDlg);
 $("bStart").onclick=()=>{$("start").classList.remove("show");S.started=true;cv.focus();intro()};
 $("bHelp").onclick=()=>$("help").classList.add("show");
+$("bUnstuck").onclick=()=>{if(S.started&&!S.dlg.length&&!S.menu&&!S.mg)unstuck()};
 $("bRestart").onclick=()=>{if(confirmRestart())restart()};
 function confirmRestart(){return S.over||!S.started||window.__noConfirm||true}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-close]");if(c)$(c.dataset.close).classList.remove("show")});
@@ -432,7 +434,19 @@ function interact(){
   if(left&&S.F.rush&&!S.F.timeUp&&!S._endAsk){S._endAsk=true;toast(`${left} victim${left>1?"s are":" is"} still inside. Press again to end the mission anyway.`,3.5);return}
   finishMission();return}
 }
-function dropExt(){const P=S.P;if(!P.ext)return;P.ext=false;S.ext.held=false;S.ext.x=P.x+18;S.ext.y=P.y+10}
+// Safety valve for the prototype: a chest or table shoved into a corner can no longer be pushed back out, since droids only push
+function unstuck(){
+ const P=S.P,a=areaAt(P.x,P.y)||S.lastArea||1;let n=0;
+ const onPipe=o=>["pipe1","pipe2"].some(id=>{const p=S.obs.find(q=>q.id===id);return o.x+o.w>=p.x-6&&o.x<p.x&&Math.min(o.y+o.h,p.y+p.h)-Math.max(o.y,p.y)>=28});
+ for(const o of S.obs){if(!o.home||o.gone||o.id==="drainrock")continue;
+  if(o.kind==="chest"&&onPipe(o))continue;
+  let h=o.home;if(o.id==="shelf"){if(!S.F.shelfMoved)continue;h={x:1085,y:1395,area:2}}
+  if(h.area!==a||(Math.abs(o.x-h.x)<1&&Math.abs(o.y-h.y)<1))continue;
+  const ox=o.x,oy=o.y;o.x=-9999;o.y=-9999;const ok=rectFree(o,h.x,h.y)&&!circRect(P.x,P.y,C.R+2,{x:h.x,y:h.y,w:o.w,h:o.h});o.x=ox;o.y=oy;
+  if(!ok)continue;o.x=h.x;o.y=h.y;n++}
+ toast(n?`Moved ${n} object${n>1?"s":""} in this room back to where ${n>1?"they":"it"} started.`:"Nothing in this room needed moving back.",3);
+}
+function dropExt(){const P=S.P;if(!P.ext)return;P.ext=false;S.ext.held=false;S.ext.x=P.x+18;S.ext.y=P.y+10;if(!floorAt(S.ext.x,S.ext.y)||solidAt(S.ext.x,S.ext.y,6)){S.ext.x=P.x;S.ext.y=P.y}}
 function ready(v){return v.state==="normal"&&v.conds.every(c=>v.treated.includes(c))}
 function carry(){
  if(S.dlg.length||S.menu||S.mg||S.over)return;
@@ -623,7 +637,7 @@ function update(dt){
  if(P.carry){P.carry.x=P.x;P.carry.y=P.y-4}
  if(P.ext){S.ext.x=P.x+12;S.ext.y=P.y+8}
  // explore and tag
- const na=areaAt(P.x,P.y);if(na&&!S.explored[na]){S.explored[na]=true;onEnter(na)}
+ const na=areaAt(P.x,P.y);if(na)S.lastArea=na;if(na&&!S.explored[na]){S.explored[na]=true;onEnter(na)}
  const vr=S.d==="cam"&&d.on?C.camView:C.view;
  for(const t of taggables()){if(t.tag||t.gone)continue;const p=t.w?ctr(t):t;const ta=areaAt(p.x,p.y)||adjArea(t);if(ta&&ta!==na&&!(S.d==="cam"&&d.on))continue;if(Math.hypot(p.x-P.x,p.y-P.y)<vr){t.tag=true;S.M.tags++;S.parts.push({x:p.x,y:p.y-20,t:0,txt:"!"})}}
  // ability bars
@@ -763,7 +777,7 @@ function draw(){
  if(S.explored[4]&&(S.npc.tag||dist(S.npc,P)<C.view)){person(S.npc.x,S.npc.y,"#C9A227","F");if(!S.npc.talked&&!S.F.rush){bubble(S.npc.x+14,S.npc.y-30)}if(S.F.firesOut&&!S.F.rush)bubble(S.npc.x+14,S.npc.y-30)}
  // victims
  const camOn=S.d==="cam"&&D().on;
- for(const v of S.vic){if(v.extracted||v.lost||v===P.carry)continue;const a=areaAt(v.x,v.y);if(!S.explored[a])continue;if(!v.tag&&dist(v,P)>(camOn?C.camView:C.view))continue;drawVictim(v,camOn)}
+ for(const v of S.vic){if(v.extracted||v.lost||v===P.carry)continue;const a=areaAt(v.x,v.y);if(a&&!S.explored[a])continue;if(!v.tag&&dist(v,P)>(camOn?C.camView:C.view))continue;drawVictim(v,camOn)}
  // aura / highlight
  if(D().on){g.strokeStyle=S.d==="red"?"rgba(226,81,60,.7)":"rgba(63,167,150,.7)";g.fillStyle=S.d==="red"?"rgba(226,81,60,.08)":"rgba(63,167,150,.06)";g.lineWidth=3;g.setLineDash([10,8]);g.beginPath();g.arc(P.x,P.y,S.d==="red"?C.aura:C.camView,0,7);g.fill();g.stroke();g.setLineDash([])}
  // droid
