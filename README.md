@@ -6,3 +6,4 @@ Lo-fi, rules and level design catalog for Rush Rescue, with live Figma embeds.
 - Served with GitHub Pages from the `main` branch.
 - The Figma boards only load for people signed in to Figma with access to the file.
 - `tools/sheet-sync/` holds the latest snapshot of the Mission Content sheet and the renderer for the level pages. A daily scheduled task compares the sheet with it and pushes an update to `main` when the sheet changes.
+- `tutorial.html` is the playable lo-fi of the tutorial mission (M0), shown in the Play tab of the Tutorial level page and playable full screen on a phone.
