@@ -1,0 +1,32 @@
+<div class="panel show" id="start">
+  <h2>Level 1 · Diagnostic Scan</h2>
+  <p class="small">Mission M1 · A&amp;E, Trumpet Town · Playable lo-fi</p>
+  <p>The A&amp;E is swamped. Find the three victims in the queue, treat them, and take them to the right place: <b>heavy bleeding into the A&amp;E</b>, everyone else to the <b>triage tent</b>. The people around the queue will get in your way.</p>
+  <h3>Controls</h3>
+  <ul>
+    <li>The same droid controls as the Tutorial and the library’s droid rooms.</li>
+    <li><b>Move:</b> the stick at the bottom left, or WASD / arrow keys. Walk into things to push them.</li>
+    <li><b>Ability</b> (F): Red’s Calming aura, Cam’s Highlight.</li>
+    <li><b>Interact</b> (E): hold next to a victim to check them; talk to people; get a cup of water. <b>Drop</b> (X) spills the cup.</li>
+    <li><b>Carry</b> (C): pick up or put down a victim. A victim has to be treated before the A&amp;E or the tent takes them.</li>
+    <li><b>Switch droid:</b> the portraits on the right, or 1 and 2.</li>
+  </ul>
+  <p class="small">A flat sketch to try the mission’s flow, not the game’s look, numbers or physics. Rules come from the mission sheet (M1 and its 7 traps) and the M1 level design board in Figma. Stand-ins are listed in Help.</p>
+  <div class="row" style="margin-top:10px"><button class="pb main" id="bStart" type="button">Start the mission</button></div>
+</div>
+
+<div class="panel" id="help">
+  <button class="x" type="button" data-close="help" aria-label="Close">✕</button>
+  <h2>How this prototype works</h2>
+  <h3>The map</h3>
+  <p>The compound follows the M1 board in Figma, seen from straight above: the A&amp;E with Heath and its extraction zone, the water cooler, the queue behind metal barricades along the building, the catkoi fountain with the wheelchair siblings’ loop, the triage tent, the stretchers, the pond, and the gate with the nosy bystanders outside.</p>
+  <h3>What happens (the sheet’s M1 traps)</h3>
+  <p><b>Forked paths:</b> find the triage tent before picking anyone up. <b>Hazard NPC:</b> the wheelchair siblings circle the fountain anticlockwise and knock you down if you stand in their way. Red’s aura slows them; three quarters of the way through the mission clock they go inside. <b>Friendly NPC:</b> once you pick up the first victim, the nurse comes out, opens the front of the queue and checks on patients. <b>Lock NPC:</b> when you leave the queue while the nurse is in it, a thirsty patient grabs her and blocks the back entrance. Bring him a cup of water from the cooler, or push the barricades in, which lets the crowd out. <b>Moving and clustering crowd:</b> once out, the crowd switches between scattering and crowding round the A&amp;E and the tent. Agitation spreads from angry people, and angry people shove you. Red’s aura calms people and slows them. The agitated victim wanders off with the crowd until calmed. <b>Nuisance NPCs:</b> nosy bystanders fuss at the gate once the crowd is moving, stirring it up, and sneak in halfway through. Calm them with Red’s aura or by talking, or push them around until they leave. <b>Puddles:</b> linger in the pond and you get Waterlogged.</p>
+  <h3>Victims</h3>
+  <p>Same as the Tutorial: hold Interact to check, calm an agitated victim (Calm Breathing for any droid, or Red’s aura), revive an unconscious one, then diagnose and treat. Treat a victim before carrying them in. A victim who finishes treatment inside an extraction zone is taken in straight away. Move a victim out of the pond or the moving crowd before treating them.</p>
+  <h3>Controls</h3>
+  <p>The shared droid control layout from the library (the Obsidian vault’s Droids note, Controls). Dash and the <b>Honk</b> button are left out: the sheet lists Honk for M1, but the shared layout has no place for it yet.</p>
+  <h3>Stand-ins</h3>
+  <p class="small">All numbers, the 5 minute mission clock (it times the bystanders and siblings; nothing fails at zero), the crowd’s behaviour, how agitation spreads, and how the traits and personality are judged. The sheet’s M1 conditions (headache, stomach ache, heatstroke, burns, minor wounds) have no treatment minigames yet, so the victims use the GDD’s: Lina is bleeding heavily, Omar has a head injury, Wei has a fracture. The sheet’s Chemical Spill hazard is not on the board or in the traps, so it is not here. Taking a victim to the wrong place still counts, but is noted in the debrief.</p>
+</div>
+

@@ -1,0 +1,68 @@
+// ------------------------------------------------------------------ world
+// Laid out from the Mission 1 level design board (ld-m1-map, Figma "M1 map"): the board is drawn at an angle, this is the same plan seen from straight above
+const AREAS=[{id:1,x:330,y:40,w:1420,h:1200},{id:1,x:0,y:440,w:330,h:800}];
+const DOORS=[];
+// the queue zone: between the building, the A&E wing and the line of metal barricades
+const PEN={x0:345,y0:470,x1:1180,y1:300};
+const lineY=x=>PEN.y0+(x-PEN.x0)*(PEN.y1-PEN.y0)/(PEN.x1-PEN.x0);
+const inQueue=(x,y)=>x>330&&x<1182&&y>40&&y<lineY(Math.max(PEN.x0,x));
+const POND={x:1150,y:1065,rx:170,ry:92};
+const LOOP={x:860,y:705,rx:275,ry:180};
+const GATE={x:630,y:1252};
+const DOOR={x:215,y:450};
+const inEll=(x,y,e)=>((x-e.x)/e.rx)**2+((y-e.y)/e.ry)**2<1;
+const DASH=false;
+const C={holdCheck:.45,speed:150,R:14,dash:3,dashT:.18,dashCD:1.1,carry:.7,push:{light:.75,medium:.5,heavy:.25},
+ view:260,camView:460,aura:130,settle:2.5,drain:12,recharge:9,pickR:46,
+ clock:300,crowdSwitch:12,sibSpeed:75,npcR:11};
+let S;
+function newState(){
+ const obs=[
+  // the metal barricades around the queue (medium): the first one is the front entrance the nurse opens
+  ...Array.from({length:14},(_,i)=>{const cx=PEN.x0+30+i*61.5,cy=lineY(cx);return {id:i?"pen"+i:"front",kind:"metal",pen:true,label:i?"Metal barricade (medium)":"Metal barricade at the front of the queue (medium)",x:cx-30,y:cy-13,w:60,h:26,push:"medium",col:"#F0A35E",tag:false}}),
+  {id:"penE1",kind:"metal",pen:true,label:"Metal barricade (medium)",x:1180,y:40,w:26,h:82,push:"medium",col:"#F0A35E",tag:false},
+  {id:"penE2",kind:"metal",pen:true,label:"Metal barricade (medium)",x:1180,y:200,w:26,h:84,push:"medium",col:"#F0A35E",tag:false},
+  {id:"thirsty",kind:"patient",label:"Thirsty patient",x:1180,y:122,w:28,h:78,push:false,col:"#C9A227",gone:true,tag:false},
+  {id:"fountain",kind:"fountain",label:"Catkoi fountain (fixed)",x:770,y:640,w:180,h:130,push:false,col:"#5BA8E0",tag:false},
+  {id:"tent",kind:"tent",label:"Triage tent",x:1360,y:190,w:180,h:140,push:false,col:"#F4F4F4",tag:false},
+  {id:"cooler",kind:"cooler",label:"Water cooler",x:110,y:900,w:60,h:60,push:false,col:"#3E8FD8",tag:false},
+  {kind:"stretcher",label:"Ambulance stretcher (medium)",x:1080,y:505,w:70,h:30,push:"medium",col:"#6B7280"},
+  {kind:"stretcher",label:"Ambulance stretcher (medium)",x:1270,y:890,w:70,h:30,push:"medium",col:"#6B7280"},
+  {kind:"stretcher",label:"Ambulance stretcher (medium)",x:1560,y:610,w:70,h:30,push:"medium",col:"#6B7280"},
+  {kind:"bench",label:"Outdoor bench",x:700,y:1205,w:90,h:24,push:false,col:"#8A6B4E"},
+  {kind:"bench",label:"Outdoor bench",x:1460,y:1200,w:90,h:24,push:false,col:"#8A6B4E"},
+  {kind:"bench",label:"Outdoor bench",x:1215,y:48,w:24,h:70,push:false,col:"#8A6B4E"},
+  {kind:"tree",label:"Trees",x:0,y:440,w:110,h:420,push:false,col:"#6FA85A"},
+  {kind:"tree",label:"Trees",x:0,y:1000,w:110,h:240,push:false,col:"#6FA85A"},
+  {kind:"tree",label:"Trees",x:520,y:1060,w:110,h:100,push:false,col:"#6FA85A"},
+  {kind:"tree",label:"Trees",x:820,y:1090,w:120,h:100,push:false,col:"#6FA85A"},
+  {kind:"tree",label:"Trees",x:1640,y:300,w:110,h:130,push:false,col:"#6FA85A"},
+  {kind:"tree",label:"Trees",x:1640,y:880,w:110,h:120,push:false,col:"#6FA85A"},
+  {kind:"rock",label:"Boundary rocks",x:270,y:860,w:40,h:40,push:false,col:"#8C8F9C"},
+  {kind:"rock",label:"Boundary rocks",x:360,y:960,w:40,h:40,push:false,col:"#8C8F9C"},
+  {kind:"rock",label:"Boundary rocks",x:450,y:1060,w:40,h:40,push:false,col:"#8C8F9C"}];
+ for(const o of obs)if(o.push)o.home={x:o.x,y:o.y,area:1};
+ const V=(id,name,x,y,state,conds,extra)=>Object.assign({id,name,x,y,state,conds,treated:[],extracted:false,lost:false,tag:false,known:false,settle:0,clues:{},kind:"victim"},extra||{});
+ const crowd=[[420,250],[520,140],[600,310],[680,205],[800,140],[860,265],[950,200],[1040,110],[1100,215],[780,330],[560,390],[990,290],[1120,90],[470,330]].map((p,i)=>({x:p[0],y:p[1],hx:p[0],hy:p[1],ag:i===5?.85:.15+Math.random()*.15,tx:null,ty:null,tag:false,label:"Crowd"}));
+ return {
+  t:0,time:0,clock:0,over:false,started:false,
+  P:{x:300,y:770,vx:0,vy:0,face:{x:0,y:-1},dashT:0,dashCD:0,wl:0,carry:null,ext:false,cup:false,stun:0},
+  d:"red",party:["red","cam"],D:{red:{hp:100,ab:100,on:false},cam:{hp:100,ab:100,on:false}},
+  obs,crowd,crowdState:"queue",crowdMode:"scatter",crowdT:0,stunCD:0,pondT:0,
+  vic:[
+   V("v1","Lina",470,205,"normal",["bleeding"]),
+   V("v2","Omar",725,95,"agitated",["head"]),
+   V("v3","Wei",960,140,"unconscious",["fracture"])],
+  zones:[
+   {id:"ae",label:"A&E (urgent care)",x:330,y:610,r:100,area:1,ae:true,tag:true},
+   {id:"tent",label:"Triage tent",x:1450,y:440,r:105,area:1,tag:false}],
+  heath:{x:250,y:560,label:"Heath",tag:true},
+  nurse:{x:DOOR.x,y:DOOR.y-20,state:"inside",wp:0,wait:0,tag:false,label:"Nurse"},
+  sib:{a:Math.PI*.6,x:0,y:0,pause:0,state:"loop",tag:false,label:"Wheelchair siblings"},
+  nuis:[[600,1310],[660,1335],[720,1310]].map(p=>({x:p[0],y:p[1],ag:1,annoy:0,state:"away",tag:false,label:"Nosy bystander"})),
+  explored:{1:true},
+  F:{firstPick:false,front:false,wasInQueue:false,locked:false,watered:false,escaped:false,half:false,late:false,ended:false},
+  M:{mis:0,ko:0,minHp:100,maxWl:0,pondT:0,tentFirst:null,talkedNurse:false,tags:0,stuns:0,sibHits:0,wrongZone:0,water:false,pushedPen:false,kind:0,prag:0,chased:0,calmed:0,social:0,direct:0,treatInCrowd:0},
+  shake:0,flash:0,parts:[],sprays:[],toastT:0,
+  dlg:[],menu:null,mg:null};
+}
