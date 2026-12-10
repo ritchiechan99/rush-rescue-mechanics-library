@@ -14,17 +14,53 @@ button{font:inherit;cursor:pointer}
 kbd{font:inherit;font-size:10px;font-weight:800;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.75;margin-right:4px}
 .coarse kbd{display:none}
 /* HUD */
-#party{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;z-index:5}
-.pc{display:flex;align-items:center;gap:8px;background:rgba(244,241,230,.94);border:2px solid var(--ink);border-radius:14px;padding:5px 10px 5px 5px;min-width:170px;opacity:.6;transition:opacity .15s}
-.pc.on{opacity:1;box-shadow:0 0 0 3px var(--c)}
-.pc.locked{display:none}
-.pc .av{width:40px;height:40px;border-radius:50%;background:var(--c);display:grid;place-items:center;overflow:hidden;flex:none;color:#fff;font-weight:900}
-.pc .av img{width:100%;height:100%;object-fit:cover}
-.pc .bars{flex:1;display:flex;flex-direction:column;gap:3px;font-size:10.5px;font-weight:800}
-.pc .nm{display:flex;justify-content:space-between}
 .bar{height:6px;border-radius:4px;background:#d8d2c0;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:var(--green);transition:width .1s}
 .bar.ab i{background:var(--c)}
+/* droid widget (mission sheet HUD: droid widget, health bar, status bar) */
+#widget{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:5px;z-index:5}
+.wd{display:flex;align-items:center;gap:8px;background:rgba(244,241,230,.94);border:2px solid var(--ink);border-radius:14px;padding:4px 10px 4px 4px;min-width:160px}
+.wd .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;overflow:hidden;flex:none;color:#fff;font-weight:900}
+.wd .av img{width:100%;height:100%;object-fit:cover}
+.wd .bars{flex:1;display:flex;flex-direction:column;gap:3px;font-size:10.5px;font-weight:800}
+.wd .nm{display:flex;justify-content:space-between}
+/* the droid controls, laid out as the library's droid rooms lay them out (protoHud) */
+#hud{position:fixed;left:0;right:0;bottom:0;height:calc(var(--u)*204);z-index:5;pointer-events:none;--u:min(1.15px,calc(100vw / 480),calc(100vh / 330));--hud:#FF8A75;padding-bottom:env(safe-area-inset-bottom)}
+#hud>*{pointer-events:auto}
+.hud-stick{position:absolute;left:calc(var(--u)*14 + env(safe-area-inset-left));bottom:calc(var(--u)*20);width:calc(var(--u)*114);height:calc(var(--u)*114);border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.5);box-sizing:border-box;touch-action:none;cursor:grab}
+.hud-stick.on{border-color:#fff}
+.hud-stick i{transition:transform .07s ease-out;position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:#141A17;border:2px solid rgba(255,255,255,.55);box-sizing:border-box;pointer-events:none}
+.hud-empty{position:absolute;border-radius:50%;border:2px dashed rgba(255,255,255,.35);box-sizing:border-box;display:grid;place-items:center;color:rgba(255,255,255,.6);font:700 calc(var(--u)*12)/1 system-ui;pointer-events:none!important;background:rgba(20,26,23,.35)}
+.hb{position:absolute;margin:0;padding:calc(var(--u)*4);border-radius:50%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);background:#141A17;color:#fff;border:calc(var(--u)*3) solid var(--hud,#fff);font-size:max(8.5px,calc(var(--u)*10.5));font-weight:800;line-height:1.05;text-align:center;white-space:normal;overflow-wrap:anywhere;box-shadow:0 4px 10px -4px rgba(0,0,0,.6);touch-action:none}
+.hb[hidden]{display:none}
+.hb kbd{display:grid;place-items:center;min-width:calc(var(--u)*17);height:calc(var(--u)*15);padding:0 3px;border-radius:4px;background:#fff;color:#141A17;font:800 max(8px,calc(var(--u)*10))/1 system-ui;opacity:1;margin:0}
+.hb.on{background:#fff;color:#141A17;box-shadow:0 0 0 calc(var(--u)*4) var(--hud,#fff)}
+.hb.on kbd{background:#141A17;color:#fff}
+.hb.lock{background:#2C3A35;color:#B8C6BE;border-style:dashed;border-color:#7C8E86;box-shadow:none}
+.hb.press{transform:scale(.94)}
+.hud-a,.hud-e0{right:calc(var(--u)*22 + env(safe-area-inset-right));bottom:calc(var(--u)*18);width:calc(var(--u)*92);height:calc(var(--u)*92)}
+.hud-b,.hud-e1{right:calc(var(--u)*128 + env(safe-area-inset-right));bottom:calc(var(--u)*14);width:calc(var(--u)*67);height:calc(var(--u)*67)}
+.hud-c,.hud-e2{right:calc(var(--u)*112 + env(safe-area-inset-right));bottom:calc(var(--u)*92);width:calc(var(--u)*67);height:calc(var(--u)*67)}
+.hud-d,.hud-e3{right:calc(var(--u)*30 + env(safe-area-inset-right));bottom:calc(var(--u)*124);width:calc(var(--u)*67);height:calc(var(--u)*67)}
+.hb.hud-a{border:0;font-size:max(9px,calc(var(--u)*12));padding:calc(var(--u)*12);background:radial-gradient(closest-side,#141A17 0 86%,transparent 88%),conic-gradient(var(--hud,#fff) calc(var(--bar,100)*1%),rgba(255,255,255,.35) 0)}
+.hb.hud-a.on{background:radial-gradient(closest-side,#fff 0 86%,transparent 88%),conic-gradient(var(--hud,#fff) calc(var(--bar,100)*1%),rgba(20,26,23,.35) 0)}
+.hb.hud-a.lock{background:radial-gradient(closest-side,#2C3A35 0 86%,transparent 88%),conic-gradient(#7C8E86 calc(var(--bar,100)*1%),rgba(255,255,255,.2) 0)}
+.hud-ctx{right:calc(var(--u)*206 + env(safe-area-inset-right));bottom:calc(var(--u)*20);width:calc(var(--u)*67);height:calc(var(--u)*67);--hud:#fff}
+.hud-carry{right:calc(var(--u)*276 + env(safe-area-inset-right));bottom:calc(var(--u)*20);width:calc(var(--u)*67);height:calc(var(--u)*67);--hud:#fff}
+.hb.hud-chip{right:calc(var(--u)*200 + env(safe-area-inset-right));bottom:calc(var(--u)*94);width:auto;height:calc(var(--u)*40);min-height:30px;border-radius:999px;flex-direction:row;padding:0 calc(var(--u)*12);--hud:#fff;white-space:nowrap}
+.hb .ring{position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#fff calc(var(--hold,0)*1%),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%);mask:radial-gradient(closest-side,transparent 86%,#000 88%);pointer-events:none}
+.coarse .hb kbd{display:none}
+/* the party: a column of portraits on the right, as in the squad run */
+#partyCol{position:fixed;right:calc(8px + env(safe-area-inset-right));top:calc(56px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px;z-index:5;width:72px}
+#partyCol button{position:relative;font:inherit;font-weight:800;font-size:11px;line-height:1.05;border:2px solid var(--c);background:#141A17;color:#fff;border-radius:10px;padding:6px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;touch-action:manipulation}
+#partyCol button[hidden]{display:none}
+#partyCol button kbd{position:absolute;left:4px;top:3px;font-size:9px;opacity:.75;border:0;padding:0;margin:0}
+#partyCol button .dot{width:26px;height:26px;border-radius:50%;background:var(--c);border:2px solid #141A17;overflow:hidden}
+#partyCol button .dot img{width:100%;height:100%;object-fit:cover}
+#partyCol button i{position:absolute;left:12%;right:12%;bottom:5px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+#partyCol button i b{display:block;height:100%;background:var(--c)}
+#partyCol button[aria-pressed="true"]{background:#fff;color:#141A17;box-shadow:0 0 0 3px var(--c)}
+#partyCol button[aria-pressed="true"] i{background:rgba(20,26,23,.2)}
 #status{display:flex;gap:4px;flex-wrap:wrap;max-width:220px}
 .chip{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#2F8FC4;color:#fff}
 .chip.hot{background:var(--orange)}
@@ -37,20 +73,6 @@ kbd{font:inherit;font-size:10px;font-weight:800;border:1px solid currentColor;bo
 #toast{position:fixed;left:50%;bottom:30%;transform:translateX(-50%);background:var(--cream);border:2px solid var(--ink);border-radius:12px;padding:7px 14px;font-weight:700;font-size:13px;z-index:6;opacity:0;transition:opacity .2s;pointer-events:none;max-width:80vw;text-align:center}
 #toast.show{opacity:1}
 /* controls */
-#stick{position:fixed;width:120px;height:120px;border-radius:50%;border:3px solid rgba(244,241,230,.55);background:rgba(244,241,230,.12);z-index:4;pointer-events:none;display:none;transform:translate(-50%,-50%)}
-#stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(244,241,230,.8)}
-#stickHint{position:fixed;left:calc(40px + env(safe-area-inset-left));bottom:calc(40px + env(safe-area-inset-bottom));width:110px;height:110px;border-radius:50%;border:3px dashed rgba(244,241,230,.35);z-index:3;pointer-events:none;display:grid;place-items:center;color:rgba(244,241,230,.55);font-size:11px;font-weight:700;text-align:center}
-#btns{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:230px;height:200px;z-index:5}
-.b{position:absolute;border:0;border-radius:50%;color:#fff;font-weight:800;font-size:12px;line-height:1.1;box-shadow:0 5px 12px -5px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;padding:0}
-.b span{display:block;max-width:90%}
-.b:disabled{opacity:.35}
-.b.press{transform:scale(.93)}
-#bE{right:0;bottom:0;width:96px;height:96px;background:var(--orange);font-size:14px}
-#bC{right:104px;bottom:0;width:66px;height:66px;background:#2F8FC4}
-#bQ{right:6px;bottom:104px;width:66px;height:66px;background:var(--c,#E2513C);overflow:visible}
-#bQ.on{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--c)}
-#bS{right:100px;bottom:76px;width:56px;height:56px;background:#4A4F5C}
-#bX{right:170px;bottom:120px;width:52px;height:52px;background:#B3342B;display:none}
 /* dialogue */
 #dlg{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(640px,94vw);background:var(--cream);border:3px solid var(--ink);border-radius:16px;padding:12px 14px 12px 12px;display:none;gap:12px;align-items:flex-start;z-index:20;cursor:pointer}
 #dlg.show{display:flex}
@@ -86,29 +108,33 @@ table.deb td:first-child{font-weight:800;white-space:nowrap}
 .tk{font-weight:900}.tk.y{color:#2c8a5c}.tk.n{color:var(--red)}
 #start ul{margin:6px 0;padding-left:18px;font-size:13.5px;line-height:1.5}
 .small{font-size:12px!important;opacity:.75}
-@media (max-height:500px){#party .pc{min-width:140px;padding:3px 8px 3px 3px}.pc .av{width:32px;height:32px}#btns{transform:scale(.86);transform-origin:right bottom}#obj{font-size:12px;padding:5px 10px}}
+@media (max-height:500px){#partyCol{width:58px;gap:5px;top:calc(48px + env(safe-area-inset-top))}#partyCol button{padding:3px 3px 9px;font-size:10px;gap:2px}#partyCol button .dot{width:20px;height:20px}.wd{min-width:130px}.wd .av{width:30px;height:30px}#obj{font-size:12px;padding:5px 10px}}
 @media (max-width:640px) and (orientation:portrait){#top{max-width:92vw;top:calc(120px + env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
 <canvas id="game" tabindex="0" aria-label="The tutorial mission, seen from above"></canvas>
 
-<div id="party">
-  <div class="pc on" id="pc-red" style="--c:#E2513C" data-d="red"><div class="av"><img src="head-red.png" alt="" onerror="this.replaceWith('R')"></div><div class="bars"><div class="nm"><span>Red <kbd>1</kbd></span><span id="hp-red-t">100</span></div><div class="bar"><i id="hp-red"></i></div><div class="bar ab"><i id="ab-red"></i></div></div></div>
-  <div class="pc locked" id="pc-cam" style="--c:#3FA796" data-d="cam"><div class="av"><img src="head-cam.png" alt="" onerror="this.replaceWith('C')"></div><div class="bars"><div class="nm"><span>Cam <kbd>2</kbd></span><span id="hp-cam-t">100</span></div><div class="bar"><i id="hp-cam"></i></div><div class="bar ab"><i id="ab-cam"></i></div></div></div>
+<div id="widget">
+  <div class="wd"><div class="av" id="wdAv"></div><div class="bars"><div class="nm"><span id="wdName">Red</span><span id="wdHpT">100</span></div><div class="bar"><i id="wdHp"></i></div></div></div>
   <div id="status"></div>
 </div>
 <div id="top"><div id="obj">Loading…</div><div id="timer"></div></div>
 <div id="corner"><button id="bHelp" type="button">Help</button><button id="bRestart" type="button">Restart</button></div>
 <div id="toast"></div>
-<div id="stickHint">Drag here<br>to move</div>
-<div id="stick"><i></i></div>
-<div id="btns">
-  <button class="b" id="bE" type="button"><kbd>E</kbd><span id="bEl">Interact</span></button>
-  <button class="b" id="bC" type="button"><kbd>C</kbd><span id="bCl">Carry</span></button>
-  <button class="b" id="bQ" type="button"><kbd>Q</kbd><span id="bQl">Aura</span></button>
-  <button class="b" id="bS" type="button"><kbd>Spc</kbd><span>Dash</span></button>
-  <button class="b" id="bX" type="button"><kbd>X</kbd><span>Drop</span></button>
+<div id="partyCol" role="group" aria-label="Party: switch droid">
+  <button type="button" data-d="red" style="--c:#FF8A75" aria-pressed="true"><kbd>1</kbd><span class="dot"><img src="head-red.png" alt=""></span><span>Red</span><i><b id="pb-red"></b></i></button>
+  <button type="button" data-d="cam" style="--c:#6FD3C2" aria-pressed="false" hidden><kbd>2</kbd><span class="dot"><img src="head-cam.png" alt=""></span><span>Cam</span><i><b id="pb-cam"></b></i></button>
+</div>
+<div id="hud">
+  <div class="hud-stick" id="stk" role="img" aria-label="Move stick: drag to move the droid"><i></i></div>
+  <div class="hud-empty hud-e1" aria-hidden="true">B</div>
+  <div class="hud-empty hud-e2" aria-hidden="true">C</div>
+  <div class="hud-empty hud-e3" aria-hidden="true">D</div>
+  <button class="hb hud-a" id="bF" type="button"><kbd>F</kbd><span id="bFl">Aura: off</span></button>
+  <button class="hb hud-ctx" id="bE" type="button"><span class="ring"></span><kbd>E</kbd><span id="bEl">Interact</span></button>
+  <button class="hb hud-carry" id="bC" type="button"><kbd>C</kbd><span id="bCl">Carry</span></button>
+  <button class="hb hud-chip" id="bX" type="button" hidden><kbd>X</kbd><span>Drop</span></button>
 </div>
 
 <div id="veil"></div>
@@ -123,10 +149,12 @@ table.deb td:first-child{font-weight:800;white-space:nowrap}
   <p>The HQ’s power generator has malfunctioned. Explosions are spreading fire and burst pipes are flooding the rooms. Get through all seven areas, treat the seven victims and get them out.</p>
   <h3>Controls</h3>
   <ul>
-    <li><b>Move:</b> drag on the left of the screen, or WASD / arrow keys. <b>Dash:</b> Space or the Dash button.</li>
-    <li><b>Interact</b> (E): check a victim, talk, try a door, pick up and use tools. Push things by walking into them.</li>
+    <li>The controls are the droid controls from the library’s droid rooms, the same layout for every droid.</li>
+    <li><b>Move:</b> the stick at the bottom left, or WASD / arrow keys.</li>
+    <li><b>Ability</b> (F): the large button with the ability bar as a ring around it. Red’s Calming aura, Cam’s Highlight. Tap to toggle. Slots B, C and D are for skill tree actions, empty in the tutorial.</li>
+    <li><b>Interact</b> (E): hold next to a victim to check them; try a door, talk, pick up and use tools. Push things by walking into them. <b>Drop</b> (X) appears while holding a tool.</li>
     <li><b>Carry</b> (C): pick up or put down a victim. Put them down in a green zone to extract them.</li>
-    <li><b>Ability</b> (Q): Red’s calming aura, Cam’s highlight. <b>Swap droid:</b> tap a portrait, or 1 and 2.</li>
+    <li><b>Switch droid:</b> the portraits on the right, or 1 and 2.</li>
   </ul>
   <p class="small">A flat sketch to try the mission’s flow, not the game’s look, numbers or physics. Rules come from the mission sheet (M0 and its 11 traps), the level design board and the library’s minigame flow. Anything marked as a stand-in in Help is a placeholder.</p>
   <div class="row" style="margin-top:10px"><button class="pb main" id="bStart" type="button">Start the mission</button></div>
@@ -139,8 +167,10 @@ table.deb td:first-child{font-weight:800;white-space:nowrap}
   <p><b>1</b> Start and first triage zone. <b>2</b> A heavy shelf blocks the way in: push it. Heath is hurt; bring him to a triage zone. Fallen debris blocks area 3 and cannot be moved: after Heath is safe an explosion shoves it aside. <b>3</b> The door north is locked. The lower half is flooded. Save the victim there, and Cam bursts through the door. <b>4</b> Two victims on the left, the triage zone on the right, a first responder by it. Bring both in and he removes the safety barricade. <b>5</b> Two burst pipes flood the room and their current pushes droids back. Push a storage chest against each pipe, clear the drain, and the anti-flood door opens once the room is dry. <b>6</b> Fire spreads from the generator and smoke overheats droids. Put the fire out with the extinguisher. <b>7</b> A timed run: three victims to the ambulance.</p>
   <h3>Victims</h3>
   <p>Interact next to a victim to open their menu. An agitated victim must be calmed first (Calm Breathing, or Red’s aura near them). An unconscious one needs Chest Compressions. Then use Talk, X-ray and Stethoscope to work out what is wrong, and pick the treatment. A treatment that does not match is a misdiagnosis. Victims in water or fire must be moved out before treatment. Any victim can be carried out treated or not.</p>
+  <h3>Controls</h3>
+  <p>Taken from the library’s droid rooms (the shared droid control layout), written down in the Obsidian vault’s Droids note under Controls. Dash is in the Unity build but has no button or key in that layout yet, so it is left out here for now.</p>
   <h3>Stand-ins</h3>
-  <p class="small">All numbers (speeds, damage, timers, radius of the aura and highlight, water and smoke rates), the layout of each room, which conditions each victim has, the 150 second timer in area 7, how the end-of-mission traits are judged and the minigame details are placeholders. Conditions use the GDD’s six (the sheet’s Minor wounds, Burns and Heatstroke have no treatment yet, so none is used). In Chest Compressions the tutorial revives on the first good round; the campaign rule is a bag of marbles. Droids share one body and swap in place, as in the squad lo-fi.</p>
+  <p class="small">All numbers (speeds, damage, timers, radius of the aura and highlight, water and smoke rates), the layout of each room, which conditions each victim has, the 150 second timer in area 7, how the end-of-mission traits are judged and the minigame details are placeholders. Conditions use the GDD’s six (the sheet’s Minor wounds, Burns and Heatstroke have no treatment yet, so none is used). In Chest Compressions the tutorial revives on the first good round; the campaign rule is a bag of marbles. Droids switch in place, as in the library’s squad run (the Unity build currently moves control to the other droid’s body instead).</p>
 </div>
 
 <div class="panel" id="end"></div>
@@ -169,7 +199,9 @@ const DOORS=[
  {x:1900,y:520,w:40,h:80,a:5,b:6},
  {x:880,y:40,w:80,h:40,a:4,b:7}];
 const FLOODA3={x:660,y:780,w:500,h:180};
-const C={speed:150,R:14,dash:3,dashT:.18,dashCD:1.1,carry:.7,push:{light:.75,medium:.5,heavy:.25},
+// Dash: in Unity (PlayerController.RequestDash) but not in the library droid controls yet. Off until it has a place.
+const DASH=false;
+const C={holdCheck:.45,speed:150,R:14,dash:3,dashT:.18,dashCD:1.1,carry:.7,push:{light:.75,medium:.5,heavy:.25},
  view:230,camView:430,aura:130,settle:2.5,drain:12,recharge:9,fireDmg:18,current:210,rushTime:150,pickR:46};
 let S;
 function newState(){
@@ -266,25 +298,29 @@ addEventListener("keydown",e=>{
  if(!S.started||S.over)return;
  if(k==="e"){held.E=true;interact()}
  if(k==="c")carry();
- if(k==="q")ability();
- if(k===" "||k==="shift")dash();
+ if(k==="f")ability();
+ if(DASH&&k===" ")dash();
  if(k==="x")dropExt();
  if(k==="1")swap("red");if(k==="2")swap("cam");
 });
 addEventListener("keyup",e=>{const k=e.key.toLowerCase();keys[k]=false;if(k==="e")held.E=false;if(k===" "&&S.mg)S.mg.key=false});
 addEventListener("blur",()=>{for(const k in keys)keys[k]=false;held.E=false});
-cv.addEventListener("pointerdown",e=>{
- if(!S.started||S.dlg.length)return;
- cv.focus();
- if(e.clientX<innerWidth*.55&&stickId===null){stickId=e.pointerId;stickO={x:e.clientX,y:e.clientY};const s=$("stick");s.style.display="block";s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";s.firstElementChild.style.transform="";$("stickHint").style.display="none";cv.setPointerCapture(e.pointerId)}
-});
-cv.addEventListener("pointermove",e=>{if(e.pointerId!==stickId)return;let dx=e.clientX-stickO.x,dy=e.clientY-stickO.y;const m=Math.hypot(dx,dy),mx=48;if(m>mx){dx*=mx/m;dy*=mx/m}stick={x:dx/mx,y:dy/mx};if(m<6)stick={x:0,y:0};$("stick").firstElementChild.style.transform=`translate(${dx}px,${dy}px)`});
-const endStick=e=>{if(e.pointerId!==stickId)return;stickId=null;stick={x:0,y:0};$("stick").style.display="none"};
-cv.addEventListener("pointerup",endStick);cv.addEventListener("pointercancel",endStick);
-function btn(id,down,up){const b=$(id);b.addEventListener("pointerdown",e=>{e.preventDefault();if(!S.started||S.dlg.length||S.menu||S.mg)return;b.classList.add("press");b.setPointerCapture(e.pointerId);down&&down()});const u=()=>{b.classList.remove("press");up&&up()};b.addEventListener("pointerup",u);b.addEventListener("pointercancel",u);b.addEventListener("contextmenu",e=>e.preventDefault())}
+// the move stick: fixed at the bottom left, as in the library's droid rooms
+const stk=$("stk"),knob=stk.firstElementChild;
+function stickMove(e){const r=stk.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,max=r.width/2;let dx=e.clientX-cx,dy=e.clientY-cy;const m=Math.hypot(dx,dy);if(m>max){dx*=max/m;dy*=max/m}
+ knob.style.transform="translate("+dx*.6+"px,"+dy*.6+"px)";stick=m<max*.1?{x:0,y:0}:{x:dx/max,y:dy/max}}
+stk.addEventListener("pointerdown",e=>{e.preventDefault();if(!S.started||S.dlg.length)return;stickId=e.pointerId;stk.setPointerCapture(stickId);stk.classList.add("on");stickMove(e)});
+stk.addEventListener("pointermove",e=>{if(e.pointerId===stickId)stickMove(e)});
+const endStick=e=>{if(e.pointerId!==stickId)return;stickId=null;stick={x:0,y:0};knob.style.transform="";stk.classList.remove("on");shownKnob=""};
+stk.addEventListener("pointerup",endStick);stk.addEventListener("pointercancel",endStick);
+let shownKnob="";
+function knobFollowKeys(){if(stickId!==null)return;let x=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),y=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);const m=Math.hypot(x,y),r=stk.getBoundingClientRect().width*.3;
+ const t=m?"translate("+x/m*r+"px,"+y/m*r+"px)":"";if(t!==shownKnob){shownKnob=t;knob.style.transform=t;stk.classList.toggle("on",!!m)}}
+cv.addEventListener("pointerdown",()=>cv.focus());
+function btn(id,down,up){const b=$(id);if(!b)return;b.addEventListener("pointerdown",e=>{e.preventDefault();if(!S.started||S.dlg.length||S.menu||S.mg)return;b.classList.add("press");b.setPointerCapture(e.pointerId);down&&down()});const u=()=>{b.classList.remove("press");up&&up()};b.addEventListener("pointerup",u);b.addEventListener("pointercancel",u);b.addEventListener("contextmenu",e=>e.preventDefault())}
 btn("bE",()=>{held.E=true;interact()},()=>held.E=false);
-btn("bC",carry);btn("bQ",ability);btn("bS",dash);btn("bX",dropExt);
-for(const pc of document.querySelectorAll(".pc"))pc.addEventListener("pointerdown",()=>swap(pc.dataset.d));
+btn("bC",carry);btn("bF",ability);btn("bX",dropExt);
+for(const pc of document.querySelectorAll("#partyCol button"))pc.addEventListener("click",()=>{swap(pc.dataset.d);cv.focus()});
 $("dlg").addEventListener("pointerdown",nextDlg);
 $("bStart").onclick=()=>{$("start").classList.remove("show");S.started=true;cv.focus();intro()};
 $("bHelp").onclick=()=>$("help").classList.add("show");
@@ -319,8 +355,8 @@ function v2Saved(){
  S.F.v2Saved=true;
  explosion();
  say([["cam","Hey! Over here! I got the door open."],["red","Cam! You busted right through it."],["cam","There are more people inside. Follow me! Swap to me any time: tap my portrait, or press 2."]],()=>{
-  S.obs.find(o=>o.id==="door34").gone=true;S.F.cam=true;S.party.push("cam");$("pc-cam").classList.remove("locked");
-  toast("Cam joined the party. Cam’s highlight (Q) shows victims and zones from further away.",4)});
+  S.obs.find(o=>o.id==="door34").gone=true;S.F.cam=true;S.party.push("cam");document.querySelector('#partyCol [data-d="cam"]').hidden=false;
+  toast("Cam joined the party. Switch with the portraits on the right, or 2. Cam’s Highlight (F) shows victims and zones from further away.",4)});
 }
 function a4Done(){
  say([["resp","That’s both of them. Thank you!"],["resp","I’ll move this barricade. The rooms past it are flooding, careful."]],()=>{S.obs.find(o=>o.id==="barricade").gone=true;S.F.barricade=true});
@@ -342,7 +378,7 @@ function swap(k){
  if(S.menu||S.mg)return;
  D().on=false;S.d=k;
 }
-function ability(){const d=D();if(!d.on&&d.ab<10){toast("The ability bar is empty. It refills while the ability is off.");return}d.on=!d.on}
+function ability(){if(!S.started||S.dlg.length||S.menu||S.mg)return;const d=D();if(!d.on&&S.P.carry){toast("Abilities are blocked while carrying.");return}if(!d.on&&d.ab<10){toast("The ability bar is empty. It refills while the ability is off.");return}d.on=!d.on}
 function dash(){const P=S.P;if(P.dashCD>0)return;P.dashT=C.dashT;P.dashCD=C.dashCD}
 function nearVictim(){let b=null,bd=C.pickR;for(const v of S.vic){if(v.extracted||v.lost||v===S.P.carry)continue;const dd=dist(v,S.P);if(dd<bd){bd=dd;b=v}}return b}
 function zoneAt(x,y){for(const z of S.zones)if(Math.hypot(x-z.x,y-z.y)<z.r)return z;return null}
@@ -350,21 +386,20 @@ function context(){
  const P=S.P;
  if(P.carry){return{e:null,c:zoneAt(P.x,P.y)?(zoneAt(P.x,P.y).amb?"Drop off":"Extract"):"Put down"}}
  const r={e:null,c:null};
- const v=nearVictim();if(v){r.e="Check";r.c="Carry"}
+ const v=nearVictim();if(v){r.e="Hold: check";r.c="Carry"}
  if(!r.e&&!S.F.rush&&dist(S.npc,P)<60)r.e="Talk";
  if(!r.e&&S.F.firesOut&&!S.F.rush&&dist(S.npc,P)<90)r.e="Talk";
  const door=S.obs.find(o=>o.id==="door34");if(!r.e&&!door.gone&&dist(ctr(door),P)<60)r.e="Try door";
  const fd=S.obs.find(o=>o.id==="flooddoor");if(!r.e&&!fd.gone&&dist(ctr(fd),P)<64)r.e="Try door";
  if(!r.e&&!P.ext&&!S.ext.held&&dist(S.ext,P)<50)r.e="Pick up";
- if(!r.e&&P.ext&&S.fires.some(f=>f.on&&dist(f,P)<95))r.e="Spray";
- if(!r.e&&P.ext)r.e="Spray";
+ if(!r.e&&P.ext)r.e="Hold: spray";
  if(!r.e&&areaAt(P.x,P.y)===7&&dist(S.zones[3],P)<S.zones[3].r)r.e="End mission";
  return r;
 }
 function interact(){
  if(S.dlg.length||S.menu||S.mg||S.over)return;
  const c=context(),P=S.P;
- if(c.e==="Check"){openMenu(nearVictim());return}
+ if(c.e==="Hold: check"){S.eHoldV=nearVictim();S.eHold=0;return}
  if(c.e==="Talk"){
   if(S.F.firesOut&&!S.F.rush){startRush();return}
   S.M.talked=true;S.npc.talked=true;
@@ -396,7 +431,7 @@ function carry(){
  if(v.state==="agitated"){v.known=true;toast(`${v.name} is too agitated to be picked up. Calm them first.`);return}
  if(S.d==="cam"||S.d==="red"){}
  if(areaAt(v.x,v.y)===4&&!v.npc){S.M.a4Pick=true;if(S.M.t3First===null)S.M.t3First=S.zones[2].tag}
- P.carry=v;D().on=D().on&&S.d==="red"?false:D().on;
+ P.carry=v;D().on=false;
 }
 function extract(v,z){
  v.extracted=true;v.zone=z.id;
@@ -428,7 +463,7 @@ function drawMenu(){
  if(!left.length&&v.state==="normal"){h+=`<div class="okmsg">Treated. Carry ${v.name} to a triage zone or the ambulance (C).</div>`}
  else if(hz){h+=`<div class="warn">${v.name} is in the ${hz==="water"?"water":"fire"}. Move them out of it before treating (close this, then Carry).</div>`}
  else if(v.state==="agitated"){
-  h+=`<h3>Step 1 · Calm down</h3><p>${v.name} is too upset to be checked.${S.d==="red"?" Red’s aura (Q) calms them without a minigame if you stand near.":" Red’s aura calms them without a minigame."}</p><div class="row"><button class="pb main" data-mg="calm1">Calm Breathing</button></div>`}
+  h+=`<h3>Step 1 · Calm down</h3><p>${v.name} is too upset to be checked.${S.d==="red"?" Red’s Calming aura (F) calms them without a minigame if you stand near.":" Red’s aura calms them without a minigame."}</p><div class="row"><button class="pb main" data-mg="calm1">Calm Breathing</button></div>`}
  else if(v.state==="unconscious"){
   h+=`<h3>Step 1 · Revive</h3><p>No reply, and not breathing normally.</p><div class="row"><button class="pb main" data-mg="cpr">Chest Compressions</button></div>`}
  else{
@@ -545,6 +580,8 @@ function update(dt){
  if(!S.started||S.dlg.length||S.menu||S.mg){if(S.mg)stepMg(dt);return}
  S.t+=dt;if(!S.over)S.time+=dt;
  const P=S.P,d=D();
+ // hold E next to a victim to check them (the library's Red room: hold E next to a victim)
+ if(S.eHoldV){if(held.E&&dist(S.eHoldV,P)<C.pickR&&!P.carry){S.eHold+=dt;if(S.eHold>=C.holdCheck){const v=S.eHoldV;S.eHoldV=null;S.eHold=0;held.E=false;openMenu(v);return}}else{S.eHoldV=null;S.eHold=0}}
  // input
  let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
  if(stick.x||stick.y){ix=stick.x;iy=stick.y}
@@ -636,17 +673,17 @@ function objective(){
  if(!F.heathSaved){
   if(P.carry===heath)return"Carry Heath to the <b>triage zone in area 1</b>, then put him down (<b>C</b>).";
   if(!heath.tag)return"Search <b>area 2</b> for anyone who is hurt.";
-  if(!heath.known)return"Go to Heath and press <b>Interact</b> to check on him.";
+  if(!heath.known)return"Stand next to Heath and <b>hold Interact</b> (E) to check on him.";
   return"Treat Heath if you like, then <b>Carry</b> him (C) to the triage zone in area 1.";}
  if(!F.v2Saved){const v=S.vic[1];
   if(!S.explored[3])return"The debris has moved. Go east into <b>area 3</b>.";
   if(P.carry===v)return"Get Mei out of the water and into a <b>triage zone</b> (the rest area works).";
   if(!v.tag)return"The door north is locked. Search the <b>flooded part of area 3</b>.";
   if(inHazard(v)&&!v.treated.length)return"Mei is in the water. <b>Carry her out first</b>, then treat her.";
-  if(!v.treated.length)return"Check Mei (<b>Interact</b>): Talk, X-ray or Stethoscope, then treat her.";
+  if(!v.treated.length)return"Hold <b>Interact</b> next to Mei to check her: Talk, X-ray or Stethoscope, then treat her.";
   return"Carry Mei to a <b>triage zone</b>.";}
  if(F.a4<2){if(!S.explored[4])return"Cam opened the door. Go north into <b>area 4</b>.";
-  if(!S.zones[2].tag)return"Find the <b>triage zone</b> before picking anyone up. Swap to Cam (2) and use the <b>highlight</b> (Q).";
+  if(!S.zones[2].tag)return"Find the <b>triage zone</b> before picking anyone up. Switch to Cam (portrait on the right, or 2) and turn on the <b>Highlight</b> (F).";
   return`Treat both victims and bring them to the <b>triage zone</b> (${F.a4}/2). The responder can tell you more.`;}
  if(!F.drained){if(!S.explored[5])return"The barricade is gone. Go east into <b>area 5</b>.";
   const J=jets(),b=J.filter(j=>j.blocked).length;
@@ -654,7 +691,7 @@ function objective(){
   if(!S.drainClear)return"The water can’t drain. <b>Push the debris off the drain</b>, and don’t stand on it.";
   return`The room is draining… ${Math.round(S.water*100)}% water left.`;}
  if(!F.firesOut){if(!S.explored[6])return"The anti-flood door is open. Go into <b>area 6</b>.";
-  if(!P.ext)return"Pick up the <b>fire extinguisher</b> (Interact) near the door.";
+  if(!P.ext)return"Pick up the <b>fire extinguisher</b> (Interact) near the door. X drops it.";
   return`Hold <b>Interact</b> next to the fires to put them out (${S.fires.filter(f=>f.on).length} left). The generator itself keeps burning.`;}
  if(!F.rush)return"Go back through area 5 to the <b>first responder</b> in area 4.";
  const left=["v5","v6","v7"].map(id=>S.vic.find(v=>v.id===id)).filter(v=>!v.extracted&&!v.lost);
@@ -751,15 +788,25 @@ function drawDroid(){
 // ------------------------------------------------------------------ HUD
 let lastObj="";
 function hud(){
- for(const k of ["red","cam"]){const d=S.D[k];$("hp-"+k).style.width=Math.max(0,d.hp)+"%";$("hp-"+k+"-t").textContent=Math.max(0,Math.round(d.hp));$("hp-"+k).style.background=d.hp<35?"#D9483B":"#45C08A";$("ab-"+k).style.width=d.ab+"%";$("pc-"+k).classList.toggle("on",S.d===k)}
+ const k=S.d,d=D(),col=k==="red"?"#FF8A75":"#6FD3C2";
+ // droid widget: the active droid's health and status
+ const av=$("wdAv");if(av.dataset.k!==k){av.dataset.k=k;av.style.background=k==="red"?"#E2513C":"#3FA796";av.innerHTML=`<img src="head-${k}.png" alt="">`;$("wdName").textContent=k==="red"?"Red":"Cam"}
+ $("wdHp").style.width=Math.max(0,d.hp)+"%";$("wdHp").style.background=d.hp<35?"#D9483B":"#45C08A";$("wdHpT").textContent=Math.max(0,Math.round(d.hp));
  const st=[];const wl=Math.floor(S.P.wl);if(wl)st.push(`<span class="chip">Waterlogged ×${wl}</span>`);const h=Math.floor(S.heat);if(h)st.push(`<span class="chip hot">Overheat ×${h}</span>`);
  const sh=st.join("");if($("status").innerHTML!==sh)$("status").innerHTML=sh;
+ // party column
+ for(const b of document.querySelectorAll("#partyCol button")){const kk=b.dataset.d;b.setAttribute("aria-pressed",kk===k?"true":"false");$("pb-"+kk).style.width=S.D[kk].ab+"%"}
  const o=objective();if(o!==lastObj){$("obj").innerHTML=o;lastObj=o}
  const tm=$("timer");if(S.F.rush&&!S.over){tm.style.display="block";tm.textContent=S.F.timeUp?"Time’s up":"⏱ "+Math.ceil(S.F.rushT)+"s"}else tm.style.display="none";
- const c=context();const e=$("bE");$("bEl").textContent=c.e||"Interact";e.disabled=!c.e;
- $("bCl").textContent=c.c||"Carry";$("bC").disabled=!c.c;
- const q=$("bQ");q.style.setProperty("--c",S.d==="red"?"#E2513C":"#3FA796");$("bQl").textContent=S.d==="red"?"Aura":"Highlight";q.classList.toggle("on",D().on);
- $("bX").style.display=S.P.ext?"flex":"none";
+ // controls
+ const hudEl=$("hud");hudEl.style.setProperty("--hud",col);
+ const F=$("bF");F.style.setProperty("--bar",d.ab);F.classList.toggle("on",d.on);F.classList.toggle("lock",!!S.P.carry);
+ const fl=(k==="red"?"Aura: ":"Highlight: ")+(d.on?"on":"off");if($("bFl").textContent!==fl)$("bFl").textContent=fl;
+ const c=context();const e=$("bE");$("bEl").textContent=c.e||"Interact";e.classList.toggle("lock",!c.e);
+ e.style.setProperty("--hold",S.eHoldV?Math.min(100,S.eHold/C.holdCheck*100):0);
+ $("bCl").textContent=c.c||"Carry";$("bC").classList.toggle("lock",!c.c);
+ $("bX").hidden=!S.P.ext;
+ knobFollowKeys();
  $("veil").classList.toggle("show",!!(S.dlg.length||S.menu||S.mg||$("end").classList.contains("show")));
 }
 // ------------------------------------------------------------------ end
@@ -783,7 +830,7 @@ function showEnd(){
  <div class="row" style="margin-top:10px"><button class="pb main" id="again" type="button">Play again</button></div>`;
  el.classList.add("show");$("again").onclick=()=>{el.classList.remove("show");restart()};
 }
-function restart(){S=newState();S.started=true;$("pc-cam").classList.add("locked");for(const p of ["menu","mg","end"])$(p).classList.remove("show");lastObj="";cam={x:S.P.x,y:S.P.y};intro()}
+function restart(){S=newState();S.started=true;document.querySelector('#partyCol [data-d="cam"]').hidden=true;for(const p of ["menu","mg","end"])$(p).classList.remove("show");lastObj="";cam={x:S.P.x,y:S.P.y};intro()}
 // ------------------------------------------------------------------ loop
 S=newState();resize();
 let last=performance.now();
