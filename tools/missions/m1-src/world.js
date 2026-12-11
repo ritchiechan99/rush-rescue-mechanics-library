@@ -1,25 +1,33 @@
 // ------------------------------------------------------------------ world
 // Laid out from the Mission 1 level design board (ld-m1-map, Figma "M1 map"): the board is drawn at an angle, this is the same plan seen from straight above
-const AREAS=[{id:1,x:330,y:40,w:1420,h:1200},{id:1,x:0,y:440,w:330,h:800}];
+// Ritchie (11 Dec): a smaller map. The plan below is drawn at full size and scaled by K; droids, people and their speeds keep their size
+const K=.72;
+const SC=o=>{const r={...o};for(const k of["x","y","w","h","rx","ry","x0","y0","x1","y1"])if(r[k]!=null)r[k]*=K;return r};
+const AREAS0=[{id:1,x:330,y:40,w:1420,h:1200},{id:1,x:0,y:440,w:330,h:800}];
+const AREAS=AREAS0.map(SC);
 const DOORS=[];
 // the queue zone: between the building, the A&E wing and the line of metal barricades
-const PEN={x0:345,y0:470,x1:1180,y1:300};
+const PEN0={x0:345,y0:470,x1:1180,y1:300},PEN=SC(PEN0);
+const lineY0=x=>PEN0.y0+(x-PEN0.x0)*(PEN0.y1-PEN0.y0)/(PEN0.x1-PEN0.x0);
 const lineY=x=>PEN.y0+(x-PEN.x0)*(PEN.y1-PEN.y0)/(PEN.x1-PEN.x0);
-const inQueue=(x,y)=>x>330&&x<1182&&y>40&&y<lineY(Math.max(PEN.x0,x));
-const POND={x:1150,y:1065,rx:170,ry:92};
-const LOOP={x:860,y:705,rx:275,ry:180};
-const GATE={x:630,y:1252};
-const DOOR={x:215,y:450};
+const inQueue=(x,y)=>x>330*K&&x<1182*K&&y>40*K&&y<lineY(Math.max(PEN.x0,x));
+const POND0={x:1150,y:1065,rx:170,ry:92},POND=SC(POND0);
+const LOOP0={x:860,y:705,rx:275,ry:180},LOOP=SC(LOOP0);
+const DOOR0={x:215,y:450},DOOR=SC(DOOR0);
 const inEll=(x,y,e)=>((x-e.x)/e.rx)**2+((y-e.y)/e.ry)**2<1;
 const DASH=false;
 const C={holdCheck:.45,speed:150,R:14,dash:3,dashT:.18,dashCD:1.1,carry:.7,push:{light:.75,medium:.5,heavy:.25},
  view:260,camView:460,aura:130,settle:2.5,drain:12,recharge:9,pickR:46,
  clock:300,crowdSwitch:12,sibSpeed:75,npcR:11};
 let S;
-function newState(){
+function newState(){return scaleState(newState0())}
+function scaleState(s){
+ const m=o=>{if(!o)return;for(const k of["x","y","w","h","hx","hy","r"])if(typeof o[k]==="number")o[k]*=K;if(o.home){o.home.x*=K;o.home.y*=K}};
+ s.obs.forEach(m);s.crowd.forEach(m);s.vic.forEach(m);s.zones.forEach(m);s.nuis.forEach(m);m(s.heath);m(s.nurse);s.P.x*=K;s.P.y*=K;return s}
+function newState0(){
  const obs=[
   // the metal barricades around the queue (medium): the first one is the front entrance the nurse opens
-  ...Array.from({length:14},(_,i)=>{const cx=PEN.x0+30+i*61.5,cy=lineY(cx);return {id:i?"pen"+i:"front",kind:"metal",pen:true,label:i?"Metal barricade (medium)":"Metal barricade at the front of the queue (medium)",x:cx-30,y:cy-13,w:60,h:26,push:"medium",col:"#F0A35E",tag:false}}),
+  ...Array.from({length:14},(_,i)=>{const cx=PEN0.x0+30+i*61.5,cy=lineY0(cx);return {id:i?"pen"+i:"front",kind:"metal",pen:true,label:i?"Metal barricade (medium)":"Metal barricade at the front of the queue (medium)",x:cx-30,y:cy-13,w:60,h:26,push:"medium",col:"#F0A35E",tag:false}}),
   {id:"penE1",kind:"metal",pen:true,label:"Metal barricade (medium)",x:1180,y:40,w:26,h:82,push:"medium",col:"#F0A35E",tag:false},
   {id:"penE2",kind:"metal",pen:true,label:"Metal barricade (medium)",x:1180,y:200,w:26,h:84,push:"medium",col:"#F0A35E",tag:false},
   {id:"thirsty",kind:"patient",label:"Thirsty patient",x:1180,y:122,w:28,h:78,push:false,col:"#C9A227",gone:true,tag:false},
@@ -57,7 +65,7 @@ function newState(){
    {id:"ae",label:"A&E (urgent care)",x:330,y:610,r:100,area:1,ae:true,tag:true},
    {id:"tent",label:"Triage tent",x:1450,y:440,r:105,area:1,tag:false}],
   heath:{x:250,y:560,label:"Heath",tag:true},
-  nurse:{x:DOOR.x,y:DOOR.y-20,state:"inside",wp:0,wait:0,tag:false,label:"Nurse"},
+  nurse:{x:DOOR0.x,y:DOOR0.y-20,state:"inside",wp:0,wait:0,tag:false,label:"Nurse"},
   sib:{a:Math.PI*.6,x:0,y:0,pause:0,state:"loop",tag:false,label:"Wheelchair siblings"},
   nuis:[[600,1310],[660,1335],[720,1310]].map(p=>({x:p[0],y:p[1],ag:1,annoy:0,state:"away",tag:false,label:"Nosy bystander"})),
   explored:{1:true},

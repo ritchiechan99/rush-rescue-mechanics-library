@@ -14,7 +14,7 @@ function hud(){
  const av=$("wdAv");if(av.dataset.k!==k){av.dataset.k=k;av.style.background=WHO[k].c;av.innerHTML=`<img src="head-${k}.png" alt="">`;$("wdName").textContent=WHO[k].n}
  $("wdHp").style.width=Math.max(0,d.hp)+"%";$("wdHp").style.background=d.hp<35?"#D9483B":"#45C08A";$("wdHpT").textContent=Math.max(0,Math.round(d.hp));
  const st=[];const wl=Math.ceil(S.P.wl-.001);if(wl)st.push(`<span class="chip">Waterlogged ×${wl}</span>`);if(S.P.stun>0)st.push(`<span class="chip hot">Stunned</span>`);if(S.P.buoy)st.push(`<span class="chip">Life buoy</span>`);
- if(S.P.grip)st.push(`<span class="chip">${S.P.grip==="anchor"?"Gripping the deck":S.P.grip.push==="light"?"Carrying cargo":"Dragging"}</span>`);
+ if(S.P.grip)st.push(`<span class="chip">${S.P.grip==="anchor"?"Gripping the deck":S.P.grip.push==="heavy"?"Pulling":"Carrying"}</span>`);
  if(inWater(S.P.x,S.P.y))st.push(`<span class="chip">${k==="crab"?"Wading (no current)":"In the current"}</span>`);
  const sh=st.join("");if($("status").innerHTML!==sh)$("status").innerHTML=sh;
  for(const b of document.querySelectorAll("#partyCol button")){const kk=b.dataset.d;b.setAttribute("aria-pressed",kk===k?"true":"false");$("pb-"+kk).style.width=S.D[kk].ab+"%"}

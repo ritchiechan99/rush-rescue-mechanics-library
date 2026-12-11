@@ -186,26 +186,34 @@ const coarse=matchMedia("(pointer:coarse)").matches;if(coarse)document.body.clas
 const IMG={};for(const k of["red","cam"]){const i=new Image();i.src="head-"+k+".png";IMG[k]=i}
 // ------------------------------------------------------------------ world
 // Laid out from the Mission 1 level design board (ld-m1-map, Figma "M1 map"): the board is drawn at an angle, this is the same plan seen from straight above
-const AREAS=[{id:1,x:330,y:40,w:1420,h:1200},{id:1,x:0,y:440,w:330,h:800}];
+// Ritchie (11 Dec): a smaller map. The plan below is drawn at full size and scaled by K; droids, people and their speeds keep their size
+const K=.72;
+const SC=o=>{const r={...o};for(const k of["x","y","w","h","rx","ry","x0","y0","x1","y1"])if(r[k]!=null)r[k]*=K;return r};
+const AREAS0=[{id:1,x:330,y:40,w:1420,h:1200},{id:1,x:0,y:440,w:330,h:800}];
+const AREAS=AREAS0.map(SC);
 const DOORS=[];
 // the queue zone: between the building, the A&E wing and the line of metal barricades
-const PEN={x0:345,y0:470,x1:1180,y1:300};
+const PEN0={x0:345,y0:470,x1:1180,y1:300},PEN=SC(PEN0);
+const lineY0=x=>PEN0.y0+(x-PEN0.x0)*(PEN0.y1-PEN0.y0)/(PEN0.x1-PEN0.x0);
 const lineY=x=>PEN.y0+(x-PEN.x0)*(PEN.y1-PEN.y0)/(PEN.x1-PEN.x0);
-const inQueue=(x,y)=>x>330&&x<1182&&y>40&&y<lineY(Math.max(PEN.x0,x));
-const POND={x:1150,y:1065,rx:170,ry:92};
-const LOOP={x:860,y:705,rx:275,ry:180};
-const GATE={x:630,y:1252};
-const DOOR={x:215,y:450};
+const inQueue=(x,y)=>x>330*K&&x<1182*K&&y>40*K&&y<lineY(Math.max(PEN.x0,x));
+const POND0={x:1150,y:1065,rx:170,ry:92},POND=SC(POND0);
+const LOOP0={x:860,y:705,rx:275,ry:180},LOOP=SC(LOOP0);
+const DOOR0={x:215,y:450},DOOR=SC(DOOR0);
 const inEll=(x,y,e)=>((x-e.x)/e.rx)**2+((y-e.y)/e.ry)**2<1;
 const DASH=false;
 const C={holdCheck:.45,speed:150,R:14,dash:3,dashT:.18,dashCD:1.1,carry:.7,push:{light:.75,medium:.5,heavy:.25},
  view:260,camView:460,aura:130,settle:2.5,drain:12,recharge:9,pickR:46,
  clock:300,crowdSwitch:12,sibSpeed:75,npcR:11};
 let S;
-function newState(){
+function newState(){return scaleState(newState0())}
+function scaleState(s){
+ const m=o=>{if(!o)return;for(const k of["x","y","w","h","hx","hy","r"])if(typeof o[k]==="number")o[k]*=K;if(o.home){o.home.x*=K;o.home.y*=K}};
+ s.obs.forEach(m);s.crowd.forEach(m);s.vic.forEach(m);s.zones.forEach(m);s.nuis.forEach(m);m(s.heath);m(s.nurse);s.P.x*=K;s.P.y*=K;return s}
+function newState0(){
  const obs=[
   // the metal barricades around the queue (medium): the first one is the front entrance the nurse opens
-  ...Array.from({length:14},(_,i)=>{const cx=PEN.x0+30+i*61.5,cy=lineY(cx);return {id:i?"pen"+i:"front",kind:"metal",pen:true,label:i?"Metal barricade (medium)":"Metal barricade at the front of the queue (medium)",x:cx-30,y:cy-13,w:60,h:26,push:"medium",col:"#F0A35E",tag:false}}),
+  ...Array.from({length:14},(_,i)=>{const cx=PEN0.x0+30+i*61.5,cy=lineY0(cx);return {id:i?"pen"+i:"front",kind:"metal",pen:true,label:i?"Metal barricade (medium)":"Metal barricade at the front of the queue (medium)",x:cx-30,y:cy-13,w:60,h:26,push:"medium",col:"#F0A35E",tag:false}}),
   {id:"penE1",kind:"metal",pen:true,label:"Metal barricade (medium)",x:1180,y:40,w:26,h:82,push:"medium",col:"#F0A35E",tag:false},
   {id:"penE2",kind:"metal",pen:true,label:"Metal barricade (medium)",x:1180,y:200,w:26,h:84,push:"medium",col:"#F0A35E",tag:false},
   {id:"thirsty",kind:"patient",label:"Thirsty patient",x:1180,y:122,w:28,h:78,push:false,col:"#C9A227",gone:true,tag:false},
@@ -243,7 +251,7 @@ function newState(){
    {id:"ae",label:"A&E (urgent care)",x:330,y:610,r:100,area:1,ae:true,tag:true},
    {id:"tent",label:"Triage tent",x:1450,y:440,r:105,area:1,tag:false}],
   heath:{x:250,y:560,label:"Heath",tag:true},
-  nurse:{x:DOOR.x,y:DOOR.y-20,state:"inside",wp:0,wait:0,tag:false,label:"Nurse"},
+  nurse:{x:DOOR0.x,y:DOOR0.y-20,state:"inside",wp:0,wait:0,tag:false,label:"Nurse"},
   sib:{a:Math.PI*.6,x:0,y:0,pause:0,state:"loop",tag:false,label:"Wheelchair siblings"},
   nuis:[[600,1310],[660,1335],[720,1310]].map(p=>({x:p[0],y:p[1],ag:1,annoy:0,state:"away",tag:false,label:"Nosy bystander"})),
   explored:{1:true},
@@ -348,7 +356,7 @@ function giveWater(){
 function escape(why){
  if(S.F.escaped)return;S.F.escaped=true;S.crowdState="out";S.crowdMode="scatter";S.crowdT=C.crowdSwitch;explosion();
  // the crowd shoves some barricades out of the way as it leaves
- S.obs.filter(o=>o.pen&&!o.gone).forEach((o,i)=>{if(i%2)return;const ny=o.y+70;if(rectFree(o,o.x,ny))o.y=ny;else o.gone=true});
+ S.obs.filter(o=>o.pen&&!o.gone).forEach((o,i)=>{if(i%2)return;const ny=o.y+70*K;if(rectFree(o,o.x,ny))o.y=ny;else o.gone=true});
  for(const n of S.crowd)retarget(n);
  toast(why,3.5);
  if(S.nuis.every(n=>n.state==="away"))for(const n of S.nuis)n.state="gate";
@@ -577,7 +585,7 @@ function moveAxis(dx,dy){
 }
 function stun(t,dmg){const P=S.P;if(P.stun>0)return;P.stun=t;S.M.stuns++;D().hp-=dmg;S.M.minHp=Math.min(S.M.minHp,D().hp);S.shake=.25;if(D().hp<=0)knockout()}
 const redNear=p=>S.d==="red"&&D().on&&Math.hypot(p.x-S.P.x,p.y-S.P.y)<C.aura;
-function randFloor(){for(let i=0;i<60;i++){const x=360+Math.random()*1350,y=380+Math.random()*820;if(!inQueue(x,y)&&circleFloor(x,y,14)&&!solidAt(x,y,16)&&!inEll(x,y,POND))return{x,y}}return{x:700,y:900}}
+function randFloor(){for(let i=0;i<60;i++){const x=(360+Math.random()*1350)*K,y=(380+Math.random()*820)*K;if(!inQueue(x,y)&&circleFloor(x,y,14)&&!solidAt(x,y,16)&&!inEll(x,y,POND))return{x,y}}return{x:700*K,y:900*K}}
 function retarget(n){
  if(S.crowdMode==="cluster"){const z=S.zones[Math.random()<.5?0:1];for(let i=0;i<20;i++){const a=Math.random()*7,r=z.r+15+Math.random()*45,x=z.x+Math.cos(a)*r,y=z.y+Math.sin(a)*r;if(circleFloor(x,y,12)&&!solidAt(x,y,14)){n.tx=x;n.ty=y;return}}}
  const p=randFloor();n.tx=p.x;n.ty=p.y}
@@ -609,27 +617,27 @@ function updateCrowd(dt){
 function updateSiblings(dt){
  const s=S.sib,P=S.P;if(s.state==="gone")return;
  if(s.state==="leave"){if(steer(s,DOOR.x,DOOR.y,70,dt,true)){s.state="gone";toast("The wheelchair siblings went into the A&E.")}return}
- if(s.pause>0)s.pause-=dt;else{const sp=C.sibSpeed*(redNear(s)?.4:1);s.a-=sp/225*dt}
+ if(s.pause>0)s.pause-=dt;else{const sp=C.sibSpeed*(redNear(s)?.4:1);s.a-=sp/(225*K)*dt}
  s.x=LOOP.x+Math.cos(s.a)*LOOP.rx;s.y=LOOP.y+Math.sin(s.a)*LOOP.ry;
  if(s.pause<=0&&dist(s,P)<34){s.pause=1.6;S.M.sibHits++;stun(1.1,8);toast("The wheelchair siblings ran into you!")}
 }
-const NURSE_WP=[[455,345],[640,265],[830,205],[1030,150],[1120,165]];
+const NURSE_WP=[[455,345],[640,265],[830,205],[1030,150],[1120,165]].map(p=>[p[0]*K,p[1]*K]);
 function updateNurse(dt){
  const n=S.nurse,P=S.P;
- if(n.state==="front"){if(steer(n,375,520,70,dt,true)){openFront();n.state="enter"}}
- else if(n.state==="enter"){if(steer(n,420,420,60,dt,true)){n.state="round";n.wp=0;n.wait=0}}
+ if(n.state==="front"){if(steer(n,375*K,520*K,70,dt,true)){openFront();n.state="enter"}}
+ else if(n.state==="enter"){if(steer(n,420*K,420*K,60,dt,true)){n.state="round";n.wp=0;n.wait=0}}
  else if(n.state==="round"){if(n.wait>0){n.wait-=dt}else if(steer(n,NURSE_WP[n.wp][0],NURSE_WP[n.wp][1],55,dt,true)){n.wait=2;n.wp++;if(n.wp>=NURSE_WP.length)n.state="stay"}}
  // the sheet: the lock happens once the player is outside the queue zone while the nurse is in it
  if((n.state==="round"||n.state==="stay")&&n.wp>=1&&!inQueue(P.x,P.y)&&!S.F.locked&&!S.F.escaped)n.state="exit";
- if(n.state==="exit"){if(steer(n,1160,160,70,dt,true))lockNurse()}
- if(n.state==="home"){if(steer(n,1120,330,90,dt,true))n.state="home2"}
+ if(n.state==="exit"){if(steer(n,1160*K,160*K,70,dt,true))lockNurse()}
+ if(n.state==="home"){if(steer(n,1120*K,330*K,90,dt,true))n.state="home2"}
  if(n.state==="home2"){if(steer(n,DOOR.x,DOOR.y,90,dt,true))n.state="inside"}
 }
 function updateNuis(dt){
  for(const n of S.nuis){
   if(n.state==="gone"||n.state==="away"||n.state==="gate")continue;
   if(n.state==="sneak"){if(steer(n,n.sx,n.sy,60,dt,true))n.state="inside";continue}
-  if(n.state==="leave"){if(steer(n,780,1320,70,dt,true))n.state="gone";continue}
+  if(n.state==="leave"){if(steer(n,780*K,1320*K,70,dt,true))n.state="gone";continue}
   if(redNear(n)&&!n.calm){n.ag=Math.max(0,n.ag-.25*dt);if(n.ag<.15){n.calm=true;S.M.calmed++;S.M.kind++;toast("A nosy bystander has calmed down.")}}
   // wander towards the crowd, unless calm
   if(!n.calm){if(n.tx==null||steer(n,n.tx,n.ty,40,dt)){const m=S.crowd[Math.random()*S.crowd.length|0];n.tx=m.x+(Math.random()-.5)*80;n.ty=m.y+(Math.random()-.5)*80}}
@@ -637,7 +645,7 @@ function updateNuis(dt){
   const d=dist(n,S.P);if(d<C.R+C.npcR+3){const o=C.R+C.npcR+3-d,dx=(n.x-S.P.x)/(d||1),dy=(n.y-S.P.y)/(d||1);npcMove(n,dx*o,dy*o);if(!n.calm){n.annoy+=dt*.45;if(n.annoy>=1){n.state="leave";S.M.chased++;S.M.direct++;S.M.prag++;toast("You chased a nosy bystander away.")}}}
  }
 }
-function nuisanceEnter(){let i=0;for(const n of S.nuis){if(n.state==="gone")continue;if(n.state==="away"||n.state==="gate"){n.x=780;n.y=1320;n.state="sneak";n.sx=700+i*60;n.sy=1000-i*30;i++}}if(i)toast("Some nosy bystanders slipped in past the gate!",3.2)}
+function nuisanceEnter(){let i=0;for(const n of S.nuis){if(n.state==="gone")continue;if(n.state==="away"||n.state==="gate"){n.x=780*K;n.y=1320*K;n.state="sneak";n.sx=(700+i*60)*K;n.sy=(1000-i*30)*K;i++}}if(i)toast("Some nosy bystanders slipped in past the gate!",3.2)}
 function tickClock(dt){
  if(!S.started||S.over)return;S.clock+=dt;
  if(!S.F.half&&S.clock>=C.clock/2){S.F.half=true;nuisanceEnter()}
@@ -672,7 +680,7 @@ function update(dt){
   if(S.d==="red"&&d.on&&dist(v,P)<C.aura){v.settle+=dt;if(v.settle>=C.settle){v.state="normal";v.known=true;v.walk=false;toast(`${v.name} has calmed down.`)}}else v.settle=Math.max(0,v.settle-dt*.5)}
  updateCrowd(dt);updateSiblings(dt);updateNurse(dt);updateNuis(dt);
  // pushing a barricade of the queue out of place for a few seconds lets the crowd out
- if(!S.F.escaped){const moved=S.obs.some(o=>o.pen&&!o.gone&&o.id!=="front"&&Math.hypot(o.x-o.home.x,o.y-o.home.y)>45);S.penOpenT=moved?(S.penOpenT||0)+dt:0;if(S.penOpenT>3)escape("You opened a gap in the barricades and the crowd is pouring out!")}
+ if(!S.F.escaped){const moved=S.obs.some(o=>o.pen&&!o.gone&&o.id!=="front"&&Math.hypot(o.x-o.home.x,o.y-o.home.y)>45*K);S.penOpenT=moved?(S.penOpenT||0)+dt:0;if(S.penOpenT>3)escape("You opened a gap in the barricades and the crowd is pouring out!")}
  if(d.hp<100)d.hp=Math.min(100,d.hp+(zoneAt(P.x,P.y)?6:1)*dt);
  if(S.endT>0){S.endT-=dt;if(S.endT<=0)finishMission()}
  if(S.shake>0)S.shake-=dt;if(S.flash>0)S.flash-=dt;
@@ -703,7 +711,7 @@ function objective(){
  return head+"Treat each victim, then carry them in: heavy bleeding to the <b>A&E</b>, the rest to the <b>triage tent</b>.";
 }
 // ------------------------------------------------------------------ rendering
-let W=0,H=0,dpr=1,scale=1,cam={x:300,y:770};
+let W=0,H=0,dpr=1,scale=1,cam={x:300*K,y:770*K};
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;scale=Math.max(.55,Math.min(1.6,Math.min(W,H)/560))}
 addEventListener("resize",resize);
 function draw(){
@@ -712,25 +720,27 @@ function draw(){
  const sx=S.shake>0?(Math.random()-.5)*14*S.shake:0,sy=S.shake>0?(Math.random()-.5)*14*S.shake:0;
  g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle="#1B2522";g.fillRect(0,0,W,H);
  g.setTransform(dpr*scale,0,0,dpr*scale,dpr*(W/2-cam.x*scale+sx),dpr*(H/2-cam.y*scale+sy));
+ g.save();g.scale(K,K);
  // outside the gate (only bystanders walk here)
  g.fillStyle="#3E5A3A";g.fillRect(380,1266,600,170);label("Outside the gate",680,1420,"#C8D6C0");
  // ground
- g.fillStyle="#D6E3C2";for(const a of AREAS)g.fillRect(a.x,a.y,a.w,a.h);
+ g.fillStyle="#D6E3C2";for(const a of AREAS0)g.fillRect(a.x,a.y,a.w,a.h);
  // paved queue zone and the path round the fountain
- g.fillStyle="#E9E3D0";g.beginPath();g.moveTo(330,40);g.lineTo(1182,40);g.lineTo(1182,lineY(1182));g.lineTo(PEN.x0,PEN.y0);g.lineTo(330,PEN.y0);g.closePath();g.fill();
- g.strokeStyle="#CFC8B3";g.lineWidth=74;g.beginPath();g.ellipse(LOOP.x,LOOP.y,LOOP.rx,LOOP.ry,0,0,7);g.stroke();
- g.strokeStyle="rgba(201,162,39,.8)";g.lineWidth=2;g.setLineDash([12,10]);g.beginPath();g.ellipse(LOOP.x,LOOP.y,LOOP.rx,LOOP.ry,0,0,7);g.stroke();g.setLineDash([]);
+ g.fillStyle="#E9E3D0";g.beginPath();g.moveTo(330,40);g.lineTo(1182,40);g.lineTo(1182,lineY0(1182));g.lineTo(PEN0.x0,PEN0.y0);g.lineTo(330,PEN0.y0);g.closePath();g.fill();
+ g.strokeStyle="#CFC8B3";g.lineWidth=74;g.beginPath();g.ellipse(LOOP0.x,LOOP0.y,LOOP0.rx,LOOP0.ry,0,0,7);g.stroke();
+ g.strokeStyle="rgba(201,162,39,.8)";g.lineWidth=2;g.setLineDash([12,10]);g.beginPath();g.ellipse(LOOP0.x,LOOP0.y,LOOP0.rx,LOOP0.ry,0,0,7);g.stroke();g.setLineDash([]);
  g.fillStyle="#E9E3D0";g.fillRect(330,440,260,260);
  // pond
- g.fillStyle="rgba(79,163,219,.55)";g.beginPath();g.ellipse(POND.x,POND.y,POND.rx,POND.ry,0,0,7);g.fill();g.save();g.beginPath();g.ellipse(POND.x,POND.y,POND.rx,POND.ry,0,0,7);g.clip();wave({x:POND.x-POND.rx,y:POND.y-POND.ry,w:POND.rx*2,h:POND.ry*2});g.restore();
- if(dist(POND,P)<260)label("Shallow pond",POND.x,POND.y+5,"#2F5D8A");
+ g.fillStyle="rgba(79,163,219,.55)";g.beginPath();g.ellipse(POND0.x,POND0.y,POND0.rx,POND0.ry,0,0,7);g.fill();g.save();g.beginPath();g.ellipse(POND0.x,POND0.y,POND0.rx,POND0.ry,0,0,7);g.clip();wave({x:POND0.x-POND0.rx,y:POND0.y-POND0.ry,w:POND0.rx*2,h:POND0.ry*2});g.restore();
+ if(dist(POND,P)<260)label("Shallow pond",POND0.x,POND0.y+5,"#2F5D8A");
  // building: the A&E, and its wing with the door
  g.fillStyle="#7F948D";g.fillRect(-60,-260,1870,300);g.fillRect(-60,40,390,400);
  g.fillStyle="#D9483B";g.fillRect(140,200,40,110);g.fillRect(105,235,110,40);
- g.fillStyle="#22302B";g.fillRect(DOOR.x-35,425,70,15);label("A&E building",165,150,"#F4F1E6");label("Door",DOOR.x,418,"#F4F1E6");
+ g.fillStyle="#22302B";g.fillRect(DOOR0.x-35,425,70,15);label("A&E building",165,150,"#F4F1E6");label("Door",DOOR0.x,418,"#F4F1E6");
  // boundary walls and the gate
  g.fillStyle="#6E6A64";g.fillRect(-60,1240,600,26);g.fillRect(700,1240,1110,26);g.fillRect(1750,40,60,1226);g.fillRect(-60,440,60,826);
  g.fillStyle="#fff";g.fillRect(540,1244,160,12);g.fillStyle="#D9483B";for(let x=540;x<700;x+=24)g.fillRect(x,1244,12,12);label("Gate",620,1236,"#22302B");
+ g.restore();
  // zones
  const camOn=S.d==="cam"&&D().on;
  for(const z of S.zones){if(!z.tag&&dist(z,P)>(camOn?C.camView:C.view))continue;g.fillStyle="rgba(69,192,138,.32)";g.beginPath();g.arc(z.x,z.y,z.r,0,7);g.fill();g.strokeStyle="#2c8a5c";g.lineWidth=3;g.setLineDash([8,6]);g.stroke();g.setLineDash([]);label(z.ae?"A&E extraction (heavy bleeding)":"Triage tent extraction",z.x,z.y+z.r+14,"#2c8a5c")}

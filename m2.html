@@ -152,9 +152,9 @@ table.deb td:first-child{font-weight:800;white-space:nowrap}
   <ul>
     <li>The same droid controls as the Tutorial and the library’s droid rooms.</li>
     <li><b>Move:</b> the stick at the bottom left, or WASD / arrow keys. Walk into things to push them.</li>
-    <li><b>Ability</b> (F): Red’s Calming aura, Cam’s Highlight, Crab’s <b>Grip</b> (tap next to a light or medium object to carry or drag it, tap again to let go; on the bridge with nothing next to it, Crab grips the deck).</li>
+    <li><b>Ability</b> (F): Red’s Calming aura, Cam’s Highlight, Crab’s <b>Grip</b> (tap next to an object: light and medium are carried, heavy is pulled with Crab’s Heavy pull passive; tap again to let go; on the bridge with nothing next to it, Crab grips the deck).</li>
     <li><b>Interact</b> (E): hold next to a victim to check them; take the life buoy and put it on someone in the river. <b>Drop</b> (X) puts the buoy down.</li>
-    <li><b>Carry</b> (C): pick up or put down a victim. A victim has to be treated before the ambulance takes them.</li>
+    <li><b>Carry</b> (C): pick up or put down a victim, or a light object (every droid can carry light; only Crab carries medium). A victim has to be treated before the ambulance takes them.</li>
     <li><b>Switch droid:</b> the portraits on the right, or 1 (Red), 2 (Cam) and 3 (Crab, once they join).</li>
   </ul>
   <p class="small">A flat sketch to try the mission’s flow, not the game’s look, numbers or physics. Rules come from the mission sheet (M2 and its 8 traps) and the M2 level design board in Figma. Stand-ins are listed in Help.</p>
@@ -167,13 +167,13 @@ table.deb td:first-child{font-weight:800;white-space:nowrap}
   <h3>The map</h3>
   <p>The river crossing follows the M2 board in Figma, seen from straight above and turned so the river runs left to right: the ambulance and its extraction zone where you start, the crowd behind metal barricades, the ramp up to the broken bridge, the far half raised behind high walls, floating barriers at both ends of the river, and the shallow slope that is the only way back out of the water.</p>
   <h3>What happens (the sheet’s M2 traps)</h3>
-  <p><b>1 Forked paths:</b> go straight up the bridge, or scout the bank first (Cam tags hazards from afar). <b>2 River current:</b> the current pushes Red and Cam downstream when they stop moving, stacks Waterlogged, and floating debris stuns. Crab wades through with no pushback and no Waterlogged. You can only climb out at the shallow slope. <b>3 Two paths:</b> broken pillar chunks split the deck: light cargo on the right is quick to move but leaves a narrow gap past the overturned trishaw. <b>4 Bottleneck:</b> on the left, pushing jams the medium chests against the heavy stall; Crab can grip a chest and pull it back, then the rest can be pushed aside. <b>5 Shortcut:</b> an opening in the railing drops you into the river near the slope. Landing on debris hurts, and jumping with a victim hurts them. <b>6 Cable:</b> a snapped cable blocks the third victim: push it off the end of the bridge or pull it aside with Crab. <b>7 Tilting platform:</b> a minute in, the deck tilts and loose things, victims and droids slide off the far edge. Crab can grip the deck to hold on. Victims in the river drift and drown unless caught or given the life buoy. <b>8 Clustering crowd:</b> when the tilt starts, the crowd pushes through its barricades and gathers in turn at the front of the bridge, the ambulance and the shoreline. Red’s aura calms and scatters them.</p>
+  <p><b>1 Forked paths:</b> go straight up the bridge, or scout the bank first (Cam tags hazards from afar). <b>2 River current:</b> the current pushes Red and Cam downstream when they stop moving, stacks Waterlogged, and floating debris stuns. Crab wades through with no pushback and no Waterlogged. You can only climb out at the shallow slope. <b>3 Two paths:</b> broken pillar chunks split the deck: light cargo on the right is quick to move but leaves a narrow gap past the overturned trishaw. <b>4 Bottleneck:</b> on the left, pushing jams the medium chests against the heavy stall; Crab can lift a chest away (Crab carries medium) or pull the stall (Heavy pull passive), then the rest can be pushed aside. <b>5 Shortcut:</b> an opening in the railing drops you into the river near the slope. Landing on debris hurts, and jumping with a victim hurts them. <b>6 Cable:</b> a snapped cable blocks the third victim: push it off the end of the bridge or pull it aside with Crab. <b>7 Tilting platform:</b> a minute in, the deck tilts and loose things, victims and droids slide off the far edge. Crab can grip the deck to hold on. Victims in the river drift and drown unless caught or given the life buoy. <b>8 Clustering crowd:</b> when the tilt starts, the crowd pushes through its barricades and gathers in turn at the front of the bridge, the ambulance and the shoreline. Red’s aura calms and scatters them.</p>
   <h3>Victims</h3>
   <p>Same as the Tutorial: hold Interact to check, calm an agitated victim (Calm Breathing for any droid, or Red’s aura), revive an unconscious one, then diagnose and treat. Treat a victim before the ambulance takes them; one treated inside the zone goes in straight away. A victim in the river has to be brought out before treatment.</p>
   <h3>Controls</h3>
-  <p>The shared droid control layout from the library (the Obsidian vault’s Droids note, Controls). Crab’s Grip uses its library rules: light objects are carried, medium ones dragged, heavy ones can only be pushed. Dash and the <b>Honk</b> button are left out: the sheet lists Honk for the crowd, but the shared layout has no place for it yet.</p>
+  <p>The shared droid control layout from the library (the Obsidian vault’s Droids note, Controls). Carrying follows the 11 Dec rules: every droid carries light objects, Crab also carries medium, and Crab pulls heavy with its Heavy pull passive. Every droid can push heavy; Orb (not in this mission) can destroy it. Dash and the <b>Honk</b> button are left out: the sheet lists Honk for the crowd, but the shared layout has no place for it yet.</p>
   <h3>Stand-ins</h3>
-  <p class="small">All numbers: the tilt at 1:00 and how fast things slide, the current, the 30 second drowning time, the crowd. The sheet says Crab pulls the heavy stall off the bridge; Crab’s Grip in the library only takes light and medium, so here Crab pulls the medium chests and the stall is pushed. The board shows no storage chests on the bridge, so they are placed from the sheet. A victim who falls in stops being agitated (they are trying to stay afloat), and one who drowns goes into cardiac arrest and needs CPR. The sheet’s sprains, minor wounds and burns have no treatment minigames yet, so the victims use the GDD’s: Mei is bleeding heavily, Jun has a fracture and is agitated, Siti is unconscious with a fracture. Red’s Cradle carry is not unlocked here, so a jump with a victim always hurts them. The sheet’s Chemical Spill hazard and River Cleanup event are not on the board, so they are not here.</p>
+  <p class="small">All numbers: the tilt at 1:00 and how fast things slide, the current, the 30 second drowning time, the crowd. The board shows no storage chests on the bridge, so they are placed from the sheet. A victim who falls in stops being agitated (they are trying to stay afloat), and one who drowns goes into cardiac arrest and needs CPR. The sheet’s sprains, minor wounds and burns have no treatment minigames yet, so the victims use the GDD’s: Mei is bleeding heavily, Jun has a fracture and is agitated, Siti is unconscious with a fracture. Red’s Cradle carry is not unlocked here, so a jump with a victim always hurts them. The sheet’s Chemical Spill hazard and River Cleanup event are not on the board, so they are not here.</p>
 </div>
 
 <div class="panel" id="end"></div>
@@ -261,11 +261,11 @@ function areaAt(x,y){for(const a of AREAS)if(inR(x,y,a))return a.id;return 0}
 function circleFloor(x,y,r){if(!floorAt(x,y))return false;for(let i=0;i<16;i++){const a=i/16*Math.PI*2;if(!floorAt(x+Math.cos(a)*r,y+Math.sin(a)*r))return false}return true}
 function circRect(x,y,r,o){const cx=Math.max(o.x,Math.min(x,o.x+o.w)),cy=Math.max(o.y,Math.min(y,o.y+o.h));return (x-cx)**2+(y-cy)**2<r*r}
 function rectsHit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
-function solidAt(x,y,r){for(const o of S.obs)if(!o.gone&&!(o.held&&o.push==="light")&&circRect(x,y,r,o))return o;return null}
+function solidAt(x,y,r){for(const o of S.obs)if(!o.gone&&!(o.held&&o.push!=="heavy")&&circRect(x,y,r,o))return o;return null}
 function rectFree(o,nx,ny){const r={x:nx,y:ny,w:o.w,h:o.h};
  const pts=[[nx,ny],[nx+o.w,ny],[nx,ny+o.h],[nx+o.w,ny+o.h],[nx+o.w/2,ny],[nx+o.w/2,ny+o.h],[nx,ny+o.h/2],[nx+o.w,ny+o.h/2]];
  for(const p of pts)if(!floorAt(p[0],p[1]))return false;
- for(const b of S.obs)if(b!==o&&!b.gone&&!(b.held&&b.push==="light")&&rectsHit(r,b))return false;
+ for(const b of S.obs)if(b!==o&&!b.gone&&!(b.held&&b.push!=="heavy")&&rectsHit(r,b))return false;
  return true}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const ctr=o=>({x:o.x+o.w/2,y:o.y+o.h/2});
@@ -355,7 +355,7 @@ function swap(k){
  letGo(true);D().on=false;S.d=k;
  if(k==="crab")S.P.wl=0;
 }
-function letGo(quiet){const P=S.P;if(P.grip&&P.grip!=="anchor"){const o=P.grip;o.held=false;if(o.push==="light"){const nx=P.x+P.face.x*(C.R+o.w/2+4)-o.w/2,ny=P.y+P.face.y*(C.R+o.h/2+4)-o.h/2;if(rectFree(o,nx,ny)&&!circRect(P.x,P.y,C.R,{x:nx,y:ny,w:o.w,h:o.h})){o.x=nx;o.y=ny}checkFall(o)}}P.grip=null;if(S.d==="crab")S.D.crab.on=false;if(!quiet)toast("Crab let go.")}
+function letGo(quiet){const P=S.P;if(P.grip&&P.grip!=="anchor"){const o=P.grip;o.held=false;if(o.push!=="heavy"){const nx=P.x+P.face.x*(C.R+o.w/2+4)-o.w/2,ny=P.y+P.face.y*(C.R+o.h/2+4)-o.h/2;if(rectFree(o,nx,ny)&&!circRect(P.x,P.y,C.R,{x:nx,y:ny,w:o.w,h:o.h})){o.x=nx;o.y=ny}checkFall(o)}}P.grip=null;if(S.d==="crab")S.D.crab.on=false;if(!quiet)toast(S.d==="crab"?"Crab let go.":"Put it down.")}
 function gripTarget(){const P=S.P;let b=null,bd=24;for(const o of S.obs){if(o.gone||!o.push||o.pen&&false)continue;const cx=Math.max(o.x,Math.min(P.x,o.x+o.w)),cy=Math.max(o.y,Math.min(P.y,o.y+o.h)),d=Math.hypot(P.x-cx,P.y-cy)-C.R;if(d<bd){bd=d;b=o}}return b}
 function ability(){
  if(!S.started||S.dlg.length||S.menu||S.mg)return;const d=D(),P=S.P;
@@ -364,8 +364,7 @@ function ability(){
  if(S.d!=="crab"){d.on=!d.on;return}
  if(d.on){letGo();return}
  const o=gripTarget();
- if(o&&o.push==="heavy"){toast(`${o.label.replace(/ \(.*\)/,"")} is too heavy for Crab’s Grip. Push it instead.`,3);return}
- if(o){P.grip=o;o.held=true;o.L=Math.max(dist(ctr(o),P),C.R+Math.max(o.w,o.h)/2*0.6);d.on=true;S.M.pulled++;toast(o.push==="light"?`Crab is carrying the ${o.label.replace(/ \(.*\)/,"").toLowerCase()}.`:`Crab is gripping the ${o.label.replace(/ \(.*\)/,"").toLowerCase()}. Walk away from it to drag it.`,2.6);return}
+ if(o){P.grip=o;o.held=true;o.L=Math.max(dist(ctr(o),P),C.R+Math.max(o.w,o.h)/2*0.6);d.on=true;S.M.pulled++;toast(o.push!=="heavy"?`Crab is carrying the ${o.label.replace(/ \(.*\)/,"").toLowerCase()}.`:`Crab is pulling the ${o.label.replace(/ \(.*\)/,"").toLowerCase()} (passive, Heavy pull). Walk away from it to pull it along.`,2.6);return}
  if(onBridge(P)){P.grip="anchor";d.on=true;S.M.anchored=true;toast("Crab is gripping the deck and won’t slide. Grip again to let go.",2.6);return}
  toast("Nothing light or medium next to Crab to grip.");
 }
@@ -381,6 +380,8 @@ function context(){
  if(v&&P.buoy&&v.water&&!v.buoy)r.e="Give buoy";
  else if(v){r.e="Hold: check";r.c="Carry"}
  const b=buoyObj();if(!r.e&&!P.buoy&&!b.gone&&dist(ctr(b),P)<50)r.e="Take buoy";
+ if(P.grip&&P.grip!=="anchor"&&S.d!=="crab")r.c="Put down";
+ else if(!r.c&&!P.grip&&!P.buoy){const o=gripTarget();if(o&&o.push==="light")r.c="Pick up"}
  return r;
 }
 function interact(){
@@ -412,7 +413,8 @@ function carry(){
   if(z&&!ready(v)){toast(`Treat ${v.name} first: hold Interact next to them to check and treat, then carry them in.`,3.5);return}
   if(z)extract(v,z);
   return}
- if(P.grip&&P.grip!=="anchor"){toast("Let go of what Crab is gripping first (F).");return}
+ if(P.grip&&P.grip!=="anchor"){if(S.d!=="crab"){letGo();return}toast("Let go of what Crab is gripping first (F).");return}
+ if(!P.buoy&&!nearVictim()){const o=gripTarget();if(o&&o.push==="light"){P.grip=o;o.held=true;toast(`Picked up the ${o.label.replace(/ \(.*\)/,"").toLowerCase()}. Carry (C) again puts it down.`);return}if(o&&S.d!=="crab"){toast(o.push==="medium"?"Only Crab can carry a medium object. Push it instead.":"Too heavy to carry. Push it, or Crab can pull it.");return}}
  if(P.grip==="anchor")letGo(true);
  const v=nearVictim();if(!v)return;
  if(v.state==="agitated"){v.known=true;toast(`${v.name} is too agitated to be picked up. Calm them first.`);return}
@@ -629,13 +631,13 @@ function updateRiver(dt){
 }
 function updateGrip(dt,px,py){
  const P=S.P,o=P.grip;if(!o||o==="anchor")return;
- if(o.push==="light"){o.x=P.x-o.w/2;o.y=P.y-o.h/2-20;return}
+ if(o.push!=="heavy"){o.x=P.x-o.w/2;o.y=P.y-o.h/2-20;if(o.kind==="chest"&&Math.abs(o.home.y-o.y)>40)S.M.leftClear=true;return}
  const c=ctr(o),d=dist(c,P);if(d<=o.L+1)return;
  const tx=P.x+(c.x-P.x)/d*o.L,ty=P.y+(c.y-P.y)/d*o.L;let mx=tx-c.x,my=ty-c.y;
  const n=Math.ceil(Math.hypot(mx,my)/3)||1;
  for(let i=0;i<n;i++){const sx=mx/n,sy=my/n;if(rectFree(o,o.x+sx,o.y)&&!circRect(P.x,P.y,C.R-2,{x:o.x+sx,y:o.y,w:o.w,h:o.h}))o.x+=sx;if(rectFree(o,o.x,o.y+sy)&&!circRect(P.x,P.y,C.R-2,{x:o.x,y:o.y+sy,w:o.w,h:o.h}))o.y+=sy}
  if(dist(ctr(o),P)>o.L+14){P.x=px;P.y=py}
- if(o.id==="chestA"||o.id==="chestB"){if(o.y>o.home.y+40)S.M.leftClear=true}
+ if(o.id==="stallL"&&Math.hypot(o.x-o.home.x,o.y-o.home.y)>40)S.M.leftClear=true;
  checkFall(o);
 }
 function update(dt){
@@ -648,15 +650,15 @@ function update(dt){
  let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
  if(stick.x||stick.y){ix=stick.x;iy=stick.y}
  const im=Math.hypot(ix,iy);if(im>1){ix/=im;iy/=im}
- if(im>.1&&!(P.grip&&P.grip!=="anchor"&&P.grip.push==="medium"))P.face={x:ix/Math.max(im,1e-3),y:iy/Math.max(im,1e-3)};
+ if(im>.1&&!(P.grip&&P.grip!=="anchor"&&P.grip.push==="heavy"))P.face={x:ix/Math.max(im,1e-3),y:iy/Math.max(im,1e-3)};
  if(P.stun>0){P.stun-=dt;ix=0;iy=0}
  if(P.grip==="anchor"){ix=0;iy=0}
  const wet=inWater(P.x,P.y),crab=S.d==="crab";
  if(wet){if(crab){P.wl=0;S.M.crabWater+=dt}else{P.wl=Math.min(3,Math.max(P.wl,1)+dt/4);S.M.waterT+=dt}}else P.wl=Math.max(0,P.wl-dt/3);
  S.M.maxWl=Math.max(S.M.maxWl,P.wl);
  const touching=S.crowd.some(n=>Math.hypot(n.x-P.x,n.y-P.y)<C.R+C.npcR+4);
- const drag=P.grip&&P.grip!=="anchor"&&P.grip.push==="medium";
- const sp=C.speed*(1-.17*P.wl)*(P.carry?C.carry:1)*(touching?.45:1)*(wet&&!crab?.7:1)*(drag?.6:1);
+ const drag=P.grip&&P.grip!=="anchor"&&P.grip.push==="heavy";
+ const sp=C.speed*(1-.17*P.wl)*(P.carry?C.carry:1)*(touching?.45:1)*(wet&&!crab?.7:1)*(drag?.5:P.grip&&P.grip!=="anchor"&&P.grip.push==="medium"?.85:1);
  let vx=ix*sp,vy=iy*sp;
  if(wet&&!crab)vx+=(Math.hypot(ix,iy)>.1?C.currentMoving:C.current);
  const px=P.x,py=P.y;
@@ -698,7 +700,7 @@ function objective(){
  if(sw.length)return head+`${sw.map(v=>v.name).join(" and ")} ${sw.length>1?"are":"is"} in the river! Catch them before they drown: Crab isn’t pushed by the current, and the <b>life buoy</b> keeps them afloat. Out only by the shallow slope.`;
  if(!F.onBridge)return"Three people are trapped on the bridge. Scout the river bank first (Cam tags from afar), or head straight up the ramp.";
  const blocked=["chestA","chestB"].every(id=>{const o=S.obs.find(x=>x.id===id);return !o.gone&&Math.abs(o.y-o.home.y)<30})&&S.obs.filter(o=>o.kind==="cargo"&&!o.gone&&Math.hypot(o.x-o.home.x,o.y-o.home.y)<20).length>=4;
- if(blocked)return head+"The deck is blocked. The light cargo on the right is easy to move. On the left, pushing jams the chests against the stall: <b>Crab</b> can grip a chest and pull it back.";
+ if(blocked)return head+"The deck is blocked. The light cargo on the right is easy to move. On the left, pushing jams the chests against the stall: <b>Crab</b> can lift a chest away, or pull the heavy stall.";
  const cable=S.obs.filter(o=>o.kind==="cable"&&!o.gone&&Math.abs(o.y-o.home.y)<20&&Math.abs(o.x-o.home.x)<20);const siti=S.vic.find(v=>v.id==="v3");
  if(cable.length===2&&!siti.extracted&&!siti.water&&siti.state!=="normal"&&dist(siti,P)>60)return head+"A snapped cable blocks the way to Siti. Push it off the end of the bridge, or have <b>Crab</b> grip it and pull it aside.";
  return head+(F.tilt?"The bridge is tilting! ":"")+"Treat each victim, then carry them to the <b>ambulance</b>.";
@@ -811,7 +813,7 @@ function hud(){
  const av=$("wdAv");if(av.dataset.k!==k){av.dataset.k=k;av.style.background=WHO[k].c;av.innerHTML=`<img src="head-${k}.png" alt="">`;$("wdName").textContent=WHO[k].n}
  $("wdHp").style.width=Math.max(0,d.hp)+"%";$("wdHp").style.background=d.hp<35?"#D9483B":"#45C08A";$("wdHpT").textContent=Math.max(0,Math.round(d.hp));
  const st=[];const wl=Math.ceil(S.P.wl-.001);if(wl)st.push(`<span class="chip">Waterlogged ×${wl}</span>`);if(S.P.stun>0)st.push(`<span class="chip hot">Stunned</span>`);if(S.P.buoy)st.push(`<span class="chip">Life buoy</span>`);
- if(S.P.grip)st.push(`<span class="chip">${S.P.grip==="anchor"?"Gripping the deck":S.P.grip.push==="light"?"Carrying cargo":"Dragging"}</span>`);
+ if(S.P.grip)st.push(`<span class="chip">${S.P.grip==="anchor"?"Gripping the deck":S.P.grip.push==="heavy"?"Pulling":"Carrying"}</span>`);
  if(inWater(S.P.x,S.P.y))st.push(`<span class="chip">${k==="crab"?"Wading (no current)":"In the current"}</span>`);
  const sh=st.join("");if($("status").innerHTML!==sh)$("status").innerHTML=sh;
  for(const b of document.querySelectorAll("#partyCol button")){const kk=b.dataset.d;b.setAttribute("aria-pressed",kk===k?"true":"false");$("pb-"+kk).style.width=S.D[kk].ab+"%"}

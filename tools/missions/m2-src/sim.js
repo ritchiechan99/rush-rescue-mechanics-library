@@ -87,13 +87,13 @@ function updateRiver(dt){
 }
 function updateGrip(dt,px,py){
  const P=S.P,o=P.grip;if(!o||o==="anchor")return;
- if(o.push==="light"){o.x=P.x-o.w/2;o.y=P.y-o.h/2-20;return}
+ if(o.push!=="heavy"){o.x=P.x-o.w/2;o.y=P.y-o.h/2-20;if(o.kind==="chest"&&Math.abs(o.home.y-o.y)>40)S.M.leftClear=true;return}
  const c=ctr(o),d=dist(c,P);if(d<=o.L+1)return;
  const tx=P.x+(c.x-P.x)/d*o.L,ty=P.y+(c.y-P.y)/d*o.L;let mx=tx-c.x,my=ty-c.y;
  const n=Math.ceil(Math.hypot(mx,my)/3)||1;
  for(let i=0;i<n;i++){const sx=mx/n,sy=my/n;if(rectFree(o,o.x+sx,o.y)&&!circRect(P.x,P.y,C.R-2,{x:o.x+sx,y:o.y,w:o.w,h:o.h}))o.x+=sx;if(rectFree(o,o.x,o.y+sy)&&!circRect(P.x,P.y,C.R-2,{x:o.x,y:o.y+sy,w:o.w,h:o.h}))o.y+=sy}
  if(dist(ctr(o),P)>o.L+14){P.x=px;P.y=py}
- if(o.id==="chestA"||o.id==="chestB"){if(o.y>o.home.y+40)S.M.leftClear=true}
+ if(o.id==="stallL"&&Math.hypot(o.x-o.home.x,o.y-o.home.y)>40)S.M.leftClear=true;
  checkFall(o);
 }
 function update(dt){
@@ -106,15 +106,15 @@ function update(dt){
  let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
  if(stick.x||stick.y){ix=stick.x;iy=stick.y}
  const im=Math.hypot(ix,iy);if(im>1){ix/=im;iy/=im}
- if(im>.1&&!(P.grip&&P.grip!=="anchor"&&P.grip.push==="medium"))P.face={x:ix/Math.max(im,1e-3),y:iy/Math.max(im,1e-3)};
+ if(im>.1&&!(P.grip&&P.grip!=="anchor"&&P.grip.push==="heavy"))P.face={x:ix/Math.max(im,1e-3),y:iy/Math.max(im,1e-3)};
  if(P.stun>0){P.stun-=dt;ix=0;iy=0}
  if(P.grip==="anchor"){ix=0;iy=0}
  const wet=inWater(P.x,P.y),crab=S.d==="crab";
  if(wet){if(crab){P.wl=0;S.M.crabWater+=dt}else{P.wl=Math.min(3,Math.max(P.wl,1)+dt/4);S.M.waterT+=dt}}else P.wl=Math.max(0,P.wl-dt/3);
  S.M.maxWl=Math.max(S.M.maxWl,P.wl);
  const touching=S.crowd.some(n=>Math.hypot(n.x-P.x,n.y-P.y)<C.R+C.npcR+4);
- const drag=P.grip&&P.grip!=="anchor"&&P.grip.push==="medium";
- const sp=C.speed*(1-.17*P.wl)*(P.carry?C.carry:1)*(touching?.45:1)*(wet&&!crab?.7:1)*(drag?.6:1);
+ const drag=P.grip&&P.grip!=="anchor"&&P.grip.push==="heavy";
+ const sp=C.speed*(1-.17*P.wl)*(P.carry?C.carry:1)*(touching?.45:1)*(wet&&!crab?.7:1)*(drag?.5:P.grip&&P.grip!=="anchor"&&P.grip.push==="medium"?.85:1);
  let vx=ix*sp,vy=iy*sp;
  if(wet&&!crab)vx+=(Math.hypot(ix,iy)>.1?C.currentMoving:C.current);
  const px=P.x,py=P.y;
@@ -156,7 +156,7 @@ function objective(){
  if(sw.length)return head+`${sw.map(v=>v.name).join(" and ")} ${sw.length>1?"are":"is"} in the river! Catch them before they drown: Crab isn’t pushed by the current, and the <b>life buoy</b> keeps them afloat. Out only by the shallow slope.`;
  if(!F.onBridge)return"Three people are trapped on the bridge. Scout the river bank first (Cam tags from afar), or head straight up the ramp.";
  const blocked=["chestA","chestB"].every(id=>{const o=S.obs.find(x=>x.id===id);return !o.gone&&Math.abs(o.y-o.home.y)<30})&&S.obs.filter(o=>o.kind==="cargo"&&!o.gone&&Math.hypot(o.x-o.home.x,o.y-o.home.y)<20).length>=4;
- if(blocked)return head+"The deck is blocked. The light cargo on the right is easy to move. On the left, pushing jams the chests against the stall: <b>Crab</b> can grip a chest and pull it back.";
+ if(blocked)return head+"The deck is blocked. The light cargo on the right is easy to move. On the left, pushing jams the chests against the stall: <b>Crab</b> can lift a chest away, or pull the heavy stall.";
  const cable=S.obs.filter(o=>o.kind==="cable"&&!o.gone&&Math.abs(o.y-o.home.y)<20&&Math.abs(o.x-o.home.x)<20);const siti=S.vic.find(v=>v.id==="v3");
  if(cable.length===2&&!siti.extracted&&!siti.water&&siti.state!=="normal"&&dist(siti,P)>60)return head+"A snapped cable blocks the way to Siti. Push it off the end of the bridge, or have <b>Crab</b> grip it and pull it aside.";
  return head+(F.tilt?"The bridge is tilting! ":"")+"Treat each victim, then carry them to the <b>ambulance</b>.";

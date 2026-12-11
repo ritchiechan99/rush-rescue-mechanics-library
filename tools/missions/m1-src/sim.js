@@ -11,7 +11,7 @@ function moveAxis(dx,dy){
 }
 function stun(t,dmg){const P=S.P;if(P.stun>0)return;P.stun=t;S.M.stuns++;D().hp-=dmg;S.M.minHp=Math.min(S.M.minHp,D().hp);S.shake=.25;if(D().hp<=0)knockout()}
 const redNear=p=>S.d==="red"&&D().on&&Math.hypot(p.x-S.P.x,p.y-S.P.y)<C.aura;
-function randFloor(){for(let i=0;i<60;i++){const x=360+Math.random()*1350,y=380+Math.random()*820;if(!inQueue(x,y)&&circleFloor(x,y,14)&&!solidAt(x,y,16)&&!inEll(x,y,POND))return{x,y}}return{x:700,y:900}}
+function randFloor(){for(let i=0;i<60;i++){const x=(360+Math.random()*1350)*K,y=(380+Math.random()*820)*K;if(!inQueue(x,y)&&circleFloor(x,y,14)&&!solidAt(x,y,16)&&!inEll(x,y,POND))return{x,y}}return{x:700*K,y:900*K}}
 function retarget(n){
  if(S.crowdMode==="cluster"){const z=S.zones[Math.random()<.5?0:1];for(let i=0;i<20;i++){const a=Math.random()*7,r=z.r+15+Math.random()*45,x=z.x+Math.cos(a)*r,y=z.y+Math.sin(a)*r;if(circleFloor(x,y,12)&&!solidAt(x,y,14)){n.tx=x;n.ty=y;return}}}
  const p=randFloor();n.tx=p.x;n.ty=p.y}
@@ -43,27 +43,27 @@ function updateCrowd(dt){
 function updateSiblings(dt){
  const s=S.sib,P=S.P;if(s.state==="gone")return;
  if(s.state==="leave"){if(steer(s,DOOR.x,DOOR.y,70,dt,true)){s.state="gone";toast("The wheelchair siblings went into the A&E.")}return}
- if(s.pause>0)s.pause-=dt;else{const sp=C.sibSpeed*(redNear(s)?.4:1);s.a-=sp/225*dt}
+ if(s.pause>0)s.pause-=dt;else{const sp=C.sibSpeed*(redNear(s)?.4:1);s.a-=sp/(225*K)*dt}
  s.x=LOOP.x+Math.cos(s.a)*LOOP.rx;s.y=LOOP.y+Math.sin(s.a)*LOOP.ry;
  if(s.pause<=0&&dist(s,P)<34){s.pause=1.6;S.M.sibHits++;stun(1.1,8);toast("The wheelchair siblings ran into you!")}
 }
-const NURSE_WP=[[455,345],[640,265],[830,205],[1030,150],[1120,165]];
+const NURSE_WP=[[455,345],[640,265],[830,205],[1030,150],[1120,165]].map(p=>[p[0]*K,p[1]*K]);
 function updateNurse(dt){
  const n=S.nurse,P=S.P;
- if(n.state==="front"){if(steer(n,375,520,70,dt,true)){openFront();n.state="enter"}}
- else if(n.state==="enter"){if(steer(n,420,420,60,dt,true)){n.state="round";n.wp=0;n.wait=0}}
+ if(n.state==="front"){if(steer(n,375*K,520*K,70,dt,true)){openFront();n.state="enter"}}
+ else if(n.state==="enter"){if(steer(n,420*K,420*K,60,dt,true)){n.state="round";n.wp=0;n.wait=0}}
  else if(n.state==="round"){if(n.wait>0){n.wait-=dt}else if(steer(n,NURSE_WP[n.wp][0],NURSE_WP[n.wp][1],55,dt,true)){n.wait=2;n.wp++;if(n.wp>=NURSE_WP.length)n.state="stay"}}
  // the sheet: the lock happens once the player is outside the queue zone while the nurse is in it
  if((n.state==="round"||n.state==="stay")&&n.wp>=1&&!inQueue(P.x,P.y)&&!S.F.locked&&!S.F.escaped)n.state="exit";
- if(n.state==="exit"){if(steer(n,1160,160,70,dt,true))lockNurse()}
- if(n.state==="home"){if(steer(n,1120,330,90,dt,true))n.state="home2"}
+ if(n.state==="exit"){if(steer(n,1160*K,160*K,70,dt,true))lockNurse()}
+ if(n.state==="home"){if(steer(n,1120*K,330*K,90,dt,true))n.state="home2"}
  if(n.state==="home2"){if(steer(n,DOOR.x,DOOR.y,90,dt,true))n.state="inside"}
 }
 function updateNuis(dt){
  for(const n of S.nuis){
   if(n.state==="gone"||n.state==="away"||n.state==="gate")continue;
   if(n.state==="sneak"){if(steer(n,n.sx,n.sy,60,dt,true))n.state="inside";continue}
-  if(n.state==="leave"){if(steer(n,780,1320,70,dt,true))n.state="gone";continue}
+  if(n.state==="leave"){if(steer(n,780*K,1320*K,70,dt,true))n.state="gone";continue}
   if(redNear(n)&&!n.calm){n.ag=Math.max(0,n.ag-.25*dt);if(n.ag<.15){n.calm=true;S.M.calmed++;S.M.kind++;toast("A nosy bystander has calmed down.")}}
   // wander towards the crowd, unless calm
   if(!n.calm){if(n.tx==null||steer(n,n.tx,n.ty,40,dt)){const m=S.crowd[Math.random()*S.crowd.length|0];n.tx=m.x+(Math.random()-.5)*80;n.ty=m.y+(Math.random()-.5)*80}}
@@ -71,7 +71,7 @@ function updateNuis(dt){
   const d=dist(n,S.P);if(d<C.R+C.npcR+3){const o=C.R+C.npcR+3-d,dx=(n.x-S.P.x)/(d||1),dy=(n.y-S.P.y)/(d||1);npcMove(n,dx*o,dy*o);if(!n.calm){n.annoy+=dt*.45;if(n.annoy>=1){n.state="leave";S.M.chased++;S.M.direct++;S.M.prag++;toast("You chased a nosy bystander away.")}}}
  }
 }
-function nuisanceEnter(){let i=0;for(const n of S.nuis){if(n.state==="gone")continue;if(n.state==="away"||n.state==="gate"){n.x=780;n.y=1320;n.state="sneak";n.sx=700+i*60;n.sy=1000-i*30;i++}}if(i)toast("Some nosy bystanders slipped in past the gate!",3.2)}
+function nuisanceEnter(){let i=0;for(const n of S.nuis){if(n.state==="gone")continue;if(n.state==="away"||n.state==="gate"){n.x=780*K;n.y=1320*K;n.state="sneak";n.sx=(700+i*60)*K;n.sy=(1000-i*30)*K;i++}}if(i)toast("Some nosy bystanders slipped in past the gate!",3.2)}
 function tickClock(dt){
  if(!S.started||S.over)return;S.clock+=dt;
  if(!S.F.half&&S.clock>=C.clock/2){S.F.half=true;nuisanceEnter()}
@@ -106,7 +106,7 @@ function update(dt){
   if(S.d==="red"&&d.on&&dist(v,P)<C.aura){v.settle+=dt;if(v.settle>=C.settle){v.state="normal";v.known=true;v.walk=false;toast(`${v.name} has calmed down.`)}}else v.settle=Math.max(0,v.settle-dt*.5)}
  updateCrowd(dt);updateSiblings(dt);updateNurse(dt);updateNuis(dt);
  // pushing a barricade of the queue out of place for a few seconds lets the crowd out
- if(!S.F.escaped){const moved=S.obs.some(o=>o.pen&&!o.gone&&o.id!=="front"&&Math.hypot(o.x-o.home.x,o.y-o.home.y)>45);S.penOpenT=moved?(S.penOpenT||0)+dt:0;if(S.penOpenT>3)escape("You opened a gap in the barricades and the crowd is pouring out!")}
+ if(!S.F.escaped){const moved=S.obs.some(o=>o.pen&&!o.gone&&o.id!=="front"&&Math.hypot(o.x-o.home.x,o.y-o.home.y)>45*K);S.penOpenT=moved?(S.penOpenT||0)+dt:0;if(S.penOpenT>3)escape("You opened a gap in the barricades and the crowd is pouring out!")}
  if(d.hp<100)d.hp=Math.min(100,d.hp+(zoneAt(P.x,P.y)?6:1)*dt);
  if(S.endT>0){S.endT-=dt;if(S.endT<=0)finishMission()}
  if(S.shake>0)S.shake-=dt;if(S.flash>0)S.flash-=dt;

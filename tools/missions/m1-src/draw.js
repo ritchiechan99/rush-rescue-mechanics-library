@@ -1,5 +1,5 @@
 // ------------------------------------------------------------------ rendering
-let W=0,H=0,dpr=1,scale=1,cam={x:300,y:770};
+let W=0,H=0,dpr=1,scale=1,cam={x:300*K,y:770*K};
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;scale=Math.max(.55,Math.min(1.6,Math.min(W,H)/560))}
 addEventListener("resize",resize);
 function draw(){
@@ -8,25 +8,27 @@ function draw(){
  const sx=S.shake>0?(Math.random()-.5)*14*S.shake:0,sy=S.shake>0?(Math.random()-.5)*14*S.shake:0;
  g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle="#1B2522";g.fillRect(0,0,W,H);
  g.setTransform(dpr*scale,0,0,dpr*scale,dpr*(W/2-cam.x*scale+sx),dpr*(H/2-cam.y*scale+sy));
+ g.save();g.scale(K,K);
  // outside the gate (only bystanders walk here)
  g.fillStyle="#3E5A3A";g.fillRect(380,1266,600,170);label("Outside the gate",680,1420,"#C8D6C0");
  // ground
- g.fillStyle="#D6E3C2";for(const a of AREAS)g.fillRect(a.x,a.y,a.w,a.h);
+ g.fillStyle="#D6E3C2";for(const a of AREAS0)g.fillRect(a.x,a.y,a.w,a.h);
  // paved queue zone and the path round the fountain
- g.fillStyle="#E9E3D0";g.beginPath();g.moveTo(330,40);g.lineTo(1182,40);g.lineTo(1182,lineY(1182));g.lineTo(PEN.x0,PEN.y0);g.lineTo(330,PEN.y0);g.closePath();g.fill();
- g.strokeStyle="#CFC8B3";g.lineWidth=74;g.beginPath();g.ellipse(LOOP.x,LOOP.y,LOOP.rx,LOOP.ry,0,0,7);g.stroke();
- g.strokeStyle="rgba(201,162,39,.8)";g.lineWidth=2;g.setLineDash([12,10]);g.beginPath();g.ellipse(LOOP.x,LOOP.y,LOOP.rx,LOOP.ry,0,0,7);g.stroke();g.setLineDash([]);
+ g.fillStyle="#E9E3D0";g.beginPath();g.moveTo(330,40);g.lineTo(1182,40);g.lineTo(1182,lineY0(1182));g.lineTo(PEN0.x0,PEN0.y0);g.lineTo(330,PEN0.y0);g.closePath();g.fill();
+ g.strokeStyle="#CFC8B3";g.lineWidth=74;g.beginPath();g.ellipse(LOOP0.x,LOOP0.y,LOOP0.rx,LOOP0.ry,0,0,7);g.stroke();
+ g.strokeStyle="rgba(201,162,39,.8)";g.lineWidth=2;g.setLineDash([12,10]);g.beginPath();g.ellipse(LOOP0.x,LOOP0.y,LOOP0.rx,LOOP0.ry,0,0,7);g.stroke();g.setLineDash([]);
  g.fillStyle="#E9E3D0";g.fillRect(330,440,260,260);
  // pond
- g.fillStyle="rgba(79,163,219,.55)";g.beginPath();g.ellipse(POND.x,POND.y,POND.rx,POND.ry,0,0,7);g.fill();g.save();g.beginPath();g.ellipse(POND.x,POND.y,POND.rx,POND.ry,0,0,7);g.clip();wave({x:POND.x-POND.rx,y:POND.y-POND.ry,w:POND.rx*2,h:POND.ry*2});g.restore();
- if(dist(POND,P)<260)label("Shallow pond",POND.x,POND.y+5,"#2F5D8A");
+ g.fillStyle="rgba(79,163,219,.55)";g.beginPath();g.ellipse(POND0.x,POND0.y,POND0.rx,POND0.ry,0,0,7);g.fill();g.save();g.beginPath();g.ellipse(POND0.x,POND0.y,POND0.rx,POND0.ry,0,0,7);g.clip();wave({x:POND0.x-POND0.rx,y:POND0.y-POND0.ry,w:POND0.rx*2,h:POND0.ry*2});g.restore();
+ if(dist(POND,P)<260)label("Shallow pond",POND0.x,POND0.y+5,"#2F5D8A");
  // building: the A&E, and its wing with the door
  g.fillStyle="#7F948D";g.fillRect(-60,-260,1870,300);g.fillRect(-60,40,390,400);
  g.fillStyle="#D9483B";g.fillRect(140,200,40,110);g.fillRect(105,235,110,40);
- g.fillStyle="#22302B";g.fillRect(DOOR.x-35,425,70,15);label("A&E building",165,150,"#F4F1E6");label("Door",DOOR.x,418,"#F4F1E6");
+ g.fillStyle="#22302B";g.fillRect(DOOR0.x-35,425,70,15);label("A&E building",165,150,"#F4F1E6");label("Door",DOOR0.x,418,"#F4F1E6");
  // boundary walls and the gate
  g.fillStyle="#6E6A64";g.fillRect(-60,1240,600,26);g.fillRect(700,1240,1110,26);g.fillRect(1750,40,60,1226);g.fillRect(-60,440,60,826);
  g.fillStyle="#fff";g.fillRect(540,1244,160,12);g.fillStyle="#D9483B";for(let x=540;x<700;x+=24)g.fillRect(x,1244,12,12);label("Gate",620,1236,"#22302B");
+ g.restore();
  // zones
  const camOn=S.d==="cam"&&D().on;
  for(const z of S.zones){if(!z.tag&&dist(z,P)>(camOn?C.camView:C.view))continue;g.fillStyle="rgba(69,192,138,.32)";g.beginPath();g.arc(z.x,z.y,z.r,0,7);g.fill();g.strokeStyle="#2c8a5c";g.lineWidth=3;g.setLineDash([8,6]);g.stroke();g.setLineDash([]);label(z.ae?"A&E extraction (heavy bleeding)":"Triage tent extraction",z.x,z.y+z.r+14,"#2c8a5c")}

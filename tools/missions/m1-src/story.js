@@ -22,7 +22,7 @@ function giveWater(){
 function escape(why){
  if(S.F.escaped)return;S.F.escaped=true;S.crowdState="out";S.crowdMode="scatter";S.crowdT=C.crowdSwitch;explosion();
  // the crowd shoves some barricades out of the way as it leaves
- S.obs.filter(o=>o.pen&&!o.gone).forEach((o,i)=>{if(i%2)return;const ny=o.y+70;if(rectFree(o,o.x,ny))o.y=ny;else o.gone=true});
+ S.obs.filter(o=>o.pen&&!o.gone).forEach((o,i)=>{if(i%2)return;const ny=o.y+70*K;if(rectFree(o,o.x,ny))o.y=ny;else o.gone=true});
  for(const n of S.crowd)retarget(n);
  toast(why,3.5);
  if(S.nuis.every(n=>n.state==="away"))for(const n of S.nuis)n.state="gate";
