@@ -36,7 +36,7 @@ function ability(){
  if(S.d!=="crab"){d.on=!d.on;return}
  if(d.on){letGo();return}
  const o=gripTarget();
- if(o){P.grip=o;o.held=true;o.L=Math.max(dist(ctr(o),P),C.R+Math.max(o.w,o.h)/2*0.6);d.on=true;S.M.pulled++;toast(o.push!=="heavy"?`Crab is carrying the ${o.label.replace(/ \(.*\)/,"").toLowerCase()}.`:`Crab is pulling the ${o.label.replace(/ \(.*\)/,"").toLowerCase()} (passive, Heavy pull). Walk away from it to pull it along.`,2.6);return}
+ if(o){P.grip=o;o.held=true;o.L=Math.max(dist(ctr(o),P),C.R+Math.max(o.w,o.h)/2*0.6);d.on=true;S.M.pulled++;toast(o.push!=="heavy"?`Crab is carrying the ${o.label.replace(/ \(.*\)/,"").toLowerCase()}.`:`Crab is pulling the ${o.label.replace(/ \(.*\)/,"").toLowerCase()} (Heavy pull, base ability). Walk away from it to pull it along.`,2.6);return}
  if(onBridge(P)){P.grip="anchor";d.on=true;S.M.anchored=true;toast("Crab is gripping the deck and won’t slide. Grip again to let go.",2.6);return}
  toast("Nothing light or medium next to Crab to grip.");
 }
