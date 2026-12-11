@@ -14,6 +14,10 @@ const inQueue=(x,y)=>x>330*K&&x<1182*K&&y>40*K&&y<lineY(Math.max(PEN.x0,x));
 const POND0={x:1150,y:1065,rx:170,ry:92},POND=SC(POND0);
 const LOOP0={x:860,y:705,rx:275,ry:180},LOOP=SC(LOOP0);
 const DOOR0={x:215,y:450},DOOR=SC(DOOR0);
+const QX=y=>Math.min(1150,345+(470-y-35)*835/170);
+const QLANES0=[95,165,235,305,375].map(y=>({y,x0:368,x1:QX(y)}));
+// queue ropes between the lanes, with a gap at the turn (alternating ends)
+const QROPES0=[[130,"l"],[200,"r"],[270,"l"],[340,"r"]].map(([y,gap])=>{const x1=Math.min(1150,345+(470-y-18)*835/170);return gap==="l"?{y,x0:420,x1}:{y,x0:355,x1:x1-55}});
 const inEll=(x,y,e)=>((x-e.x)/e.rx)**2+((y-e.y)/e.ry)**2<1;
 const DASH=false;
 const C={holdCheck:.45,speed:150,R:14,dash:3,dashT:.18,dashCD:1.1,carry:.7,push:{light:.75,medium:.5,heavy:.25},
@@ -51,16 +55,18 @@ function newState0(){
   {kind:"rock",label:"Boundary rocks",x:450,y:1060,w:40,h:40,push:false,col:"#8C8F9C"}];
  for(const o of obs)if(o.push)o.home={x:o.x,y:o.y,area:1};
  const V=(id,name,x,y,state,conds,extra)=>Object.assign({id,name,x,y,state,conds,treated:[],extracted:false,lost:false,tag:false,known:false,settle:0,clues:{},kind:"victim"},extra||{});
- const crowd=[[420,250],[520,140],[600,310],[680,205],[800,140],[860,265],[950,200],[1040,110],[1100,215],[780,330],[560,390],[990,290],[1120,90],[470,330]].map((p,i)=>({x:p[0],y:p[1],hx:p[0],hy:p[1],ag:i===5?.85:.15+Math.random()*.15,tx:null,ty:null,tag:false,label:"Crowd"}));
+ // Ritchie (11 Dec): a cramped queue that starts in proper queue order: snaking lanes from the front barricade (bottom left) to the back entrance (top right)
+ const crowd=[];QLANES0.forEach((L,li)=>{for(let x=L.x0;x<=L.x1;x+=38+Math.random()*6){const y=L.y+(Math.random()-.5)*8;if([[470,235],[725,95],[960,165]].some(v=>Math.hypot(v[0]-x,v[1]-y)<34))continue;crowd.push({x,y,hx:x,hy:y,ag:.12+Math.random()*.12,tx:null,ty:null,tag:false,label:"Crowd"})}});
+ {let b=null,bd=1e9;for(const c of crowd){const d=Math.hypot(c.x-800,c.y-235);if(d<bd){bd=d;b=c}}b.ag=.85}
  return {
   t:0,time:0,clock:0,over:false,started:false,
   P:{x:300,y:770,vx:0,vy:0,face:{x:0,y:-1},dashT:0,dashCD:0,wl:0,carry:null,ext:false,cup:false,stun:0},
   d:"red",party:["red","cam"],D:{red:{hp:100,ab:100,on:false},cam:{hp:100,ab:100,on:false}},
   obs,crowd,crowdState:"queue",crowdMode:"scatter",crowdT:0,stunCD:0,pondT:0,
   vic:[
-   V("v1","Lina",470,205,"normal",["bleeding"]),
+   V("v1","Lina",470,235,"normal",["bleeding"]),
    V("v2","Omar",725,95,"agitated",["head"]),
-   V("v3","Wei",960,140,"unconscious",["fracture"])],
+   V("v3","Wei",960,165,"unconscious",["fracture"])],
   zones:[
    {id:"ae",label:"A&E (urgent care)",x:330,y:610,r:100,area:1,ae:true,tag:true},
    {id:"tent",label:"Triage tent",x:1450,y:440,r:105,area:1,tag:false}],

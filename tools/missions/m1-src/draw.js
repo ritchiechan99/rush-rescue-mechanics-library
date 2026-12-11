@@ -18,6 +18,8 @@ function draw(){
  g.strokeStyle="#CFC8B3";g.lineWidth=74;g.beginPath();g.ellipse(LOOP0.x,LOOP0.y,LOOP0.rx,LOOP0.ry,0,0,7);g.stroke();
  g.strokeStyle="rgba(201,162,39,.8)";g.lineWidth=2;g.setLineDash([12,10]);g.beginPath();g.ellipse(LOOP0.x,LOOP0.y,LOOP0.rx,LOOP0.ry,0,0,7);g.stroke();g.setLineDash([]);
  g.fillStyle="#E9E3D0";g.fillRect(330,440,260,260);
+ // queue ropes (posts and tape) between the lanes: not solid
+ for(const r of QROPES0){g.strokeStyle="#C0392B";g.lineWidth=3;g.beginPath();g.moveTo(r.x0,r.y);g.lineTo(r.x1,r.y);g.stroke();g.fillStyle="#4A4A4A";for(let x=r.x0;x<=r.x1+1;x+=(r.x1-r.x0)/Math.max(1,Math.round((r.x1-r.x0)/120))){g.beginPath();g.arc(x,r.y,5,0,7);g.fill()}}
  // pond
  g.fillStyle="rgba(79,163,219,.55)";g.beginPath();g.ellipse(POND0.x,POND0.y,POND0.rx,POND0.ry,0,0,7);g.fill();g.save();g.beginPath();g.ellipse(POND0.x,POND0.y,POND0.rx,POND0.ry,0,0,7);g.clip();wave({x:POND0.x-POND0.rx,y:POND0.y-POND0.ry,w:POND0.rx*2,h:POND0.ry*2});g.restore();
  if(dist(POND,P)<260)label("Shallow pond",POND0.x,POND0.y+5,"#2F5D8A");

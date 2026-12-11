@@ -24,7 +24,7 @@ function updateCrowd(dt){
  for(const n of S.crowd){
   // agitation spreads from agitated people and nosy bystanders nearby; Red's aura calms
   let near=false;for(const m of spreaders)if(m!==n&&Math.hypot(m.x-n.x,m.y-n.y)<(m.annoy!==undefined?150:48)){near=true;break}
-  if(near)n.ag=Math.min(1,n.ag+.035*dt);
+  if(near)n.ag=Math.max(n.ag,Math.min(out?1:.55,n.ag+.035*dt)); // in the tidy queue, neighbours get uneasy but don't turn angry until the crowd breaks out
   if(redNear(n))n.ag=Math.max(0,n.ag-.3*dt);
   let vx=0,vy=0;const slow=redNear(n)?.5:1;
   if(out&&n.tx!==null){const dx=n.tx-n.x,dy=n.ty-n.y,dd=Math.hypot(dx,dy);if(dd>8){const sp=(n.ag>=.6?72:46)*slow;vx=dx/dd*sp;vy=dy/dd*sp}else if(S.crowdMode==="scatter"&&Math.random()<dt*.4)retarget(n)}
