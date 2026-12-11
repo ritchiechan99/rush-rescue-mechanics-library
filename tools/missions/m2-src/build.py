@@ -1,6 +1,7 @@
-import sys
-src=open('/home/user/rush-rescue-mechanics-library/tutorial.html').read()
-R=lambda f:open('/tmp/m2/'+f).read()
+import sys,os
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..')
+src=open(os.path.join(ROOT,'tutorial.html')).read()
+R=lambda f:open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f)).read()
 def cut(s,a,b,new):
     i=s.index(a);j=s.index(b,i)
     return s[:i]+new+s[j:]
@@ -34,5 +35,5 @@ s=rep(s,'title="Put the movable objects in this room back where they started"','
 s=rep(s,'x.fillText("Tutorial: the first good round revives. The campaign draws from a marble bag.",210,272)','x.fillText("Stand-in: the first good round revives. The campaign draws from a marble bag.",210,272)')
 i=s.index('<div class="panel show" id="start">');j=s.index('<div class="panel" id="end"></div>')
 s=s[:i]+R('panels.html')+'\n'+s[j:]
-open('/home/user/rush-rescue-mechanics-library/m2.html','w').write(s)
+open(os.path.join(ROOT,'m2.html'),'w').write(s)
 print("ok",len(s))

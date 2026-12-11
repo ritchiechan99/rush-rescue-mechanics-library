@@ -396,7 +396,7 @@ function swap(k){
  if(S.menu||S.mg)return;
  D().on=false;S.d=k;
 }
-function ability(){if(!S.started||S.dlg.length||S.menu||S.mg)return;const d=D();if(!d.on&&S.P.carry){toast("Abilities are blocked while carrying.");return}if(!d.on&&d.ab<10){toast("The ability bar is empty. It refills while the ability is off.");return}d.on=!d.on}
+function ability(){if(!S.started||S.dlg.length||S.menu||S.mg)return;const d=D();if(!d.on&&S.P.carry&&S.d!=="red"){toast("Abilities are blocked while carrying. Only Red’s aura can be switched on at any time.");return}if(!d.on&&d.ab<10){toast("The ability bar is empty. It refills while the ability is off.");return}d.on=!d.on}
 function dash(){const P=S.P;if(P.dashCD>0)return;P.dashT=C.dashT;P.dashCD=C.dashCD}
 function nearVictim(){let b=null,bd=C.pickR;for(const v of S.vic){if(v.extracted||v.lost||v===S.P.carry)continue;const dd=dist(v,S.P);if(dd<bd){bd=dd;b=v}}return b}
 function zoneAt(x,y){for(const z of S.zones)if(Math.hypot(x-z.x,y-z.y)<z.r)return z;return null}
@@ -469,7 +469,7 @@ function carry(){
  if(v.state==="agitated"){v.known=true;toast(`${v.name} is too agitated to be picked up. Calm them first.`);return}
  if(S.d==="cam"||S.d==="red"){}
  if(areaAt(v.x,v.y)===4&&!v.npc){S.M.a4Pick=true;if(S.M.t3First===null)S.M.t3First=S.zones[2].tag}
- P.carry=v;D().on=false;
+ P.carry=v;if(S.d!=="red")D().on=false;
 }
 function extract(v,z){
  v.extracted=true;v.zone=z.id;
@@ -861,7 +861,7 @@ function hud(){
  const tm=$("timer");if(S.F.rush&&!S.over){tm.style.display="block";tm.textContent=S.F.timeUp?"Time’s up":"⏱ "+Math.ceil(S.F.rushT)+"s"}else tm.style.display="none";
  // controls
  const hudEl=$("hud");hudEl.style.setProperty("--hud",col);
- const F=$("bF");F.style.setProperty("--bar",d.ab);F.classList.toggle("on",d.on);F.classList.toggle("lock",!!S.P.carry);
+ const F=$("bF");F.style.setProperty("--bar",d.ab);F.classList.toggle("on",d.on);F.classList.toggle("lock",!!S.P.carry&&k!=="red");
  const fl=(k==="red"?"Aura: ":"Highlight: ")+(d.on?"on":"off");if($("bFl").textContent!==fl)$("bFl").textContent=fl;
  const c=context();const e=$("bE");$("bEl").textContent=c.e||"Interact";e.classList.toggle("lock",!c.e);
  e.style.setProperty("--hold",S.eHoldV?Math.min(100,S.eHold/C.holdCheck*100):0);

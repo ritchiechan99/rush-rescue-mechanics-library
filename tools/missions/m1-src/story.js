@@ -36,7 +36,7 @@ function swap(k){
  if(S.menu||S.mg)return;
  D().on=false;S.d=k;
 }
-function ability(){if(!S.started||S.dlg.length||S.menu||S.mg)return;const d=D();if(!d.on&&S.P.carry){toast("Abilities are blocked while carrying.");return}if(!d.on&&d.ab<10){toast("The ability bar is empty. It refills while the ability is off.");return}d.on=!d.on}
+function ability(){if(!S.started||S.dlg.length||S.menu||S.mg)return;const d=D();if(!d.on&&S.P.carry&&S.d!=="red"){toast("Abilities are blocked while carrying. Only Red’s aura can be switched on at any time.");return}if(!d.on&&d.ab<10){toast("The ability bar is empty. It refills while the ability is off.");return}d.on=!d.on}
 function dash(){}
 function nearVictim(){let b=null,bd=C.pickR;for(const v of S.vic){if(v.extracted||v.lost||v===S.P.carry)continue;const dd=dist(v,S.P);if(dd<bd){bd=dd;b=v}}return b}
 function zoneAt(x,y){for(const z of S.zones)if(Math.hypot(x-z.x,y-z.y)<z.r)return z;return null}
@@ -111,7 +111,7 @@ function carry(){
  if(v.state==="agitated"){v.known=true;toast(`${v.name} is too agitated to be picked up. Calm them first.`);return}
  if(S.M.tentFirst===null)S.M.tentFirst=S.zones[1].tag;
  if(!S.F.firstPick){S.F.firstPick=true;if(S.nurse.state==="inside")S.nurse.state="front"}
- P.carry=v;v.walk=false;D().on=false;
+ P.carry=v;v.walk=false;if(S.d!=="red")D().on=false;
 }
 function extract(v,z){
  v.extracted=true;v.zone=z.id;

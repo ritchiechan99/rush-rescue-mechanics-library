@@ -21,7 +21,7 @@ function hud(){
  const o=objective();if(o!==lastObj){$("obj").innerHTML=o;lastObj=o}
  const tm=$("timer");if(S.started&&!S.over&&S.F.crab){tm.style.display="block";if(!S.F.tilt){const r=Math.max(0,C.tiltAt-S.clock);tm.style.background="#22302B";tm.textContent="Bridge tilts in "+Math.floor(r/60)+":"+String(Math.floor(r%60)).padStart(2,"0")}else{tm.style.background="#B3342B";tm.textContent="Bridge tilting "+Math.round(S.tilt*100)+"%"}}else tm.style.display="none";
  const hudEl=$("hud");hudEl.style.setProperty("--hud",col);
- const F=$("bF");F.style.setProperty("--bar",d.ab);F.classList.toggle("on",d.on);F.classList.toggle("lock",!!S.P.carry);
+ const F=$("bF");F.style.setProperty("--bar",d.ab);F.classList.toggle("on",d.on);F.classList.toggle("lock",!!S.P.carry&&k!=="red");
  const fl=AB[k]+": "+(d.on?"on":"off");if($("bFl").textContent!==fl)$("bFl").textContent=fl;
  const c=context();const e=$("bE");$("bEl").textContent=c.e||"Interact";e.classList.toggle("lock",!c.e);
  e.style.setProperty("--hold",S.eHoldV?Math.min(100,S.eHold/C.holdCheck*100):0);

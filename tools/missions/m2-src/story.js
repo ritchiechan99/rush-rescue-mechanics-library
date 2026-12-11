@@ -31,7 +31,7 @@ function letGo(quiet){const P=S.P;if(P.grip&&P.grip!=="anchor"){const o=P.grip;o
 function gripTarget(){const P=S.P;let b=null,bd=24;for(const o of S.obs){if(o.gone||!o.push||o.pen&&false)continue;const cx=Math.max(o.x,Math.min(P.x,o.x+o.w)),cy=Math.max(o.y,Math.min(P.y,o.y+o.h)),d=Math.hypot(P.x-cx,P.y-cy)-C.R;if(d<bd){bd=d;b=o}}return b}
 function ability(){
  if(!S.started||S.dlg.length||S.menu||S.mg)return;const d=D(),P=S.P;
- if(!d.on&&P.carry){toast("Abilities are blocked while carrying.");return}
+ if(!d.on&&P.carry&&S.d!=="red"){toast("Abilities are blocked while carrying. Only Red’s aura can be switched on at any time.");return}
  if(!d.on&&d.ab<10){toast("The ability bar is empty. It refills while the ability is off.");return}
  if(S.d!=="crab"){d.on=!d.on;return}
  if(d.on){letGo();return}
@@ -89,7 +89,7 @@ function carry(){
  const v=nearVictim();if(!v)return;
  if(v.state==="agitated"){v.known=true;toast(`${v.name} is too agitated to be picked up. Calm them first.`);return}
  if(v.water)S.M.caughtInRiver++;
- P.carry=v;v.water=false;D().on=false;
+ P.carry=v;v.water=false;if(S.d!=="red")D().on=false;
 }
 function extract(v,z){
  v.extracted=true;v.zone=z.id;toast(`${v.name} is safe in the ambulance.`);
