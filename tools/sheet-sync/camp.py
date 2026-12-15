@@ -83,7 +83,7 @@ R = [
 ("environment","Other set pieces","",[
 "Sprinklers, Angular divider walls, Handwash station, Indoor plants, Portrait of Heath, Storage Shelves, Sofa, Rug, Standing Lamp, Raised Paths",
 "Water Cooler, Ambulance Gate, Outdoor Plants, A&E Building Exterior, Trees, Walls, Boundary Rocks, Outdoor bench",
-"Trees, Boundary Rocks, Walls, Outdoor Plants"],None),
+"Trees, Walls, Boundary Rocks, Outdoor Plants"],None),
 ("environment","NPCs","",["Heath","Nurse, Wheelchair Siblings, Thirsty Patient, Heath","Crab"],None),
 ("ui","Mission","HUD",["Droid widget, Droid health bar, Droid status bar, Dialogue box, Mission Objective, Floating Dialogues","",""],None),
 ("ui","Mission","Controls",["Droid swap button (avatar), Movement joystick, Interact button, Ability button, Treatment button, Carry victim button, Procedure buttons, X button, Settings (pause) button, Next/Complete dialogue button","Honk button, Diagnosis buttons",""],None),
