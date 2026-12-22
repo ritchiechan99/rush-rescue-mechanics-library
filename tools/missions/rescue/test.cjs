@@ -48,6 +48,7 @@ function run(id){
  for(let j=0;j<1100&&t.s.mg;j++){
  let u=m.t+.02;
  if(m.k==='cpr')m.key=u%1.3>.64&&u%1.3<.72;
+ if(m.k==='dress')m.key=true;
  if(m.k==='burn')m.key=u%1.7>.78&&u%1.7<.9;
  if(m.k==='pressure')m.key=m.n<.63;
  if(m.k==='splint'){let it=m.items.find(it=>it.l===m.L);m.px=it.x+35;m.py=214;m.down=true}
@@ -60,51 +61,56 @@ function run(id){
  function treat(v){
  assert.equal(t.nearVictim()?.name,v.name);act('Check');assert.equal(t.s.menu.v,v);
  const menu=get('menu');if(v.state!=='normal'){menu['[data-mg]'][0].onclick();mg()}
- if(v.conds.length&&!v.extracted){menu['[data-d]'][0].onclick();assert(v.clues.talk);let tr={head:'stabilize',burn:'burn',fracture:'splint',bleeding:'pressure'}[v.conds[0]];menu['[data-t]'].find(b=>b.dataset.t===tr).onclick();mg()}
+ if(v.conds.length&&!v.extracted){menu['[data-d]'][0].onclick();assert(v.clues.talk);let tr={minor:'dress',head:'stabilize',burn:'burn',fracture:'splint',bleeding:'pressure'}[v.conds[0]];menu['[data-t]'].find(b=>b.dataset.t===tr).onclick();mg()}
  if(t.s.menu)get('mX').onclick();assert(t.ready(v));frame()
  }
  function take(v){tap('c');assert(P().carry===v,'cannot carry '+v.name)}
  function deliver(v,i=0){let z=t.s.zones[i];go(z.x,z.y,22);tap('c');assert(v.extracted,'not extracted '+v.name);frame()}
  get('bHelp').onclick();tick(2);assert.equal(t.s.time,0);get('hideHelp').onclick();
- if(id==='m1f'){tick(15);assert(t.s.fires[2].on&&t.s.smoke>155);tap('2');tap('f');frame();assert(t.s.D.cam.on);t.restart()}
- if(id==='m4a'){go(539,545);let before=P().x;tick(.5);assert(P().x>before+10);t.restart()}
- if(id==='m5'){go(150,541);tick(1.3);assert(t.s.D.red.hp<100);t.restart()}
  let s=t.s,[a,b,c,d,e]=s.vic;
  if(id==='m1f'){
- go(360,372);act('Open door');assert(s.warned);t.nextDlg();
- go(119,568);act('Move box');go(122,505,7);act('Move box');go(74,508,8);if(t.check().e==='Move box')act('Move box');go(66,465,15);act('Take tool');
- go(745,109);act('Spray');assert(!s.fires[0].on);go(712,179);act('Spray');assert(!s.fires[1].on);
- tap('x');go(a.x,a.y,18);treat(a);take(a);deliver(a);
- go(b.x,b.y,20);treat(b);take(b);deliver(b)
+ tick(17);assert(s.fires[2].on);tap('2');tap('f');frame();assert(s.D.cam.on);t.restart();s=t.s;[a,b]=s.vic;
+ tick(2);assert(!s.arrival);go(620,285,8);act('Open door');assert(s.warned);t.nextDlg();
+ go(367,689,10);act('Take tool');go(1000,602,8);while(t.check().e==='Spray')act('Spray');assert(!s.fires[0].on&&!s.fires[1].on);
+ tap('x');for(let v of s.vic){go(v.x,v.y,17);treat(v);take(v);deliver(v)}
  }
  if(id==='m4a'){
- tap('3');assert.equal(s.d,'crab');
- for(let v of s.vic){tap('f');go(v.x,v.y,20);take(v);go(530,694,10);tap('c');treat(v);
- if(v===a){go(425,681);act('Command');wait(()=>v.extracted,10)}
- else{take(v);deliver(v,v===d?1:0)}
- if(s.D.crab.on)tap('f')
- }assert.equal(s.sent,1)
+ tick(75);assert(s.blaze[3].burst&&a.burned&&b.burned&&d.burned);frame();t.restart();s=t.s;[a,b,c,d]=s.vic;
+ go(580,360,7);act('Shift table');go(727,349,10);act('Take tool');go(968,360,8);while(t.check().e==='Spray')act('Spray');assert(!s.blaze[0].on);
+ tap('3');tap('f');go(970,400,6);act('Pull rail');go(972,550);if(t.check().e==='Spray')act('Spray');tap('x');
+ tap('1');tap('f');go(620,570);tick(.4);assert(s.calm);act('Shift table');go(490,628,8);act('Move cabinet');
+ for(let v of s.vic){go(v.x,v.y,17);treat(v);take(v);deliver(v)}
  }
  if(id==='m4b'){
- tick(180.05);assert(s.fault);frame();tick(60.1);assert(s.over&&get('end').innerHTML.includes('Mission failed'));get('again').onclick();s=t.s;[a,b,c]=s.vic;
- go(991,92);act('Stop game');assert(s.lit);
- for(let v of s.vic){go(v.x,v.y,16);treat(v);take(v);deliver(v,v===b?1:0)}
+ go(550,260);let start=P().x;tick(.5);assert(P().x<start-2);t.restart();s=t.s;[a,b,c,d]=s.vic;
+ tap('3');tap('f');go(375,359,10);act('Take buoy');go(756,760,14);act('Fit buoy');take(c);go(344,174,10);tap('c');tick(.1);assert(s.ring);treat(c);take(c);deliver(c);
+ for(let i=0;i<3;i++){if(!s.D.crab.on){tick(2);tap('f')}go(786,200,10);act('Pull debris');go(890,170,10);act('Deposit')}
+ tick(15);assert(!s.left&&!s.level);
+ for(let v of [a,b,d]){if(!s.D.crab.on)tap('f');go(v.x,v.y,18);if(t.check().e==='Fit buoy')act('Fit buoy');take(v);go(344,174,10);tap('c');tick(.1);treat(v);take(v);deliver(v)}
  }
  if(id==='m5'){
- tap('f');go(428,698);tick(1.3);go(579,694);tick(1.3);assert(s.staff.every(q=>q.calm));
- tap('4');go(142,512);let hp=s.D.orb.hp;tick(1);assert.equal(s.D.orb.hp,hp);
- go(83,309);act('Take key');go(201,312);act('Unlock');go(a.x,a.y,21);treat(a);take(a);deliver(a);
- go(253,559);treat(c);take(c);deliver(c);
- go(550,570);act('Lift shelf');go(550,548);treat(d);take(d);deliver(d);
- go(797,637);act('Pull lever');
- function ferry(north){
- go(901,north?612:374,6);wait(()=>north?s.ferry&&Math.cos(s.ferry)>.97:Math.cos(s.ferry)<-.97);
- t.walk(0,north?-1:1);wait(()=>north?P().y<565:P().y>417);t.walk(0,0);
- wait(()=>north?P().y<445:P().y>540);
- t.walk(0,north?-1:1);wait(()=>north?P().y<391:P().y>593);t.walk(0,0);frame()}
- ferry(true);go(920,310,5);t.walk(0,-1);tick(.06);tap('f');tick(.25);t.walk(0,0);assert(s.crates.gone);
- go(b.x,b.y,16);treat(b);take(b);ferry(false);deliver(b,1);
- ferry(true);go(e.x,e.y,21);treat(e);take(e);ferry(false);deliver(e,1)
+ // Shortest exit, alternate clearance methods and belt controls.
+ go(110,670,9);act('Shortcut');tick(6);assert(s.staff.slice(0,4).every(n=>n.out&&n.via==='shortcut'));assert(!s.staff[4].out&&!s.staff[5].out);
+ tap('3');tap('f');go(230,510,10);act('Shift load');assert(s.stack.gone);
+ go(210,480,9);act('Reverse');assert.equal(s.dir,-1);
+ go(520,660,9);act('Reverse');assert.equal(s.dir,1);
+ go(530,550,6);let beltY=P().y;tick(.5);assert(Math.abs(P().y-beltY)<1);tap('f');tick(.4);assert(P().y<beltY-28);
+ go(600,340,10);act('Take tool');act('Spray');tap('x');tick(.05);assert.equal(s.tools.length,2);
+ t.restart();s=t.s;tap('4');go(237,510,5);t.walk(1,0);tick(.04);tap('f');tick(.25);t.walk(0,0);assert(s.stack.gone);
+ // Deliberately stand under a press as it closes, then cross both on the next green.
+ go(170,340,7);wait(()=>s.time%3.7<.06);go(170,282,5);tick(2.2);assert(s.M.hits>0);frame();wait(()=>s.time%3.7<.05);t.walk(0,-1);wait(()=>P().y<114,1.4);t.walk(0,0);assert.equal(s.M.hits,1);assert(!s.presses.some(q=>q.jam));
+ go(480,50,8);act('Reverse');assert.equal(s.dir,-1);
+ t.restart();s=t.s;[a,b,c,d,e]=s.vic;
+ assert(s.entry.gone&&!s.exit.gone&&!s.shortcut.gone);
+ go(230,510,9);act('Shift load');act('Shift load');act('Shift load');assert(s.stack.gone);
+ go(a.x,a.y,15);treat(a);take(a);deliver(a);
+ go(110,670,10);act('Shortcut');assert(s.shortcut.gone);assert(s.staff.slice(0,4).every(n=>n.out));
+ go(160,420,8);act('Take box');go(170,340,7);act('Jam press');assert(s.presses[0].jam);
+ go(160,420,12);go(340,640,10);act('Take box');go(170,250,8);act('Jam press');assert(s.presses[1].jam);
+ go(390,50,7);treat(b);take(b);go(170,60,7);go(170,370);go(110,670);go(120,760,5);deliver(b);
+ go(170,370);go(320,370,8);assert(s.below);go(490,370,10);assert(!s.staff[4].out);treat(c);take(c);go(170,370);go(110,670);go(120,760,5);deliver(c);
+ go(930,350,12);treat(d);take(d);go(935,825,10);go(710,820,9);act('Generator');assert(s.exit.gone);deliver(d);
+ go(e.x,e.y,12);treat(e);take(e);deliver(e);tick(3);assert(s.staff.every(n=>n.out));assert(s.staff[5].via==="exit");
  }
  assert(s.over&&get('end').innerHTML.includes('Mission complete'));assert(s.vic.every(v=>v.extracted));console.log(id,'completed',s.vic.length,'rescues in',s.time.toFixed(1),'movement seconds');get('again').onclick();assert(!t.s.over&&t.s.vic.every(v=>!v.extracted));frame()
 }

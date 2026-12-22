@@ -1,9 +1,26 @@
 function setup(s){
- s.lit=false;s.control=pt(986,74);s.zones=[zone(82,822,"Triage A"),zone(218,822,"Triage B")];
- s.vic=[victim("Player A",604,66,"head"),victim("Player B",183,467,"fracture"),victim("Player C",704,683,null,"unconscious")];
- const maze=[[0,240,257,18],[240,117,17,123],[382,0,17,150],[382,138,230,16],[485,260,244,18],[718,0,17,278],[848,106,17,191],[848,281,93,18],[1020,281,60,18],[124,370,273,18],[382,263,16,125],[124,386,17,119],[249,492,274,17],[507,370,17,139],[631,378,233,17],[849,395,16,122],[986,379,16,248],[745,507,120,18],[632,499,17,255],[392,630,247,17],[507,646,16,129],[753,636,129,17],[865,650,17,141],[744,774,138,17],[987,765,17,135],[0,600,241,18],[380,600,17,300]];
- s.obs=maze.map(m=>rect(...m,"maze"));s.obs.push(rect(41,46,139,104,"rack"),rect(36,640,139,47,"desk"),rect(891,34,54,63,"machine"));
- s.beams=[[259,90,382,164],[523,381,629,494],[738,175,847,246],[883,684,1077,754],[242,394,375,478]].flatMap(([a,b,c,d])=>[[a,b,c,d],[a,d,c,b]])
+ s.zones=[{...zone(232,164,"Ambulance"),r:65}];
+ s.vic=[victim("1 · Upper steps",674,431,"bleeding"),victim("2 · Lower steps",575,612,"fracture"),victim("3 · Stage left",748,752,null,"unconscious"),victim("4 · Stage right",920,743,"head")];
+ s.buoy=pt(371,361);s.level=.18;s.clog=rect(657,126,116,107,"cratesFixed");s.left=3;s.load=false;s.hits=0;s.uses=0;s.work=0;s.ring=false;s.float=null;
+ s.garden=pt(912,158);
+ s.obs=[rect(0,34,520,36),rect(466,70,54,158),rect(84,82,87,56,"van"),rect(135,290,63,54,"desk"),rect(221,332,63,54,"desk"),rect(300,377,56,51,"desk"),
+ rect(0,515,254,75,"rocks"),rect(0,590,332,310,"hedge"),rect(990,230,90,670,"hedge"),rect(330,835,660,65,"hedge"),rect(817,35,238,65,"rocks"),s.clog];
+ s.debris=[0,.27,.57,.78].map(t=>({t,x:0,y:0}));s.hit=0
 }
-const passable=()=>true,velocity=pt,inHazard=()=>null;
-function lasersOn(){return !S.lit&&(S.time<180||Math.sin(S.time*4)>.05)}
+const passable=()=>true,levelDone=()=>true;
+const riverY=x=>482-.425*x;
+function bridge(x,y){return x<450&&x>84&&Math.abs(y-(.53*x+250))<105}
+function basin(x,y){return x>=406&&x<990&&y>=365&&y<=835}
+function wet(x,y){
+ if(bridge(x,y)||x>810&&y<290)return false;
+ if(Math.abs(y-riverY(x))<93&&x<817)return true;
+ if(basin(x,y))return S.level>0&&Math.hypot(962-x,832-y)<225+500*S.level;
+ return S.left>0&&x>515&&x<785&&y>250&&y<444
+}
+function inHazard(v){return wet(v.x,v.y)&&v!==S.float?"water":null}
+function velocity(x,y){
+ let p=S.P;
+ if(!wet(p.x,p.y)||active("crab")||p.carry===S.float&&p.carry)return pt(x,y);
+ let pull=Math.hypot(x,y)>2?19:49;
+ return basin(p.x,p.y)?pt(x*.89+pull*.41,y*.89+pull*.8):pt(x*.91-pull,y*.91+pull*.43)
+}

@@ -1,6 +1,6 @@
 function action(){
  const p=S.P;
- if(!S.door.gone&&near(ctr(S.door),69))return {e:"Open door",go(){S.door.gone=true;if(!S.entered&&!S.vic[0].extracted){S.warned=true;say([["vic","I can wait. Please check the other room first. They stopped answering me!"]])}}};
+ if(!S.door.gone&&near(ctr(S.door),69))return {e:"Open door",go(){S.door.gone=true;if(!S.vic[0].extracted){S.warned=true;say([["vic","I can wait. Please check the other room first. They stopped answering me!"]])}}};
  const box=S.boxes.find(o=>!o.gone&&near(ctr(o),65));
  if(box&&!p.carry)return {e:"Move box",go(){box.gone=true;toast("Clutter moved aside.")}};
  if(!p.ext&&!p.carry&&!hiddenExt()&&near(S.ext,59))return {e:"Take tool",go(){p.ext=true;toast("E near flames to spray. X drops the tool.")}};
@@ -9,10 +9,11 @@ function action(){
  if(f)return {e:"Spray",first:true,go(){f.on=false;S.jet={...f,t:S.t};toast(f.n+" fire out.")}}
  }
 }
-function hint(){if(S.P.ext)return S.fires.some(f=>f.on)?"E sprays nearby fire. Target the socket first.":"Drop the extinguisher with X.";
- if(!S.kitchen&&!S.entered)return "Kitchen left · bedrooms ahead.";
+function hint(){if(S.arrival)return "Pass the green extraction zone and enter the flat.";
+ if(S.P.ext)return S.fires.some(f=>f.on)?"E sprays nearby fire. Target the socket first.":"Drop the extinguisher with X.";
+ if(!S.kitchen&&!S.entered)return "Extinguisher by the fridge · bedrooms east.";
  if(S.fires[0].on)return "Find the kitchen extinguisher or rescue the resident on the right.";
- return !S.vic[0].extracted?"Check the open bedroom on the right.":"Check the left bedroom."}
+ return !S.vic[0].extracted?"Check the open bedroom on the right.":"Check the upper bedroom."}
 const levelDone=()=>true,stateText=()=>S.heat>1?"Heat ×"+Math.ceil(S.heat):S.slow>0?"Family slowed":"";
 const closing=()=>"Heath calls from A&E. Red and Cam head to the hospital.";
 const summary=()=>[["Kitchen searched",S.kitchen?"Yes":"No"],["Fires still burning",S.fires.filter(f=>f.on).length],["Family collisions",S.bumps||0],["Warning heard",S.warned?"Yes":"No"]];

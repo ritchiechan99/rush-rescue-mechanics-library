@@ -20,7 +20,7 @@ function showEnd(){
  <tr><td>Time</td><td>${Math.floor(S.time/60)}:${String(Math.floor(S.time%60)).padStart(2,"0")}</td></tr></table>
  <h3>Traits (PARTS)</h3><table class="deb">${T.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
  <h3>Personality</h3><table class="deb">${PT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
- <h3>Rewards in the sheet</h3><p>None listed for M2 yet.</p>
+ <h3>Rewards in the sheet</h3><p>None listed for M3 yet.</p>
  <div class="row" style="margin-top:10px"><button class="pb main" id="again" type="button">Play again</button></div>`;
  el.classList.add("show");$("again").onclick=()=>{el.classList.remove("show");restart()};
 }

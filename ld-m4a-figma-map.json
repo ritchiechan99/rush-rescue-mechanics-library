@@ -1,0 +1,1012 @@
+{
+ "id": "mv-m4a",
+ "img": "ld-m4a-figma-map.png",
+ "size": [
+  2100,
+  1753
+ ],
+ "alt": "An AC fire spreads between two HDB flats linked by a balcony and a corridor.",
+ "note": "From Innovspur UIUX Flow · M4A · Crash Logs · 23 Dec 2026. Select an object or its annotation for details.",
+ "kinds": {
+  "Red": {
+   "t": "droid",
+   "c": "#E2513C",
+   "d": "Gameplay start."
+  },
+  "Extraction zone": {
+   "t": "trigger",
+   "c": "#7bf499",
+   "d": "Extraction zone"
+  },
+  "Start": {
+   "t": "marker",
+   "c": "#eff8fc",
+   "d": "Start in the shared corridor."
+  },
+  "HDB corridor": {
+   "t": "terrain",
+   "c": "#88bbc3",
+   "d": "The common route between the flats."
+  },
+  "HDB 1 entrance": {
+   "t": "door",
+   "c": "#7eebe9",
+   "d": "HDB 1 Entrance"
+  },
+  "HDB 2 entrance": {
+   "t": "door",
+   "c": "#7eebe9",
+   "d": "HDB 2 Entrance"
+  },
+  "Bedroom doors": {
+   "t": "door",
+   "c": "#7eebe9",
+   "d": "Internal access to the bedrooms."
+  },
+  "Safety barricades": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Safety Barricades",
+   "w": "fixed"
+  },
+  "Fire extinguisher": {
+   "t": "tool",
+   "c": "#7eebe9",
+   "d": "Fire extinguisher",
+   "w": "light"
+  },
+  "Clutter": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Clutter (light)",
+   "w": "light"
+  },
+  "Toppled indoor plants": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Toppled indoor plants Can be removed to cut off spread of fire",
+   "w": "light"
+  },
+  "Dining table": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Dining table (stuck, need to push/pull)",
+   "w": "heavy"
+  },
+  "Fridge": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Fridge Takes a while to burn, but explodes when it does, spreading fire further and faster"
+  },
+  "TV": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "TV Takes a while to burn, but explodes when it does, spreading fire further and faster"
+  },
+  "Balcony": {
+   "t": "terrain",
+   "c": "#88bbc3",
+   "d": "Balcony"
+  },
+  "Rails": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Rails",
+   "w": "fixed"
+  },
+  "Burnt rail": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Burnt rail Can be pulled away by Crab to open up shortcut to next HDB unit"
+  },
+  "Clothes line": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Clothes line (spreads fire very fast (also clothes would not be this wet))"
+  },
+  "Fire source": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Fire Source Caused by AC unit combusting due to power plant electrical surge Spreads fire and generates smoke until put out Red path spreads faster Pink path spreads slower Smoke spreads along the same trajectories"
+  },
+  "Spreading fire": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Red paths spread faster than pink paths. Smoke follows the fire."
+  },
+  "Air conditioner": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "The electrical surge ignites an AC unit."
+  },
+  "Sofas": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Living room seating.",
+   "w": "heavy"
+  },
+  "Beds": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Bedroom furniture.",
+   "w": "fixed"
+  },
+  "Cabinet": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "A cabinet traps Victim 3 in the bedroom.",
+   "w": "heavy"
+  },
+  "Desk": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Workstations in the flats.",
+   "w": "fixed"
+  },
+  "Crowd NPCs": {
+   "t": "npc",
+   "c": "#ffe25b",
+   "d": "Crowd NPCs (escape state)"
+  },
+  "Hazard NPC": {
+   "t": "npc",
+   "c": "#ffe25b",
+   "d": "Hazard NPC (will keep trying to push the table, need to calm or chase away (if there is a path to leave)"
+  },
+  "Victim 1": {
+   "t": "survivor",
+   "c": "#ffae55",
+   "d": "Victim 1: Cardiac arrest from panic / unable to escape room due to crowd Will get burned if left for too long"
+  },
+  "Victim 2": {
+   "t": "survivor",
+   "c": "#ffae55",
+   "d": "Victim 2: Fractured leg in crowd chaos, too afraid to move Will get burned if left for too long"
+  },
+  "Victim 3": {
+   "t": "survivor",
+   "c": "#ffae55",
+   "d": "Victim 3: Stuck in room after people pushed cabinet in doorway to escape faster Bleeding cut from trying to push cabinet out"
+  },
+  "Victim 4": {
+   "t": "survivor",
+   "c": "#ffae55",
+   "d": "Victim 4: Fell asleep after headache, unaware of fire Will burn and choke on smoke if left for too long"
+  }
+ },
+ "spots": [
+  [
+   "Balcony",
+   1403,
+   715,
+   376,
+   277
+  ],
+  [
+   "Sofas",
+   1018,
+   711,
+   236,
+   236
+  ],
+  [
+   "Dining table",
+   1552,
+   961,
+   235,
+   233
+  ],
+  [
+   "Sofas",
+   1179,
+   1350,
+   209,
+   209
+  ],
+  [
+   "Beds",
+   1172,
+   539,
+   240,
+   160
+  ],
+  [
+   "Beds",
+   1143,
+   1000,
+   240,
+   160
+  ],
+  [
+   "Extraction zone",
+   893,
+   970,
+   230,
+   147
+  ],
+  [
+   "Desk",
+   1019,
+   1067,
+   191,
+   167
+  ],
+  [
+   "Cabinet",
+   1022,
+   1249,
+   172,
+   177
+  ],
+  [
+   "Dining table",
+   1034,
+   799,
+   176,
+   172
+  ],
+  [
+   "TV",
+   1198,
+   606,
+   165,
+   165
+  ],
+  [
+   "TV",
+   1405,
+   1249,
+   165,
+   165
+  ],
+  [
+   "Fire source",
+   1659,
+   707,
+   256,
+   101
+  ],
+  [
+   "Desk",
+   1167,
+   565,
+   161,
+   141
+  ],
+  [
+   "Victim 4",
+   961,
+   1446,
+   262,
+   79
+  ],
+  [
+   "Toppled indoor plants",
+   1038,
+   1270,
+   142,
+   143
+  ],
+  [
+   "Sofas",
+   1090,
+   428,
+   135,
+   135
+  ],
+  [
+   "Hazard NPC",
+   1636,
+   1089,
+   181,
+   96
+  ],
+  [
+   "Cabinet",
+   1306,
+   694,
+   126,
+   135
+  ],
+  [
+   "Cabinet",
+   1537,
+   1202,
+   126,
+   135
+  ],
+  [
+   "Cabinet",
+   1325,
+   1222,
+   126,
+   135
+  ],
+  [
+   "Cabinet",
+   1619,
+   1249,
+   126,
+   135
+  ],
+  [
+   "Cabinet",
+   942,
+   529,
+   126,
+   135
+  ],
+  [
+   "Cabinet",
+   1087,
+   567,
+   126,
+   135
+  ],
+  [
+   "Cabinet",
+   1118,
+   585,
+   126,
+   135
+  ],
+  [
+   "Cabinet",
+   1333,
+   1067,
+   126,
+   135
+  ],
+  [
+   "Cabinet",
+   1250,
+   1114,
+   126,
+   135
+  ],
+  [
+   "Victim 3",
+   1603,
+   1223,
+   202,
+   79
+  ],
+  [
+   "Victim 1",
+   881,
+   435,
+   194,
+   77
+  ],
+  [
+   "Victim 2",
+   1390,
+   533,
+   187,
+   79
+  ],
+  [
+   "HDB 1 entrance",
+   711,
+   685,
+   121,
+   121
+  ],
+  [
+   "Bedroom doors",
+   920,
+   630,
+   121,
+   121
+  ],
+  [
+   "Bedroom doors",
+   1109,
+   1168,
+   121,
+   121
+  ],
+  [
+   "Toppled indoor plants",
+   1163,
+   1290,
+   137,
+   103
+  ],
+  [
+   "Toppled indoor plants",
+   1326,
+   629,
+   102,
+   136
+  ],
+  [
+   "Fridge",
+   1588,
+   832,
+   114,
+   114
+  ],
+  [
+   "Fridge",
+   1383,
+   776,
+   114,
+   114
+  ],
+  [
+   "Toppled indoor plants",
+   1119,
+   730,
+   132,
+   93
+  ],
+  [
+   "Toppled indoor plants",
+   1405,
+   1247,
+   131,
+   91
+  ],
+  [
+   "Burnt rail",
+   1726,
+   618,
+   192,
+   59
+  ],
+  [
+   "Safety barricades",
+   610,
+   697,
+   103,
+   103
+  ],
+  [
+   "Safety barricades",
+   546,
+   730,
+   103,
+   103
+  ],
+  [
+   "Safety barricades",
+   481,
+   763,
+   103,
+   103
+  ],
+  [
+   "Safety barricades",
+   764,
+   1108,
+   103,
+   103
+  ],
+  [
+   "Safety barricades",
+   829,
+   1141,
+   103,
+   103
+  ],
+  [
+   "Safety barricades",
+   893,
+   1173,
+   103,
+   103
+  ],
+  [
+   "HDB 2 entrance",
+   885,
+   1126,
+   66,
+   159
+  ],
+  [
+   "Fridge",
+   1459,
+   641,
+   135,
+   61
+  ],
+  [
+   "TV",
+   1519,
+   1405,
+   135,
+   61
+  ],
+  [
+   "Toppled indoor plants",
+   830,
+   1376,
+   221,
+   37
+  ],
+  [
+   "Air conditioner",
+   1644,
+   788,
+   103,
+   77
+  ],
+  [
+   "Air conditioner",
+   1667,
+   801,
+   103,
+   77
+  ],
+  [
+   "Fire source",
+   1572,
+   734,
+   89,
+   89
+  ],
+  [
+   "Clothes line",
+   1769,
+   847,
+   132,
+   59
+  ],
+  [
+   "Clutter",
+   637,
+   861,
+   81,
+   81
+  ],
+  [
+   "Clutter",
+   726,
+   868,
+   81,
+   81
+  ],
+  [
+   "Clutter",
+   768,
+   850,
+   81,
+   81
+  ],
+  [
+   "Clutter",
+   852,
+   1024,
+   81,
+   81
+  ],
+  [
+   "Clutter",
+   869,
+   1047,
+   81,
+   81
+  ],
+  [
+   "Clutter",
+   823,
+   1068,
+   80,
+   80
+  ],
+  [
+   "Crowd NPCs",
+   834,
+   627,
+   66,
+   92
+  ],
+  [
+   "Crowd NPCs",
+   857,
+   679,
+   66,
+   92
+  ],
+  [
+   "Crowd NPCs",
+   867,
+   755,
+   66,
+   92
+  ],
+  [
+   "Crowd NPCs",
+   788,
+   627,
+   66,
+   92
+  ],
+  [
+   "Crowd NPCs",
+   900,
+   709,
+   66,
+   92
+  ],
+  [
+   "Crowd NPCs",
+   824,
+   734,
+   66,
+   92
+  ],
+  [
+   "Crowd NPCs",
+   791,
+   698,
+   66,
+   92
+  ],
+  [
+   "Hazard NPC",
+   1571,
+   1108,
+   66,
+   92
+  ],
+  [
+   "Rails",
+   1403,
+   715,
+   77,
+   77
+  ],
+  [
+   "Rails",
+   1528,
+   715,
+   77,
+   77
+  ],
+  [
+   "Rails",
+   1575,
+   743,
+   77,
+   77
+  ],
+  [
+   "Rails",
+   1622,
+   770,
+   77,
+   77
+  ],
+  [
+   "Rails",
+   1668,
+   798,
+   77,
+   77
+  ],
+  [
+   "Rails",
+   1715,
+   826,
+   77,
+   77
+  ],
+  [
+   "Rails",
+   1762,
+   854,
+   77,
+   77
+  ],
+  [
+   "Rails",
+   1779,
+   863,
+   77,
+   77
+  ],
+  [
+   "Rails",
+   1702,
+   887,
+   77,
+   77
+  ],
+  [
+   "Rails",
+   1656,
+   914,
+   77,
+   77
+  ],
+  [
+   "Burnt rail",
+   1513,
+   816,
+   77,
+   73
+  ],
+  [
+   "Victim 1",
+   1124,
+   565,
+   78,
+   71
+  ],
+  [
+   "Victim 2",
+   1064,
+   727,
+   78,
+   71
+  ],
+  [
+   "Victim 3",
+   1188,
+   1120,
+   78,
+   71
+  ],
+  [
+   "Victim 4",
+   1218,
+   1385,
+   78,
+   71
+  ],
+  [
+   "Crowd NPCs",
+   734,
+   582,
+   130,
+   37
+  ],
+  [
+   "Red",
+   859,
+   908,
+   66,
+   69
+  ],
+  [
+   "Dining table",
+   1606,
+   1044,
+   96,
+   45
+  ],
+  [
+   "Dining table",
+   950,
+   897,
+   96,
+   45
+  ],
+  [
+   "Fire extinguisher",
+   961,
+   1218,
+   96,
+   37
+  ],
+  [
+   "Fire extinguisher",
+   1182,
+   897,
+   96,
+   37
+  ],
+  [
+   "Fire extinguisher",
+   1236,
+   842,
+   59,
+   59
+  ],
+  [
+   "Fire extinguisher",
+   978,
+   1148,
+   59,
+   59
+  ],
+  [
+   "Clothes line",
+   1656,
+   880,
+   58,
+   58
+  ],
+  [
+   "Clothes line",
+   1618,
+   865,
+   58,
+   58
+  ],
+  [
+   "Clothes line",
+   1580,
+   851,
+   58,
+   58
+  ],
+  [
+   "Clothes line",
+   1505,
+   802,
+   53,
+   53
+  ],
+  [
+   "Clothes line",
+   1469,
+   784,
+   53,
+   53
+  ],
+  [
+   "Clothes line",
+   1433,
+   766,
+   53,
+   53
+  ],
+  [
+   "Extraction zone",
+   824,
+   996,
+   74,
+   37
+  ],
+  [
+   "HDB 1 entrance",
+   660,
+   649,
+   74,
+   37
+  ],
+  [
+   "HDB 2 entrance",
+   819,
+   1146,
+   74,
+   37
+  ],
+  [
+   "Clutter",
+   675,
+   936,
+   74,
+   37
+  ],
+  [
+   "Safety barricades",
+   444,
+   758,
+   83,
+   29
+  ],
+  [
+   "HDB corridor",
+   734,
+   1047,
+   73,
+   31
+  ],
+  [
+   "Balcony",
+   1708,
+   959,
+   73,
+   31
+  ],
+  [
+   "Spreading fire",
+   1454,
+   764,
+   46,
+   46
+  ],
+  [
+   "Spreading fire",
+   1360,
+   728,
+   46,
+   46
+  ],
+  [
+   "Spreading fire",
+   1472,
+   822,
+   46,
+   46
+  ],
+  [
+   "Spreading fire",
+   1639,
+   847,
+   46,
+   46
+  ],
+  [
+   "Start",
+   808,
+   948,
+   53,
+   33
+  ],
+  [
+   "Rails",
+   1772,
+   919,
+   41,
+   22
+  ]
+ ],
+ "groups": [
+  [
+   "People and droids",
+   [
+    "Red",
+    "Crowd NPCs",
+    "Hazard NPC",
+    "Victim 1",
+    "Victim 2",
+    "Victim 3",
+    "Victim 4"
+   ]
+  ],
+  [
+   "Zones",
+   [
+    "Extraction zone",
+    "Start"
+   ]
+  ],
+  [
+   "Hazards",
+   [
+    "Fridge",
+    "TV",
+    "Clothes line",
+    "Fire source",
+    "Spreading fire",
+    "Air conditioner"
+   ]
+  ],
+  [
+   "Doors and buttons",
+   [
+    "HDB 1 entrance",
+    "HDB 2 entrance",
+    "Bedroom doors"
+   ]
+  ],
+  [
+   "Getting around",
+   [
+    "HDB corridor",
+    "Balcony"
+   ]
+  ],
+  [
+   "Obstacles and tools",
+   [
+    "Safety barricades",
+    "Fire extinguisher",
+    "Clutter",
+    "Toppled indoor plants",
+    "Dining table",
+    "Rails",
+    "Burnt rail",
+    "Sofas",
+    "Beds",
+    "Cabinet",
+    "Desk"
+   ]
+  ]
+ ]
+}

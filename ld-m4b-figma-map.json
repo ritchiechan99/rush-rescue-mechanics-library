@@ -1,0 +1,619 @@
+{
+ "id": "mv-m4b",
+ "img": "ld-m4b-figma-map.png",
+ "size": [
+  2100,
+  1720
+ ],
+ "alt": "A blocked river spills into a stepped amphitheatre across from the ambulance.",
+ "note": "From Innovspur UIUX Flow · M4B · Display Glitch · 23 Dec 2026. Select an object or its annotation for details.",
+ "kinds": {
+  "Red": {
+   "t": "droid",
+   "c": "#E2513C",
+   "d": "Gameplay start."
+  },
+  "Extraction zone": {
+   "t": "trigger",
+   "c": "#7bf499",
+   "d": "Extraction Zone"
+  },
+  "Ambulance": {
+   "t": "marker",
+   "c": "#eff8fc",
+   "d": "Rescue vehicle on the high bank."
+  },
+  "High walls": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "High walls (block water from flowing towards this side of the bank)",
+   "w": "fixed"
+  },
+  "Floating barriers": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Floating barriers (boundary)",
+   "w": "fixed"
+  },
+  "Life buoy": {
+   "t": "tool",
+   "c": "#7eebe9",
+   "d": "Life buoy (reusable)",
+   "w": "light"
+  },
+  "Floating debris": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Floating debris (will float downwards)"
+  },
+  "Blockade": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Blockade (can be pulled/removed by Crab)",
+   "w": "heavy"
+  },
+  "Stone garden": {
+   "t": "terrain",
+   "c": "#88bbc3",
+   "d": "Stone garden (fixed) (space to deposit debris pulled from blockage)"
+  },
+  "Overflow": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Overflowing river water (will keep flowing and filling up the amphitheatre until blockage is removed)"
+  },
+  "Safety barricades": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Safety barricades",
+   "w": "fixed"
+  },
+  "Raised terrain": {
+   "t": "terrain",
+   "c": "#88bbc3",
+   "d": "Raised terrain (boundary)"
+  },
+  "Stone debris": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Stone debris (fixed)",
+   "w": "fixed"
+  },
+  "Path": {
+   "t": "terrain",
+   "c": "#88bbc3",
+   "d": "Path"
+  },
+  "Bridge": {
+   "t": "terrain",
+   "c": "#88bbc3",
+   "d": "Bridge"
+  },
+  "Food stalls": {
+   "t": "decor",
+   "c": "#aecea9",
+   "d": "Three stalls line the bridge."
+  },
+  "Stairs": {
+   "t": "terrain",
+   "c": "#88bbc3",
+   "d": "Stairs"
+  },
+  "Steps": {
+   "t": "terrain",
+   "c": "#88bbc3",
+   "d": "Steps"
+  },
+  "Amphitheatre grounds": {
+   "t": "terrain",
+   "c": "#88bbc3",
+   "d": "Amphitheatre Grounds (lowest point of the map)"
+  },
+  "Victims": {
+   "t": "survivor",
+   "c": "#ffae55",
+   "d": "Victims"
+  },
+  "River current": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "River current direction (will slowly pull anything not fixed, including idle player)"
+  }
+ },
+ "spots": [
+  [
+   "Steps",
+   824,
+   744,
+   881,
+   673
+  ],
+  [
+   "River current",
+   226,
+   649,
+   1248,
+   461
+  ],
+  [
+   "Overflow",
+   824,
+   540,
+   718,
+   647
+  ],
+  [
+   "Overflow",
+   1013,
+   871,
+   687,
+   545
+  ],
+  [
+   "Amphitheatre grounds",
+   1019,
+   908,
+   686,
+   509
+  ],
+  [
+   "High walls",
+   218,
+   173,
+   1172,
+   276
+  ],
+  [
+   "Bridge",
+   240,
+   690,
+   653,
+   413
+  ],
+  [
+   "Raised terrain",
+   1703,
+   686,
+   222,
+   883
+  ],
+  [
+   "Stone garden",
+   1607,
+   222,
+   475,
+   400
+  ],
+  [
+   "Stone debris",
+   171,
+   986,
+   489,
+   305
+  ],
+  [
+   "Path",
+   744,
+   829,
+   354,
+   308
+  ],
+  [
+   "Blockade",
+   1175,
+   321,
+   333,
+   276
+  ],
+  [
+   "Extraction zone",
+   451,
+   461,
+   318,
+   204
+  ],
+  [
+   "Ambulance",
+   671,
+   377,
+   210,
+   193
+  ],
+  [
+   "Overflow",
+   1246,
+   590,
+   372,
+   102
+  ],
+  [
+   "Stairs",
+   1545,
+   749,
+   144,
+   245
+  ],
+  [
+   "River current",
+   0,
+   987,
+   216,
+   133
+  ],
+  [
+   "High walls",
+   915,
+   398,
+   221,
+   112
+  ],
+  [
+   "Floating barriers",
+   237,
+   949,
+   204,
+   117
+  ],
+  [
+   "Floating barriers",
+   1391,
+   296,
+   213,
+   110
+  ],
+  [
+   "Stone garden",
+   1803,
+   156,
+   218,
+   88
+  ],
+  [
+   "Floating barriers",
+   1403,
+   253,
+   273,
+   64
+  ],
+  [
+   "Blockade",
+   1098,
+   268,
+   273,
+   64
+  ],
+  [
+   "Amphitheatre grounds",
+   1186,
+   1279,
+   161,
+   108
+  ],
+  [
+   "Food stalls",
+   439,
+   630,
+   113,
+   138
+  ],
+  [
+   "Food stalls",
+   531,
+   682,
+   113,
+   138
+  ],
+  [
+   "Food stalls",
+   635,
+   743,
+   113,
+   138
+  ],
+  [
+   "Floating debris",
+   970,
+   759,
+   204,
+   49
+  ],
+  [
+   "Raised terrain",
+   1754,
+   1037,
+   119,
+   83
+  ],
+  [
+   "Floating debris",
+   847,
+   783,
+   95,
+   95
+  ],
+  [
+   "Safety barricades",
+   303,
+   440,
+   93,
+   93
+  ],
+  [
+   "Safety barricades",
+   391,
+   469,
+   93,
+   93
+  ],
+  [
+   "Safety barricades",
+   355,
+   409,
+   93,
+   93
+  ],
+  [
+   "Safety barricades",
+   298,
+   506,
+   93,
+   93
+  ],
+  [
+   "Safety barricades",
+   411,
+   376,
+   93,
+   93
+  ],
+  [
+   "Safety barricades",
+   468,
+   347,
+   93,
+   93
+  ],
+  [
+   "Safety barricades",
+   310,
+   737,
+   93,
+   93
+  ],
+  [
+   "Safety barricades",
+   283,
+   552,
+   93,
+   93
+  ],
+  [
+   "Safety barricades",
+   365,
+   592,
+   93,
+   93
+  ],
+  [
+   "Safety barricades",
+   269,
+   632,
+   93,
+   93
+  ],
+  [
+   "Safety barricades",
+   218,
+   691,
+   93,
+   93
+  ],
+  [
+   "Safety barricades",
+   616,
+   347,
+   93,
+   93
+  ],
+  [
+   "Safety barricades",
+   675,
+   377,
+   93,
+   93
+  ],
+  [
+   "Safety barricades",
+   874,
+   510,
+   93,
+   93
+  ],
+  [
+   "Stone debris",
+   566,
+   1162,
+   127,
+   54
+  ],
+  [
+   "Victims",
+   1358,
+   783,
+   85,
+   78
+  ],
+  [
+   "Victims",
+   1605,
+   1246,
+   85,
+   78
+  ],
+  [
+   "Victims",
+   1428,
+   1276,
+   85,
+   78
+  ],
+  [
+   "Victims",
+   1263,
+   1094,
+   85,
+   78
+  ],
+  [
+   "Red",
+   374,
+   716,
+   71,
+   74
+  ],
+  [
+   "Extraction zone",
+   746,
+   612,
+   119,
+   41
+  ],
+  [
+   "Life buoy",
+   774,
+   778,
+   119,
+   41
+  ],
+  [
+   "Safety barricades",
+   593,
+   332,
+   119,
+   41
+  ],
+  [
+   "Life buoy",
+   720,
+   828,
+   66,
+   66
+  ],
+  [
+   "Floating debris",
+   1118,
+   546,
+   73,
+   56
+  ],
+  [
+   "Floating debris",
+   1184,
+   754,
+   73,
+   56
+  ],
+  [
+   "Steps",
+   1042,
+   1178,
+   85,
+   46
+  ],
+  [
+   "Floating debris",
+   324,
+   939,
+   59,
+   59
+  ],
+  [
+   "Floating debris",
+   1380,
+   886,
+   59,
+   59
+  ],
+  [
+   "Bridge",
+   600,
+   909,
+   87,
+   37
+  ],
+  [
+   "Stairs",
+   1567,
+   703,
+   87,
+   37
+  ],
+  [
+   "Victims",
+   1427,
+   777,
+   87,
+   37
+  ],
+  [
+   "Path",
+   895,
+   990,
+   62,
+   37
+  ]
+ ],
+ "groups": [
+  [
+   "People and droids",
+   [
+    "Red",
+    "Victims"
+   ]
+  ],
+  [
+   "Zones",
+   [
+    "Extraction zone",
+    "Ambulance"
+   ]
+  ],
+  [
+   "Hazards",
+   [
+    "Floating debris",
+    "Overflow",
+    "River current"
+   ]
+  ],
+  [
+   "Getting around",
+   [
+    "Stone garden",
+    "Raised terrain",
+    "Path",
+    "Bridge",
+    "Stairs",
+    "Steps",
+    "Amphitheatre grounds"
+   ]
+  ],
+  [
+   "Obstacles and tools",
+   [
+    "High walls",
+    "Floating barriers",
+    "Life buoy",
+    "Blockade",
+    "Safety barricades",
+    "Stone debris"
+   ]
+  ],
+  [
+   "Set pieces",
+   [
+    "Food stalls"
+   ]
+  ]
+ ]
+}

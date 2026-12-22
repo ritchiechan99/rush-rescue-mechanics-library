@@ -39,7 +39,7 @@ def build(k):
     menu=part('survivor menu','simulation')
     menu=menu.replace(section(menu,'function inHazard(v)','function openMenu(v)'), '')
     menu=menu.replace('const COND={','const COND={burn:{n:"Burns",talk:"My arm got burned when I tried to help.",xray:"No break.",steth:"No unusual sound.",tr:"burn",face:"😣"},')
-    menu=menu.replace('const ORDER=[','const ORDER=["burn",').replace('const TR={','const TR={...(MAP.id==="m1f"?{burn:"Burn care · stand-in"}:{}),')
+    menu=menu.replace('const ORDER=[','const ORDER=["burn",').replace('const TR={','const TR={...(["m1f","m4a"].includes(MAP.id)?{burn:"Burn care · stand-in"}:{}),')
     menu=menu.replace('Tutorial: the first good round revives. The campaign draws from a marble bag.','Prototype rule · one successful round revives.')
     menu=menu.replace('to a triage zone or the ambulance','to a green rescue zone')
     page+=menu+common('sim')+level('sim')

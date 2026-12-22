@@ -1,0 +1,768 @@
+{
+ "id": "mv-m1",
+ "img": "ld-m1-figma-map.png",
+ "size": [
+  2100,
+  1320
+ ],
+ "alt": "A hospital queue wraps around a fountain between the A&E and triage tent.",
+ "note": "From Innovspur UIUX Flow · M2 · Diagnostic Scan · 23 Dec 2026. Select an object or its annotation for details.",
+ "kinds": {
+  "Red": {
+   "t": "droid",
+   "c": "#E2513C",
+   "d": "Gameplay start."
+  },
+  "A&E building": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "A&amp;E Building",
+   "w": "fixed"
+  },
+  "Heath": {
+   "t": "npc",
+   "c": "#ffe25b",
+   "d": "Heath waits beside the A&amp;E entrance."
+  },
+  "A&E extraction zone": {
+   "t": "trigger",
+   "c": "#7bf499",
+   "d": "Extraction zone"
+  },
+  "Triage zone": {
+   "t": "trigger",
+   "c": "#7bf499",
+   "d": "Triage zone"
+  },
+  "Triage tent": {
+   "t": "decor",
+   "c": "#aecea9",
+   "d": "The tent marks the second drop-off point."
+  },
+  "Gate": {
+   "t": "door",
+   "c": "#7eebe9",
+   "d": "Gate (cutscene starting point)"
+  },
+  "Victims": {
+   "t": "survivor",
+   "c": "#ffae55",
+   "d": "Victims"
+  },
+  "Crowd NPCs": {
+   "t": "npc",
+   "c": "#ffe25b",
+   "d": "Crowd NPCs"
+  },
+  "Wheelchair siblings": {
+   "t": "npc",
+   "c": "#ffe25b",
+   "d": "Hazard NPCs"
+  },
+  "Siblings’ loop": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "The siblings circle the fountain."
+  },
+  "Ambulance stretcher": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Ambulance Stretcher",
+   "w": "medium"
+  },
+  "Catkoi fountain": {
+   "t": "decor",
+   "c": "#aecea9",
+   "d": "The fountain divides the two routes.",
+   "w": "fixed"
+  },
+  "Benches": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Outdoor seating.",
+   "w": "fixed"
+  },
+  "Metal barricades": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Metal barriers direct the queue.",
+   "w": "medium"
+  },
+  "Pond": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Shallow water slows movement."
+  },
+  "Stone walls": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Compound boundary.",
+   "w": "fixed"
+  },
+  "Trees": {
+   "t": "decor",
+   "c": "#aecea9",
+   "d": "Planting at the compound boundary."
+  },
+  "Bushes": {
+   "t": "decor",
+   "c": "#aecea9",
+   "d": "Planting around the paths."
+  }
+ },
+ "spots": [
+  [
+   "A&E building",
+   630,
+   0,
+   1118,
+   728
+  ],
+  [
+   "Trees",
+   1715,
+   555,
+   385,
+   452
+  ],
+  [
+   "Siblings’ loop",
+   784,
+   563,
+   581,
+   281
+  ],
+  [
+   "Pond",
+   702,
+   892,
+   444,
+   252
+  ],
+  [
+   "Triage tent",
+   1502,
+   604,
+   330,
+   248
+  ],
+  [
+   "Catkoi fountain",
+   963,
+   501,
+   246,
+   246
+  ],
+  [
+   "A&E building",
+   1562,
+   410,
+   186,
+   318
+  ],
+  [
+   "Trees",
+   683,
+   73,
+   193,
+   231
+  ],
+  [
+   "A&E extraction zone",
+   534,
+   385,
+   245,
+   157
+  ],
+  [
+   "Triage zone",
+   1454,
+   772,
+   245,
+   157
+  ],
+  [
+   "Metal barricades",
+   1384,
+   778,
+   160,
+   126
+  ],
+  [
+   "Gate",
+   409,
+   749,
+   125,
+   161
+  ],
+  [
+   "Metal barricades",
+   664,
+   479,
+   159,
+   125
+  ],
+  [
+   "Metal barricades",
+   1477,
+   593,
+   159,
+   125
+  ],
+  [
+   "Metal barricades",
+   1581,
+   657,
+   159,
+   125
+  ],
+  [
+   "Metal barricades",
+   779,
+   541,
+   159,
+   125
+  ],
+  [
+   "Metal barricades",
+   832,
+   543,
+   159,
+   125
+  ],
+  [
+   "Bushes",
+   432,
+   359,
+   146,
+   130
+  ],
+  [
+   "Metal barricades",
+   1000,
+   413,
+   156,
+   113
+  ],
+  [
+   "Bushes",
+   1089,
+   688,
+   143,
+   121
+  ],
+  [
+   "Metal barricades",
+   1521,
+   490,
+   155,
+   111
+  ],
+  [
+   "Metal barricades",
+   1397,
+   445,
+   155,
+   111
+  ],
+  [
+   "Metal barricades",
+   888,
+   469,
+   155,
+   111
+  ],
+  [
+   "Metal barricades",
+   1285,
+   405,
+   155,
+   111
+  ],
+  [
+   "Bushes",
+   384,
+   479,
+   120,
+   143
+  ],
+  [
+   "Stone walls",
+   111,
+   581,
+   122,
+   136
+  ],
+  [
+   "Stone walls",
+   1034,
+   1204,
+   143,
+   116
+  ],
+  [
+   "Bushes",
+   982,
+   646,
+   142,
+   116
+  ],
+  [
+   "Bushes",
+   517,
+   301,
+   137,
+   107
+  ],
+  [
+   "Ambulance stretcher",
+   1212,
+   657,
+   125,
+   112
+  ],
+  [
+   "Ambulance stretcher",
+   1593,
+   917,
+   125,
+   112
+  ],
+  [
+   "Ambulance stretcher",
+   1235,
+   917,
+   125,
+   112
+  ],
+  [
+   "Metal barricades",
+   1357,
+   522,
+   145,
+   88
+  ],
+  [
+   "Benches",
+   1350,
+   301,
+   108,
+   108
+  ],
+  [
+   "Benches",
+   1470,
+   365,
+   108,
+   108
+  ],
+  [
+   "Benches",
+   1079,
+   1147,
+   108,
+   108
+  ],
+  [
+   "Benches",
+   1625,
+   1041,
+   108,
+   108
+  ],
+  [
+   "Benches",
+   1432,
+   1131,
+   108,
+   108
+  ],
+  [
+   "Stone walls",
+   563,
+   950,
+   113,
+   92
+  ],
+  [
+   "Stone walls",
+   671,
+   1001,
+   113,
+   92
+  ],
+  [
+   "Stone walls",
+   779,
+   1052,
+   113,
+   92
+  ],
+  [
+   "Stone walls",
+   888,
+   1104,
+   113,
+   92
+  ],
+  [
+   "Stone walls",
+   47,
+   682,
+   113,
+   92
+  ],
+  [
+   "Stone walls",
+   996,
+   1155,
+   113,
+   92
+  ],
+  [
+   "Stone walls",
+   155,
+   733,
+   113,
+   92
+  ],
+  [
+   "Stone walls",
+   1050,
+   1183,
+   113,
+   92
+  ],
+  [
+   "Stone walls",
+   262,
+   783,
+   113,
+   92
+  ],
+  [
+   "Stone walls",
+   1887,
+   871,
+   113,
+   88
+  ],
+  [
+   "Stone walls",
+   1778,
+   922,
+   113,
+   88
+  ],
+  [
+   "Stone walls",
+   1680,
+   972,
+   113,
+   88
+  ],
+  [
+   "Stone walls",
+   1571,
+   1023,
+   113,
+   88
+  ],
+  [
+   "Stone walls",
+   1463,
+   1074,
+   113,
+   88
+  ],
+  [
+   "Stone walls",
+   1355,
+   1125,
+   113,
+   88
+  ],
+  [
+   "Stone walls",
+   1306,
+   1151,
+   113,
+   88
+  ],
+  [
+   "Stone walls",
+   1995,
+   820,
+   105,
+   88
+  ],
+  [
+   "Heath",
+   609,
+   364,
+   71,
+   129
+  ],
+  [
+   "Wheelchair siblings",
+   1017,
+   772,
+   85,
+   89
+  ],
+  [
+   "Crowd NPCs",
+   769,
+   432,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   843,
+   399,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   985,
+   335,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   1114,
+   279,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   1188,
+   294,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   1273,
+   316,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   1353,
+   357,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   1438,
+   387,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   1427,
+   502,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   1357,
+   456,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   1242,
+   431,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   1133,
+   417,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   992,
+   735,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   1058,
+   420,
+   74,
+   99
+  ],
+  [
+   "Crowd NPCs",
+   916,
+   390,
+   74,
+   99
+  ],
+  [
+   "Red",
+   509,
+   459,
+   83,
+   87
+  ],
+  [
+   "A&E extraction zone",
+   563,
+   548,
+   163,
+   37
+  ],
+  [
+   "Triage zone",
+   1477,
+   927,
+   163,
+   37
+  ],
+  [
+   "Gate",
+   519,
+   794,
+   156,
+   37
+  ],
+  [
+   "Gate",
+   519,
+   794,
+   156,
+   37
+  ],
+  [
+   "Victims",
+   1490,
+   470,
+   74,
+   67
+  ],
+  [
+   "Victims",
+   1312,
+   372,
+   74,
+   67
+  ],
+  [
+   "Victims",
+   1049,
+   319,
+   74,
+   67
+  ],
+  [
+   "Wheelchair siblings",
+   1022,
+   792,
+   64,
+   68
+  ],
+  [
+   "A&E building",
+   734,
+   112,
+   109,
+   37
+  ],
+  [
+   "Victims",
+   1004,
+   285,
+   109,
+   37
+  ],
+  [
+   "Crowd NPCs",
+   1244,
+   257,
+   109,
+   37
+  ],
+  [
+   "Wheelchair siblings",
+   887,
+   746,
+   109,
+   37
+  ],
+  [
+   "Ambulance stretcher",
+   1327,
+   708,
+   109,
+   37
+  ]
+ ],
+ "groups": [
+  [
+   "People and droids",
+   [
+    "Red",
+    "Heath",
+    "Victims",
+    "Crowd NPCs",
+    "Wheelchair siblings"
+   ]
+  ],
+  [
+   "Zones",
+   [
+    "A&E extraction zone",
+    "Triage zone"
+   ]
+  ],
+  [
+   "Hazards",
+   [
+    "Siblings’ loop",
+    "Pond"
+   ]
+  ],
+  [
+   "Doors and buttons",
+   [
+    "Gate"
+   ]
+  ],
+  [
+   "Obstacles and tools",
+   [
+    "A&E building",
+    "Ambulance stretcher",
+    "Benches",
+    "Metal barricades",
+    "Stone walls"
+   ]
+  ],
+  [
+   "Set pieces",
+   [
+    "Triage tent",
+    "Catkoi fountain",
+    "Trees",
+    "Bushes"
+   ]
+  ]
+ ]
+}

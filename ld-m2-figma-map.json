@@ -1,0 +1,997 @@
+{
+ "id": "mv-m2",
+ "img": "ld-m2-figma-map.png",
+ "size": [
+  2100,
+  1557
+ ],
+ "alt": "A tilting bridge spans a river beside a sloped bank and ambulance.",
+ "note": "From Innovspur UIUX Flow · M3 · Reroute Path · 23 Dec 2026. Select an object or its annotation for details.",
+ "kinds": {
+  "Red": {
+   "t": "droid",
+   "c": "#E2513C",
+   "d": "Gameplay start."
+  },
+  "Start point": {
+   "t": "marker",
+   "c": "#eff8fc",
+   "d": "Ambulance approach and exit."
+  },
+  "Extraction zone": {
+   "t": "trigger",
+   "c": "#7bf499",
+   "d": "Extraction Zone"
+  },
+  "Ambulance": {
+   "t": "marker",
+   "c": "#eff8fc",
+   "d": "The ambulance collects rescued survivors."
+  },
+  "Crowd NPCs": {
+   "t": "npc",
+   "c": "#ffe25b",
+   "d": "Crowd NPCs"
+  },
+  "Victim": {
+   "t": "survivor",
+   "c": "#ffae55",
+   "d": "Victim"
+  },
+  "High walls": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "High Walls (boundary)",
+   "w": "fixed"
+  },
+  "Floating barriers": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Floating Barriers (boundary)",
+   "w": "fixed"
+  },
+  "Floating debris": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Floating debris fallen from bridge"
+  },
+  "Shallow slope": {
+   "t": "terrain",
+   "c": "#88bbc3",
+   "d": "Shallow Slope (traversable)"
+  },
+  "Railing opening": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Opening in bridge railing"
+  },
+  "Overturned trishaw": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Overturned trishaw",
+   "w": "heavy"
+  },
+  "Mobile stalls": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Mobile stalls",
+   "w": "heavy"
+  },
+  "Broken pillar": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Broken pillar",
+   "w": "heavy"
+  },
+  "Bridge platform": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Tilting bridge platform"
+  },
+  "Goods": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Goods that trishaw was carrying",
+   "w": "light"
+  },
+  "Pillar chunks": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Broken pillar chunks"
+  },
+  "Bridge railing": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Bridge railing (propping up cable)",
+   "w": "fixed"
+  },
+  "Cable": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Cable (can be pushed / thrown off)"
+  },
+  "Life buoy": {
+   "t": "tool",
+   "c": "#7eebe9",
+   "d": "Life Bouy",
+   "w": "light"
+  },
+  "Metal barricades": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Metal Barricades",
+   "w": "medium"
+  },
+  "Water current": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Slow water current flow"
+  },
+  "Safety barricades": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Safety Barricades",
+   "w": "fixed"
+  },
+  "Trees": {
+   "t": "decor",
+   "c": "#aecea9",
+   "d": "Riverbank boundary."
+  },
+  "Bench": {
+   "t": "decor",
+   "c": "#aecea9",
+   "d": "Benches beside the stalls."
+  }
+ },
+ "spots": [
+  [
+   "Shallow slope",
+   806,
+   929,
+   1098,
+   559
+  ],
+  [
+   "Bridge platform",
+   409,
+   547,
+   866,
+   622
+  ],
+  [
+   "Floating barriers",
+   1602,
+   781,
+   307,
+   552
+  ],
+  [
+   "Floating barriers",
+   628,
+   293,
+   303,
+   529
+  ],
+  [
+   "Cable",
+   898,
+   525,
+   354,
+   311
+  ],
+  [
+   "Extraction zone",
+   857,
+   1108,
+   405,
+   260
+  ],
+  [
+   "Water current",
+   1435,
+   583,
+   408,
+   230
+  ],
+  [
+   "Cable",
+   507,
+   556,
+   203,
+   337
+  ],
+  [
+   "Ambulance",
+   968,
+   1099,
+   267,
+   246
+  ],
+  [
+   "Overturned trishaw",
+   936,
+   650,
+   189,
+   166
+  ],
+  [
+   "Trees",
+   308,
+   572,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   159,
+   458,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   166,
+   617,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   49,
+   742,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   16,
+   875,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   16,
+   1015,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   166,
+   1111,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   191,
+   1272,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   348,
+   1272,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   537,
+   1272,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   1534,
+   55,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   1233,
+   25,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   1035,
+   43,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   1150,
+   93,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   1783,
+   345,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   1675,
+   411,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   1814,
+   478,
+   147,
+   177
+  ],
+  [
+   "Trees",
+   1834,
+   97,
+   147,
+   177
+  ],
+  [
+   "Railing opening",
+   1115,
+   745,
+   149,
+   157
+  ],
+  [
+   "Metal barricades",
+   360,
+   1115,
+   155,
+   150
+  ],
+  [
+   "Broken pillar",
+   773,
+   801,
+   152,
+   149
+  ],
+  [
+   "Metal barricades",
+   343,
+   958,
+   157,
+   122
+  ],
+  [
+   "Metal barricades",
+   232,
+   1008,
+   157,
+   122
+  ],
+  [
+   "Metal barricades",
+   439,
+   1155,
+   157,
+   122
+  ],
+  [
+   "Safety barricades",
+   843,
+   1331,
+   131,
+   132
+  ],
+  [
+   "Safety barricades",
+   1005,
+   1340,
+   131,
+   132
+  ],
+  [
+   "Safety barricades",
+   1166,
+   1343,
+   131,
+   132
+  ],
+  [
+   "Safety barricades",
+   1484,
+   1231,
+   131,
+   132
+  ],
+  [
+   "Safety barricades",
+   796,
+   1322,
+   131,
+   132
+  ],
+  [
+   "Safety barricades",
+   957,
+   1331,
+   131,
+   132
+  ],
+  [
+   "Safety barricades",
+   1118,
+   1334,
+   131,
+   132
+  ],
+  [
+   "Safety barricades",
+   1278,
+   1223,
+   131,
+   132
+  ],
+  [
+   "Safety barricades",
+   1196,
+   1274,
+   131,
+   132
+  ],
+  [
+   "Safety barricades",
+   1437,
+   1222,
+   131,
+   132
+  ],
+  [
+   "Safety barricades",
+   763,
+   1282,
+   131,
+   132
+  ],
+  [
+   "Safety barricades",
+   667,
+   1246,
+   131,
+   132
+  ],
+  [
+   "Safety barricades",
+   587,
+   1202,
+   131,
+   132
+  ],
+  [
+   "Safety barricades",
+   507,
+   1157,
+   131,
+   132
+  ],
+  [
+   "Mobile stalls",
+   932,
+   509,
+   118,
+   144
+  ],
+  [
+   "Mobile stalls",
+   644,
+   672,
+   118,
+   144
+  ],
+  [
+   "Bench",
+   1008,
+   565,
+   117,
+   117
+  ],
+  [
+   "Cable",
+   630,
+   595,
+   95,
+   134
+  ],
+  [
+   "Floating debris",
+   1511,
+   821,
+   179,
+   71
+  ],
+  [
+   "Shallow slope",
+   1281,
+   1075,
+   179,
+   71
+  ],
+  [
+   "Start point",
+   1256,
+   1378,
+   199,
+   62
+  ],
+  [
+   "Railing opening",
+   1210,
+   885,
+   163,
+   71
+  ],
+  [
+   "Bridge railing",
+   1013,
+   464,
+   163,
+   71
+  ],
+  [
+   "Pillar chunks",
+   819,
+   676,
+   110,
+   101
+  ],
+  [
+   "Floating barriers",
+   646,
+   429,
+   154,
+   71
+  ],
+  [
+   "Pillar chunks",
+   845,
+   751,
+   109,
+   98
+  ],
+  [
+   "Cable",
+   1242,
+   693,
+   150,
+   71
+  ],
+  [
+   "Bridge railing",
+   626,
+   699,
+   99,
+   99
+  ],
+  [
+   "Bridge railing",
+   680,
+   667,
+   99,
+   99
+  ],
+  [
+   "Bridge railing",
+   734,
+   636,
+   99,
+   99
+  ],
+  [
+   "Bridge railing",
+   788,
+   604,
+   99,
+   99
+  ],
+  [
+   "Bridge railing",
+   842,
+   573,
+   99,
+   99
+  ],
+  [
+   "Bridge railing",
+   897,
+   541,
+   99,
+   99
+  ],
+  [
+   "Bridge railing",
+   951,
+   510,
+   99,
+   99
+  ],
+  [
+   "Bridge railing",
+   835,
+   830,
+   99,
+   99
+  ],
+  [
+   "Bridge railing",
+   889,
+   799,
+   99,
+   99
+  ],
+  [
+   "Bridge railing",
+   944,
+   767,
+   99,
+   99
+  ],
+  [
+   "Bridge railing",
+   998,
+   736,
+   99,
+   99
+  ],
+  [
+   "Bridge railing",
+   1106,
+   672,
+   99,
+   99
+  ],
+  [
+   "Bridge railing",
+   1148,
+   649,
+   99,
+   99
+  ],
+  [
+   "Cable",
+   752,
+   670,
+   97,
+   97
+  ],
+  [
+   "Water current",
+   1668,
+   642,
+   131,
+   71
+  ],
+  [
+   "Overturned trishaw",
+   1043,
+   796,
+   127,
+   71
+  ],
+  [
+   "Goods",
+   918,
+   871,
+   127,
+   71
+  ],
+  [
+   "Broken pillar",
+   1100,
+   680,
+   112,
+   73
+  ],
+  [
+   "Crowd NPCs",
+   201,
+   929,
+   72,
+   97
+  ],
+  [
+   "Crowd NPCs",
+   354,
+   861,
+   72,
+   97
+  ],
+  [
+   "Crowd NPCs",
+   300,
+   880,
+   72,
+   97
+  ],
+  [
+   "Crowd NPCs",
+   252,
+   906,
+   72,
+   97
+  ],
+  [
+   "Crowd NPCs",
+   165,
+   991,
+   72,
+   97
+  ],
+  [
+   "Red",
+   713,
+   736,
+   77,
+   81
+  ],
+  [
+   "Mobile stalls",
+   860,
+   488,
+   127,
+   42
+  ],
+  [
+   "Broken pillar",
+   763,
+   908,
+   127,
+   42
+  ],
+  [
+   "Bridge platform",
+   1262,
+   615,
+   127,
+   42
+  ],
+  [
+   "Floating debris",
+   1305,
+   501,
+   75,
+   69
+  ],
+  [
+   "Victim",
+   885,
+   770,
+   73,
+   66
+  ],
+  [
+   "Victim",
+   908,
+   638,
+   73,
+   66
+  ],
+  [
+   "Victim",
+   1103,
+   613,
+   73,
+   66
+  ],
+  [
+   "Life buoy",
+   827,
+   1030,
+   69,
+   69
+  ],
+  [
+   "Pillar chunks",
+   691,
+   846,
+   101,
+   42
+  ],
+  [
+   "Start point",
+   721,
+   1226,
+   107,
+   37
+  ],
+  [
+   "Extraction zone",
+   756,
+   1276,
+   107,
+   37
+  ],
+  [
+   "High walls",
+   1082,
+   332,
+   107,
+   37
+  ],
+  [
+   "Life buoy",
+   858,
+   1004,
+   107,
+   37
+  ],
+  [
+   "Metal barricades",
+   299,
+   1041,
+   107,
+   37
+  ],
+  [
+   "Safety barricades",
+   699,
+   1472,
+   107,
+   37
+  ],
+  [
+   "Floating debris",
+   1555,
+   962,
+   62,
+   58
+  ],
+  [
+   "Goods",
+   937,
+   717,
+   59,
+   60
+  ],
+  [
+   "Goods",
+   1067,
+   622,
+   59,
+   60
+  ],
+  [
+   "Goods",
+   1067,
+   622,
+   59,
+   60
+  ],
+  [
+   "Pillar chunks",
+   854,
+   794,
+   59,
+   60
+  ],
+  [
+   "Victim",
+   1106,
+   576,
+   91,
+   38
+  ],
+  [
+   "Crowd NPCs",
+   153,
+   882,
+   93,
+   37
+  ],
+  [
+   "Pillar chunks",
+   906,
+   829,
+   60,
+   56
+  ],
+  [
+   "Floating debris",
+   1250,
+   999,
+   56,
+   45
+  ],
+  [
+   "Pillar chunks",
+   917,
+   829,
+   54,
+   43
+  ],
+  [
+   "Pillar chunks",
+   913,
+   854,
+   54,
+   43
+  ],
+  [
+   "Goods",
+   951,
+   703,
+   51,
+   38
+  ],
+  [
+   "Goods",
+   1081,
+   608,
+   51,
+   38
+  ]
+ ],
+ "groups": [
+  [
+   "People and droids",
+   [
+    "Red",
+    "Crowd NPCs",
+    "Victim"
+   ]
+  ],
+  [
+   "Zones",
+   [
+    "Start point",
+    "Extraction zone",
+    "Ambulance"
+   ]
+  ],
+  [
+   "Hazards",
+   [
+    "Floating debris",
+    "Railing opening",
+    "Bridge platform",
+    "Cable",
+    "Water current"
+   ]
+  ],
+  [
+   "Getting around",
+   [
+    "Shallow slope"
+   ]
+  ],
+  [
+   "Obstacles and tools",
+   [
+    "High walls",
+    "Floating barriers",
+    "Overturned trishaw",
+    "Mobile stalls",
+    "Broken pillar",
+    "Goods",
+    "Pillar chunks",
+    "Bridge railing",
+    "Life buoy",
+    "Metal barricades",
+    "Safety barricades"
+   ]
+  ],
+  [
+   "Set pieces",
+   [
+    "Trees",
+    "Bench"
+   ]
+  ]
+ ]
+}

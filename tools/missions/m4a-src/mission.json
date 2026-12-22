@@ -1,9 +1,9 @@
 {
   "id": "m4a",
   "name": "M4A · Crash Logs",
-  "place": "Jambu Street / Riverside Park",
+  "place": "HDB / Two flats",
   "spawn": [
-    540,
-    805
+    151,
+    450
   ]
 }

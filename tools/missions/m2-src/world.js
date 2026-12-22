@@ -46,13 +46,13 @@ function newState(){
   R_("ambulance","Ambulance",940,1170,120,58,"#F2D33B")];
  for(const o of obs)if(o.push)o.home={x:o.x,y:o.y,area:1};
  const V=(id,name,x,y,state,conds,extra)=>Object.assign({id,name,x,y,state,conds,treated:[],extracted:false,lost:false,tag:false,known:false,settle:0,clues:{},kind:"victim",dr:0,water:false,buoy:false,hurt:0},extra||{});
- const crowd=[[170,1080],[230,1120],[300,1090],[360,1140],[190,1190],[270,1230],[340,1210],[400,1260],[180,1300],[250,1340],[320,1320],[390,1360]].map((p,i)=>({x:p[0],y:p[1],hx:p[0],hy:p[1],ag:i===3||i===8?.8:.15+Math.random()*.2,tx:null,ty:null,tag:false,label:"Crowd"}));
+ const crowd=[[170,1080],[230,1120],[300,1090],[360,1140],[190,1190]].map((p,i)=>({x:p[0],y:p[1],hx:p[0],hy:p[1],ag:i===3||i===8?.8:.15+Math.random()*.2,tx:null,ty:null,tag:false,label:"Crowd"}));
  return {
   t:0,time:0,clock:0,over:false,started:false,
   P:{x:840,y:1320,vx:0,vy:0,face:{x:0,y:-1},dashT:0,dashCD:0,wl:0,carry:null,ext:false,buoy:false,grip:null,stun:0},
   d:"red",party:["red","cam"],D:{red:{hp:100,ab:100,on:false},cam:{hp:100,ab:100,on:false},crab:{hp:100,ab:100,on:false}},
   obs,crowd,crowdState:"pen",crowdT:0,crowdSpot:0,stunCD:0,slideCD:0,tilt:0,
-  debris:[[300,420],[760,560],[1120,760],[1450,900],[980,400]].map(p=>({x:p[0],y:p[1],w:44,h:30,tag:false,label:"Floating debris"})),
+  debris:[[1120,760],[1450,900],[980,400]].map(p=>({x:p[0],y:p[1],w:44,h:30,tag:false,label:"Floating debris"})),
   marks:[{label:"Opening in the bridge railing",x:880,y:780,tag:false},{label:"Shallow slope (the only way out of the river)",x:1350,y:1000,tag:false},
    {label:"Floating barrier (boundary)",x:1690,y:660,tag:false},{label:"Floating barrier (boundary)",x:130,y:660,tag:false},{label:"High walls (boundary)",x:1100,y:330,tag:false},{label:"Slow water current",x:1250,y:640,tag:false}],
   vic:[

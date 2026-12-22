@@ -1,0 +1,710 @@
+{
+ "id": "mv-m1f",
+ "img": "ld-m1f-figma-map.png",
+ "size": [
+  2100,
+  1753
+ ],
+ "alt": "A flat with two bedrooms, a smoking socket, a family member and an extraction point in the corridor.",
+ "note": "From Innovspur UIUX Flow · M1 · Firing Up · 23 Dec 2026. Select an object or its annotation for details.",
+ "kinds": {
+  "Extraction zone": {
+   "t": "trigger",
+   "c": "#7bf499",
+   "d": "Extraction zone"
+  },
+  "Start / End": {
+   "t": "marker",
+   "c": "#eff8fc",
+   "d": "Cutscene: Players enter from off-screen towards HDB entrance, passing extraction zone. Safety barricades start open, will close shut once off screen"
+  },
+  "Red": {
+   "t": "droid",
+   "c": "#E2513C",
+   "d": "Gameplay start."
+  },
+  "Safety barricades": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Safety Barricades",
+   "w": "fixed"
+  },
+  "Walls": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Walls",
+   "w": "fixed"
+  },
+  "Front door": {
+   "t": "door",
+   "c": "#7eebe9",
+   "d": "The entrance from the HDB corridor."
+  },
+  "Closed bedroom": {
+   "t": "door",
+   "c": "#7eebe9",
+   "d": "Door (closed at first)"
+  },
+  "Open bedroom": {
+   "t": "door",
+   "c": "#7eebe9",
+   "d": "Door (open)"
+  },
+  "Kitchen counter": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Kitchen counter",
+   "w": "fixed"
+  },
+  "Fridge": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Fridge",
+   "w": "fixed"
+  },
+  "Fire extinguisher": {
+   "t": "tool",
+   "c": "#7eebe9",
+   "d": "Fire extinguisher",
+   "w": "light"
+  },
+  "Clutter": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Clutter",
+   "w": "light"
+  },
+  "Dining table": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Dining Table",
+   "w": "heavy"
+  },
+  "Plants": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Plants"
+  },
+  "Sofa": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Sofa",
+   "w": "heavy"
+  },
+  "TV": {
+   "t": "decor",
+   "c": "#aecea9",
+   "d": "TV"
+  },
+  "Bed": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Bed",
+   "w": "fixed"
+  },
+  "Computer desk": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Desks in the two bedrooms.",
+   "w": "fixed"
+  },
+  "Cabinets": {
+   "t": "obstacle",
+   "c": "#d4b69b",
+   "d": "Storage along the walls.",
+   "w": "fixed"
+  },
+  "Hazard NPC": {
+   "t": "npc",
+   "c": "#ffe25b",
+   "d": "Hazard NPC: Will walk in figure-eight around living room non-stop until both victims are out of smoke / until fire reaches dining table (will run out of map after), can stun player"
+  },
+  "Figure-eight route": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "The family member loops around the living room."
+  },
+  "Victim 1": {
+   "t": "survivor",
+   "c": "#ffae55",
+   "d": "Victim 1: Burns from trying to save victim 2, retreated into bedroom to hide from smoke. Will tell player to save victim 2 first (triage, floating dialogue)"
+  },
+  "Victim 2": {
+   "t": "survivor",
+   "c": "#ffae55",
+   "d": "Victim 2: Cardiac arrest from smoke inhalation"
+  },
+  "Fire source": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Fire Source: Power socket short circuited due to power plant electrical surge"
+  },
+  "Fire path": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Fire Path: Travels along the room, jumping onto flammable surfaces (bed, desk, cabinet, door, plants, dining table, sofa, rug, TV)"
+  },
+  "Smoke": {
+   "t": "hazard",
+   "c": "#ff7970",
+   "d": "Smoke: Spreads from fire source outwards, following fire path. At start of mission already has spread to cover 2 bedroom doors"
+  }
+ },
+ "spots": [
+  [
+   "Fire path",
+   951,
+   584,
+   725,
+   438
+  ],
+  [
+   "Smoke",
+   904,
+   714,
+   802,
+   342
+  ],
+  [
+   "Figure-eight route",
+   826,
+   547,
+   402,
+   245
+  ],
+  [
+   "Walls",
+   623,
+   1004,
+   431,
+   116
+  ],
+  [
+   "Walls",
+   264,
+   688,
+   208,
+   233
+  ],
+  [
+   "Computer desk",
+   1414,
+   556,
+   226,
+   198
+  ],
+  [
+   "Computer desk",
+   1376,
+   887,
+   226,
+   198
+  ],
+  [
+   "Start / End",
+   1073,
+   1276,
+   253,
+   176
+  ],
+  [
+   "Bed",
+   1252,
+   544,
+   248,
+   165
+  ],
+  [
+   "Bed",
+   1700,
+   839,
+   248,
+   165
+  ],
+  [
+   "Sofa",
+   944,
+   487,
+   195,
+   195
+  ],
+  [
+   "Extraction zone",
+   497,
+   1032,
+   237,
+   152
+  ],
+  [
+   "Hazard NPC",
+   543,
+   490,
+   255,
+   138
+  ],
+  [
+   "Fire path",
+   1564,
+   978,
+   251,
+   134
+  ],
+  [
+   "Dining table",
+   859,
+   611,
+   182,
+   178
+  ],
+  [
+   "Victim 1",
+   1403,
+   453,
+   301,
+   103
+  ],
+  [
+   "TV",
+   1105,
+   430,
+   171,
+   171
+  ],
+  [
+   "TV",
+   1508,
+   733,
+   171,
+   171
+  ],
+  [
+   "Smoke",
+   1349,
+   1100,
+   211,
+   134
+  ],
+  [
+   "Kitchen counter",
+   1057,
+   789,
+   148,
+   158
+  ],
+  [
+   "Kitchen counter",
+   1156,
+   846,
+   148,
+   158
+  ],
+  [
+   "Kitchen counter",
+   979,
+   903,
+   148,
+   158
+  ],
+  [
+   "Kitchen counter",
+   880,
+   960,
+   148,
+   158
+  ],
+  [
+   "Cabinets",
+   1389,
+   709,
+   148,
+   158
+  ],
+  [
+   "Cabinets",
+   1423,
+   945,
+   148,
+   158
+  ],
+  [
+   "Cabinets",
+   595,
+   643,
+   148,
+   158
+  ],
+  [
+   "Cabinets",
+   497,
+   701,
+   148,
+   158
+  ],
+  [
+   "Fire source",
+   1720,
+   831,
+   196,
+   91
+  ],
+  [
+   "Front door",
+   439,
+   833,
+   121,
+   121
+  ],
+  [
+   "Victim 2",
+   1538,
+   734,
+   196,
+   68
+  ],
+  [
+   "Cabinets",
+   815,
+   818,
+   108,
+   116
+  ],
+  [
+   "Safety barricades",
+   294,
+   802,
+   106,
+   106
+  ],
+  [
+   "Safety barricades",
+   855,
+   1128,
+   106,
+   106
+  ],
+  [
+   "Safety barricades",
+   227,
+   836,
+   106,
+   106
+  ],
+  [
+   "Safety barricades",
+   788,
+   1162,
+   106,
+   106
+  ],
+  [
+   "Safety barricades",
+   161,
+   869,
+   106,
+   106
+  ],
+  [
+   "Safety barricades",
+   722,
+   1196,
+   106,
+   106
+  ],
+  [
+   "Plants",
+   1254,
+   740,
+   81,
+   127
+  ],
+  [
+   "Plants",
+   1098,
+   652,
+   81,
+   127
+  ],
+  [
+   "Open bedroom",
+   1203,
+   807,
+   62,
+   163
+  ],
+  [
+   "Fridge",
+   815,
+   893,
+   70,
+   138
+  ],
+  [
+   "Closed bedroom",
+   1185,
+   660,
+   55,
+   163
+  ],
+  [
+   "Fire source",
+   1633,
+   813,
+   91,
+   91
+  ],
+  [
+   "Clutter",
+   855,
+   881,
+   83,
+   83
+  ],
+  [
+   "Clutter",
+   937,
+   789,
+   83,
+   83
+  ],
+  [
+   "Clutter",
+   925,
+   890,
+   83,
+   83
+  ],
+  [
+   "Closed bedroom",
+   1226,
+   630,
+   106,
+   62
+  ],
+  [
+   "Open bedroom",
+   1129,
+   830,
+   106,
+   62
+  ],
+  [
+   "Cabinets",
+   1639,
+   860,
+   76,
+   85
+  ],
+  [
+   "Hazard NPC",
+   795,
+   622,
+   68,
+   95
+  ],
+  [
+   "Extraction zone",
+   543,
+   1065,
+   164,
+   37
+  ],
+  [
+   "Fire extinguisher",
+   625,
+   966,
+   128,
+   47
+  ],
+  [
+   "Victim 1",
+   1372,
+   643,
+   80,
+   73
+  ],
+  [
+   "Victim 2",
+   1468,
+   777,
+   80,
+   73
+  ],
+  [
+   "Start / End",
+   242,
+   951,
+   115,
+   48
+  ],
+  [
+   "Safety barricades",
+   103,
+   843,
+   115,
+   48
+  ],
+  [
+   "Kitchen counter",
+   1016,
+   1052,
+   115,
+   48
+  ],
+  [
+   "Red",
+   527,
+   836,
+   72,
+   75
+  ],
+  [
+   "Plants",
+   1224,
+   752,
+   57,
+   90
+  ],
+  [
+   "Dining table",
+   831,
+   552,
+   81,
+   48
+  ],
+  [
+   "Fire path",
+   1576,
+   875,
+   57,
+   57
+  ],
+  [
+   "Fire path",
+   1476,
+   917,
+   57,
+   57
+  ],
+  [
+   "Fire path",
+   1307,
+   945,
+   57,
+   57
+  ],
+  [
+   "Fridge",
+   702,
+   927,
+   75,
+   36
+  ],
+  [
+   "Fire extinguisher",
+   753,
+   969,
+   34,
+   74
+  ],
+  [
+   "Plants",
+   1247,
+   718,
+   79,
+   31
+  ],
+  [
+   "Sofa",
+   928,
+   477,
+   62,
+   32
+  ],
+  [
+   "TV",
+   1098,
+   430,
+   62,
+   32
+  ],
+  [
+   "Bed",
+   1320,
+   533,
+   62,
+   32
+  ],
+  [
+   "Clutter",
+   843,
+   830,
+   73,
+   27
+  ],
+  [
+   "Walls",
+   173,
+   725,
+   69,
+   24
+  ]
+ ],
+ "groups": [
+  [
+   "People and droids",
+   [
+    "Red",
+    "Hazard NPC",
+    "Victim 1",
+    "Victim 2"
+   ]
+  ],
+  [
+   "Zones",
+   [
+    "Extraction zone",
+    "Start / End"
+   ]
+  ],
+  [
+   "Hazards",
+   [
+    "Figure-eight route",
+    "Fire source",
+    "Fire path",
+    "Smoke"
+   ]
+  ],
+  [
+   "Doors and buttons",
+   [
+    "Front door",
+    "Closed bedroom",
+    "Open bedroom"
+   ]
+  ],
+  [
+   "Obstacles and tools",
+   [
+    "Safety barricades",
+    "Walls",
+    "Kitchen counter",
+    "Fridge",
+    "Fire extinguisher",
+    "Clutter",
+    "Dining table",
+    "Plants",
+    "Sofa",
+    "Bed",
+    "Computer desk",
+    "Cabinets"
+   ]
+  ],
+  [
+   "Set pieces",
+   [
+    "TV"
+   ]
+  ]
+ ]
+}

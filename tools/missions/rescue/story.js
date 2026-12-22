@@ -1,5 +1,5 @@
 const helpOpen=()=>$("help").classList.contains("show");
-const playable=()=>S.started&&!S.over&&!S.dlg.length&&!S.menu&&!S.mg&&!helpOpen();
+const playable=()=>S.started&&!S.arrival&&!S.over&&!S.dlg.length&&!S.menu&&!S.mg&&!helpOpen();
 function closeHelp(){$("help").classList.remove("show");cv.focus()}
 $("guide").onclick=$("bHelp").onclick=()=>{$("help").classList.add("show");resetInput()};
 $("resume").onclick=$("hideHelp").onclick=closeHelp;

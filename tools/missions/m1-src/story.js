@@ -10,7 +10,7 @@ function finishMission(){
  if(S.over)return;S.over=true;
  say([["heath","That’s everyone from the queue. Thank you, Red."],["heath","The hospital can’t take everyone. Go out there and help people in the field, before they ever need to come here."],["cam","Let’s go!"]],showEnd);
 }
-function openFront(){const f=S.obs.find(o=>o.id==="front");f.gone=true;S.F.front=true;toast("The nurse opened the front of the queue.",3)}
+function openFront(){const f=S.obs.find(o=>o.id==="front");f.gone=true;S.F.front=true;toast("The front of the queue is open.",3)}
 function lockNurse(){
  S.F.locked=true;S.obs.find(o=>o.id==="thirsty").gone=false;S.nurse.state="locked";
  say([["nurse","Hey, let go! Sir, I need to get through."],["thirsty","Water… I need water first. I’m not letting go until I get some."],["red","He’s blocking the back of the queue. Maybe I can find him a drink."]]);
@@ -49,7 +49,6 @@ function context(){
  const th=S.obs.find(o=>o.id==="thirsty");
  if(!r.e&&!th.gone&&dist(ctr(th),P)<64)r.e=P.cup?"Give water":"Talk";
  if(!r.e&&S.nurse.state!=="inside"&&dist(S.nurse,P)<55)r.e="Talk";
- if(!r.e&&!P.cup&&dist(ctr(S.obs.find(o=>o.id==="cooler")),P)<64)r.e="Get water";
  if(!r.e&&dist(S.heath,P)<60)r.e="Talk";
  if(!r.e&&nearNuis())r.e="Talk";
  return r;
@@ -110,7 +109,7 @@ function carry(){
  const v=nearVictim();if(!v)return;
  if(v.state==="agitated"){v.known=true;toast(`${v.name} is too agitated to be picked up. Calm them first.`);return}
  if(S.M.tentFirst===null)S.M.tentFirst=S.zones[1].tag;
- if(!S.F.firstPick){S.F.firstPick=true;if(S.nurse.state==="inside")S.nurse.state="front"}
+ if(!S.F.firstPick){S.F.firstPick=true;openFront()}
  P.carry=v;v.walk=false;if(S.d!=="red")D().on=false;
 }
 function extract(v,z){

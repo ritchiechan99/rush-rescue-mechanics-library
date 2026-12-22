@@ -18,6 +18,7 @@ function moveAxis(dx,dy){
 function update(dt){
  if(!S.started||S.over||helpOpen()||S.dlg.length||document.hidden||window.previewPaused)return;
  if(S.toastT>0&&(S.toastT-=dt)<=0)$("toast").classList.remove("show");
+ if(S.arrival){S.arrival=Math.max(0,S.arrival-dt);S.P.x=MAP.spawn[0]+862*S.arrival/1.85;if(!S.arrival)S.P.face=pt(0,-1);return}
  if(S.mg){stepMg(dt);return}
  if(S.menu)return;
  S.t+=dt;S.time+=dt;S.hurt=Math.max(0,S.hurt-dt);

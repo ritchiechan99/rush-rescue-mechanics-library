@@ -5,12 +5,12 @@ function showEnd(){
  const T=[
   ["Purposeful",tick(M.tentFirst!==false&&M.wrongZone===0,`${M.tentFirst===false?"Picked someone up before finding the triage tent.":"Found the triage tent before picking anyone up."} ${M.wrongZone?M.wrongZone+" victim"+(M.wrongZone>1?"s":"")+" taken to the wrong place.":"Every victim went to the right place."}`)],
   ["Alert",tick(M.minHp>=40&&M.maxWl<3&&M.stuns<=2,`Lowest droid health ${Math.max(0,Math.round(M.minHp))}, stunned ${M.stuns} time${M.stuns===1?"":"s"} (wheelchair siblings ${M.sibHits}), most waterlogged stacks ${Math.ceil(M.maxWl)}.`)],
-  ["Resourceful",tick(M.talkedNurse||M.water,`${M.talkedNurse?"Talked to the nurse.":"Did not talk to the nurse."} ${M.water?"Fetched water for the thirsty patient.":""}`)],
+  ["Resourceful",tick(M.tags>0,"Objects tagged · "+M.tags)],
   ["Thorough",tick(M.tags>=20,`Tagged ${M.tags} things.`)],
-  ["Savvy",tick(M.pondT<6,`${Math.round(M.pondT)}s spent in the pond. ${M.calmed+M.chased} nosy bystander${M.calmed+M.chased===1?"":"s"} dealt with.`)]];
+  ["Savvy",tick(M.pondT<6,Math.round(M.pondT)+"s spent in the pond.")]];
  const lean=(a,b,x,y)=>a===b?"No lean yet":a>b?x:y;
  const PT=[["Social vs Direct",lean(M.social,M.direct,"Social: talked people round","Direct: pushed people around")],
-  ["Brave vs Cautious",M.pushedPen&&!M.water?"Brave: pushed into the barricades":M.water?"Cautious: solved the thirsty patient with water":"No lean yet"],
+  ["Brave vs Cautious",M.pushedPen?"Pushed the barricades":"No lean yet"],
   ["Kind vs Pragmatic",lean(M.kind,M.prag,"Kind: calmed people down","Pragmatic: moved people on")]];
  const el=$("end");
  el.innerHTML=`<h2>Mission complete · Diagnostic Scan</h2><p class="small">Lo-fi debrief. How each trait is judged here is a stand-in.</p>

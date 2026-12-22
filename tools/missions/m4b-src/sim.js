@@ -1,10 +1,13 @@
 function tick(dt){
- if(S.time>=240){finish(false,"The arena round ended before everyone reached the lobby.");return}
- if(!S.lit&&S.time>=180&&!S.fault){S.fault=true;toast("Lighting fault · lasers are cycling!",3)}
- if(!lasersOn())return;
- let p=S.P;
- for(let [x,y,u,v] of S.beams){
- let a=u-x,b=v-y,r=Math.max(0,Math.min(1,((p.x-x)*a+(p.y-y)*b)/(a*a+b*b)));
- if(Math.hypot(p.x-x-a*r,p.y-y-b*r)<16){hurt(6,"Laser contact · find the switch");break}
+ const p=S.P;
+ S.level=Math.min(1,Math.max(0,S.level+dt*(S.left?.008:-.058)));
+ if(S.float&&(S.float.extracted||!wet(S.float.x,S.float.y)&&!p.carry)){S.float=null;S.ring=true;S.uses++;toast("The buoy is ready to use again.")}
+ S.hit=Math.max(0,S.hit-dt);
+ for(let d of S.debris){
+  d.t=(d.t+dt*.069)%1;d.x=816-820*d.t;d.y=riverY(d.x)+44*Math.sin(d.t*13.6);
+  if(!S.hit&&!bridge(p.x,p.y)&&near(d,33)&&!active("crab")){S.hit=2;p.stun=.37;S.hits++;hurt(7,"Floating debris · use Grip or cross on the bridge.")}
+ }
+ for(let v of S.vic)if(!v.extracted&&v!==p.carry&&inHazard(v)&&v.y>355&&v.x>398){
+  v.x=Math.min(960,v.x+dt*1.75);v.y=Math.min(807,v.y+dt*2.3)
  }
 }

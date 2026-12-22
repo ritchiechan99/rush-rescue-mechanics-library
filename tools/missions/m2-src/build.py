@@ -1,7 +1,7 @@
 import sys,os
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..')
-src=open(os.path.join(ROOT,'tutorial.html')).read()
-R=lambda f:open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f)).read()
+src=open(os.path.join(ROOT,'tutorial.html'),encoding='utf-8').read()
+R=lambda f:open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f),encoding='utf-8').read()
 def cut(s,a,b,new):
     i=s.index(a);j=s.index(b,i)
     return s[:i]+new+s[j:]
@@ -29,11 +29,18 @@ s=rep(s,'<button type="button" data-d="cam" style="--c:#6FD3C2" aria-pressed="fa
 s=rep(s,'<span>Cam</span><i><b id="pb-cam"></b></i></button>','<span>Cam</span><i><b id="pb-cam"></b></i></button>\n  <button type="button" id="pcrab" data-d="crab" style="--c:#FFB066" aria-pressed="false" hidden><kbd>3</kbd><span class="dot"><img src="head-crab.png" alt=""></span><span>Crab</span><i><b id="pb-crab"></b></i></button>')
 s=rep(s,'window.__tut=','window.__m2=')
 s=rep(s,',set:(x,y)=>{S.P.x=x;S.P.y=y}',',set:(x,y)=>{S.P.x=x;S.P.y=y},context,startTilt,letGo')
-s=rep(s,'<title>Rush Rescue · Tutorial prototype</title>','<title>Rush Rescue · Level 2 prototype</title>')
-s=rep(s,'aria-label="The tutorial mission, seen from above"','aria-label="Mission 2, the river crossing, seen from above"')
+s=rep(s,'<title>Rush Rescue · Tutorial prototype</title>','<title>Rush Rescue · M3 prototype</title>')
+s=rep(s,'aria-label="The tutorial mission, seen from above"','aria-label="Mission 3, the river crossing, seen from above"')
 s=rep(s,'title="Put the movable objects in this room back where they started"','title="Put the movable objects back where they started"')
 s=rep(s,'x.fillText("Tutorial: the first good round revives. The campaign draws from a marble bag.",210,272)','x.fillText("Stand-in: the first good round revives. The campaign draws from a marble bag.",210,272)')
 i=s.index('<div class="panel show" id="start">');j=s.index('<div class="panel" id="end"></div>')
 s=s[:i]+R('panels.html')+'\n'+s[j:]
-open(os.path.join(ROOT,'m2.html'),'w').write(s)
+# Bundle the existing portrait images for offline play.
+from pathlib import Path
+import base64,json
+heads={k:"data:image/png;base64,"+base64.b64encode((Path(ROOT)/("head-"+k+".png")).read_bytes()).decode("ascii") for k in ["red","cam","crab"]}
+for k,value in heads.items(): s=s.replace("head-"+k+".png",value)
+s=s.replace("const IMG={};","const HEADS="+json.dumps(heads)+",IMG={};").replace('"head-"+k+".png"',"HEADS[k]")
+for expr in ["w.img","k"]: s=s.replace("head-$"+"{"+expr+"}.png","$"+"{HEADS["+expr+"]}")
+open(os.path.join(ROOT,'m2.html'),'w',encoding='utf-8').write(s)
 print("ok",len(s))

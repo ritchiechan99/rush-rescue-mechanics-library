@@ -104,7 +104,7 @@ function update(dt){
  for(const k of S.party){const dd=S.D[k];if(dd.on&&k===S.d){dd.ab-=C.drain*dt;if(dd.ab<=0){dd.ab=0;dd.on=false;toast(k==="red"?"The aura ran out.":"The highlight ran out.")}}else dd.ab=Math.min(100,dd.ab+C.recharge*dt)}
  for(const v of S.vic){if(v.state!=="agitated"||v.extracted)continue;
   if(S.d==="red"&&d.on&&dist(v,P)<C.aura){v.settle+=dt;if(v.settle>=C.settle){v.state="normal";v.known=true;v.walk=false;toast(`${v.name} has calmed down.`)}}else v.settle=Math.max(0,v.settle-dt*.5)}
- updateCrowd(dt);updateSiblings(dt);updateNurse(dt);updateNuis(dt);
+ updateCrowd(dt);updateSiblings(dt);
  // pushing a barricade of the queue out of place for a few seconds lets the crowd out
  if(!S.F.escaped){const moved=S.obs.some(o=>o.pen&&!o.gone&&o.id!=="front"&&Math.hypot(o.x-o.home.x,o.y-o.home.y)>45*K);S.penOpenT=moved?(S.penOpenT||0)+dt:0;if(S.penOpenT>3)escape("You opened a gap in the barricades and the crowd is pouring out!")}
  if(d.hp<100)d.hp=Math.min(100,d.hp+(zoneAt(P.x,P.y)?6:1)*dt);
@@ -113,7 +113,7 @@ function update(dt){
  for(const p of S.parts)p.t+=dt;S.parts=S.parts.filter(p=>p.t<1);
  if(S.toastT>0){S.toastT-=dt;if(S.toastT<=0)$("toast").classList.remove("show")}
 }
-function taggables(){const o=S.obs.filter(o=>o.tag!==undefined);return [...S.vic,...S.zones,S.nurse,S.sib,...S.nuis.filter(n=>n.state!=="away"),...o]}
+function taggables(){const o=S.obs.filter(o=>o.tag!==undefined);return [...S.vic,...S.zones,S.sib,...S.nuis.filter(n=>n.state!=="away"),...o]}
 function knockout(){
  const P=S.P,d=D();S.M.ko++;
  if(P.carry){P.carry.x=P.x;P.carry.y=P.y;P.carry=null}

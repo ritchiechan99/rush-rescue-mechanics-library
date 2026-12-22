@@ -1,11 +1,18 @@
 function setup(s){
- s.zones=[zone(228,692,"Triage")];s.vic=[victim("Resident A",981,123,null,"unconscious"),victim("Resident B",373,143,"burn")];
- s.door=rect(308,318,100,17,"door");s.ext=pt(68,459);s.heat=0;s.smoke=155;s.spread=0;s.next=2;s.pace=0;s.pacer=pt(648,580);s.slow=0;s.bump=0;
- s.boxes=[rect(49,439,45,44,"box"),rect(99,443,45,44,"box"),rect(97,493,48,44,"box")];s.boxes.forEach(b=>b.push=true);
- s.obs=[rect(0,318,308,17),s.door,rect(408,318,311,17),rect(842,318,238,17),rect(492,0,16,318),rect(0,765,170,15),rect(302,765,778,15),rect(260,335,16,152),rect(0,635,127,15),rect(28,355,180,45,"desk"),rect(52,54,112,173,"bed"),rect(571,63,117,164,"bed"),rect(767,44,114,49,"desk"),rect(982,226,89,69,"desk"),rect(389,545,135,70,"desk"),rect(796,538,135,74,"sofa"),rect(799,682,128,23,"desk"),...s.boxes];
- s.fires=[[712,52,"Socket"],[653,177,"Bed"],[843,95,"Desk"],[977,259,"Cabinet"],[817,324,"Door"],[966,410,"Plant"],[487,583,"Dining table"],[865,571,"Sofa"],[745,652,"Rug"],[858,688,"TV"]].map(([x,y,n],i)=>({x,y,n,on:i<2}));
+ s.arrival=1.85;s.P.x=1099;s.P.face=pt(-1,0);
+ s.zones=[{...zone(325,814,"Extraction"),r:59}];
+ s.vic=[victim("2 · Resident",813,514,null,"unconscious"),victim("1 · Resident",836,212,"burn")];
+ s.door=rect(653,235,18,108,"door");s.ext=pt(363,690);s.heat=0;s.smoke=268;s.spread=0;s.next=2;s.pace=0;s.pacer=pt(95,280);s.slow=0;s.bump=0;
+ s.boxes=[rect(416,592,39,39,"box"),rect(474,581,39,39,"box"),rect(493,636,39,39,"box")];
+ s.boxes.forEach(b=>b.push=true);
+ s.obs=[rect(0,720,185,18),rect(299,720,781,18),rect(653,0,18,235),s.door,rect(653,343,18,115),rect(653,580,18,140),rect(671,366,409,17),
+ rect(18,52,158,45,"desk"),rect(311,92,158,66,"sofa"),rect(525,41,83,28,"desk"),rect(211,269,106,75,"desk"),
+ rect(364,520,227,37,"desk"),rect(566,557,25,130,"desk"),rect(311,603,57,63,"machine"),
+ rect(697,35,116,132,"bed"),rect(917,69,116,60,"desk"),rect(703,407,102,35,"desk"),
+ rect(919,441,110,124,"bed"),rect(866,635,124,44,"desk"),rect(743,636,76,44,"desk"),...s.boxes];
+ s.fires=[[1030,615,"Socket"],[967,533,"Bed"],[923,642,"Desk"],[791,637,"Cabinet"],[658,564,"Door"],[601,452,"Plants"],[295,307,"Dining table"],[399,145,"Sofa"],[483,190,"Rug"],[575,58,"TV"]].map(([x,y,n],i)=>({x,y,n,on:i<2}));
 }
-function loopPt(t){return pt(660+330*Math.cos(t),579+110*Math.sin(2*t))}
-const passable=()=>true,velocity=pt;
+function loopPt(t){return pt(352+263*Math.cos(t),308+115*Math.sin(2*t))}
+const passable=(x,y)=>y<738||(x>115&&x<647),velocity=pt;
 function inHazard(v){return S.fires.some(f=>f.on&&dist(f,v)<37)?"fire":null}
 function hiddenExt(){return S.boxes.some(o=>!o.gone&&circRect(S.ext.x,S.ext.y,9,o))}
