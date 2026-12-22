@@ -1,0 +1,9 @@
+{
+  "id": "m5",
+  "name": "M5 · Factory Reset",
+  "place": "Jambu Street / Factory",
+  "spawn": [
+    539,
+    839
+  ]
+}
