@@ -1576,7 +1576,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
 <body>
 <div class="shell">
   <nav class="lib" aria-label="Mechanics library">
-    <div class="brand"><b>Rush Rescue</b><span>Mechanics library</span><small class="siteupd" title="When this page was last updated">Updated 22 Dec, 11:24 PM SGT</small></div>
+    <div class="brand"><b>Rush Rescue</b><span>Mechanics library</span><small class="siteupd" title="When this page was last updated">Updated 23 Dec, 12:13 AM SGT</small></div>
     <div class="libsearch" role="search">
       <input type="search" id="libQ" placeholder="Search" aria-label="Search the library: pages and what is in them" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd>
       <div class="libres" id="libRes" hidden></div>
@@ -7766,7 +7766,11 @@ window.protoHud=function(rootId,cfg){
       +'<button type="button" class="mv-ui mv-open" aria-expanded="true" aria-controls="'+id+'-legend">Legend</button><div class="mv-ui mv-legend" id="'+id+'-legend"><div class="mv-legend-top"><h4>What is on this map</h4><button type="button" class="mv-clear" hidden>Clear</button></div><p class="mv-how">Hover over or tap anything on the map to see what it is. Pick a name here to light it up.</p>'
       +lg+'<p class="mv-note">'+c.note+'</p></div><div class="mv-ui mv-about" role="status" hidden></div><div class="mv-ui mv-hint">Click a thing to zoom to it · scroll or pinch to zoom · drag to move</div><div class="mv-tip" role="status" hidden></div></div></div>'}
   document.querySelectorAll("script.mv-data").forEach(function(s){
-    try{const t=document.createElement("template");t.innerHTML=build(JSON.parse(s.textContent));s.replaceWith(t.content)}
+    try{const t=document.createElement("template");t.innerHTML=build(JSON.parse(s.textContent));
+      /* until a board's picture is in the repo, show a note instead of a broken image */
+      const mv=t.content.querySelector(".mv"),im=mv&&mv.querySelector("img");
+      if(im)im.addEventListener("error",function(){const p=document.createElement("p");p.className="tbd";p.textContent="The map picture for this level isn’t in the library yet. Its outlines and legend are ready and will show as soon as it is added.";mv.replaceWith(p)});
+      s.replaceWith(t.content)}
     catch(e){console.error("Map board data could not be read",e)}});
 })();
 
