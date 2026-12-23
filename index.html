@@ -672,6 +672,8 @@ details.closing>summary .fp-open{background:none;color:inherit}
   .lvwrap[data-prefix="level"] .lvb{width:100%}
   .lvwrap[data-prefix="level"] .lvb>span:not(.lvx){display:block;white-space:normal}
 }
+/* parts of the game hidden while the lo-fi stops at M5 (23 Dec 2026) */
+.navb[hidden],#tabApoc[hidden],.tw th[hidden],.tw td[hidden],.lofi-later{display:none!important}
 .zoomer{position:fixed;inset:0;z-index:60;display:none;overflow:auto;background:rgba(20,20,20,.94);padding:44px 20px 20px;cursor:zoom-out}
 .zoomer.on{display:block}
 .zoomer img{display:block;margin:0 auto;max-width:none;border-radius:4px}
@@ -1580,7 +1582,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
 <body>
 <div class="shell">
   <nav class="lib" aria-label="Mechanics library">
-    <div class="brand"><b>Rush Rescue</b><span>Mechanics library</span><small class="siteupd" title="When this page was last updated">Updated 23 Dec, 10:54 AM SGT</small></div>
+    <div class="brand"><b>Rush Rescue</b><span>Mechanics library</span><small class="siteupd" title="When this page was last updated">Updated 23 Dec, 11:00 AM SGT</small></div>
     <div class="libsearch" role="search">
       <input type="search" id="libQ" placeholder="Search" aria-label="Search the library: pages and what is in them" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd>
       <div class="libres" id="libRes" hidden></div>
@@ -1597,7 +1599,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
       <button type="button" class="navb lit" data-view="campaign" title="Green lit">Campaign<i class="litdot s-go" role="img" aria-label="Green lit"></i></button>
       <button type="button" class="navb lit" data-view="shop" title="Green lit">Shop<i class="litdot s-go" role="img" aria-label="Green lit"></i></button>
       <button type="button" class="navb lit" data-view="checkpoint" title="Green lit">Check Point<i class="litdot s-go" role="img" aria-label="Green lit"></i></button>
-      <button type="button" class="navb lit" data-view="apocalypse" title="Not confirmed">Apocalypse Mode<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
+      <button type="button" class="navb lit lofi-later" data-view="apocalypse" title="Not confirmed">Apocalypse Mode<i class="litdot s-no" role="img" aria-label="Not confirmed"></i></button>
     </div></div>
     <button type="button" class="navg" data-g="map" aria-expanded="true" aria-controls="navg-map"><span>On the map</span><i class="chev" aria-hidden="true"></i></button>
     <div class="navgrp" id="navg-map" data-g="map"><div class="navin">
@@ -1657,7 +1659,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
   <div class="hud">
     <div class="tabs">
       <button type="button" id="tabCamp" aria-pressed="true">CAMPAIGN</button>
-      <button type="button" id="tabApoc" aria-pressed="false" disabled>APOCALYPSE 🔒</button>
+      <button type="button" id="tabApoc" aria-pressed="false" disabled hidden>APOCALYPSE 🔒</button>
     </div>
     <span class="pill" id="pA"></span>
     <span class="pill" id="pB"></span>
@@ -1668,7 +1670,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
     <button class="hbtn" id="kitBtn" type="button">Medkit</button>
     <button class="hbtn red" id="reset" type="button" title="Start a new save">↺ Reset</button>
   </div>
-  <div class="slider mapbar" id="mapSlider"><label for="stSl1">Campaign stage</label><input type="range" id="stSl1" min="1" max="14" step="1" value="1"><output id="stOut1"></output></div>
+  <div class="slider mapbar" id="mapSlider"><label for="stSl1">Campaign stage</label><input type="range" id="stSl1" min="1" max="5" step="1" value="1"><output id="stOut1"></output></div>
   <div class="main">
     <div class="stage">
       <div class="mapbox" id="map">
@@ -1707,7 +1709,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
       <button class="hbtn" id="sandBtn" type="button" aria-pressed="false">Sandbox: off</button>
       <button class="act" id="prepCont" type="button">Continue</button>
     </div>
-    <div class="slider"><label for="stSl2">Campaign stage</label><input type="range" id="stSl2" min="1" max="14" step="1" value="1"><output id="stOut2"></output></div>
+    <div class="slider"><label for="stSl2">Campaign stage</label><input type="range" id="stSl2" min="1" max="5" step="1" value="1"><output id="stOut2"></output></div>
     <div class="prow top" id="shopRow">
       <section class="box temp" style="display:none"><div class="list" id="tList"></div></section>
       <section class="box boons">
@@ -1741,7 +1743,8 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
       <div class="docin">
 
         <section class="docsec" data-doc="overall">
-          <p class="lead">This lo-fi covers what happens between missions: the campaign map, checkpoints, the Shop, the medkit, the check-in and Apocalypse Mode. Missions are not played here. For each stage you pick a result, and the lo-fi shows what it does to progress, the wallet and the medkit.</p>
+          <p class="lead">This lo-fi covers what happens between missions: the campaign map, checkpoints, the Shop, the medkit and the check-in. Missions are not played here. For each stage you pick a result, and the lo-fi shows what it does to progress, the wallet and the medkit.</p>
+          <div class="callout"><h3>For now the lo-fi stops at M5</h3><ul><li>The campaign runs from M1 to M5: stage 1 is M1, stage 2 is M2, stage 3 is M3 and Checkpoint 1, stage 4 is M4A with M4B as its fork, and stage 5 is M5.</li><li>Clearing M5 ends the lo-fi with “To be continued”.</li><li>Stages 6 to 14, the side quests and Apocalypse Mode are hidden until their missions are ready.</li></ul></div>
           <div class="callout chg"><h3>Changed on 25 Nov 2026</h3><ul><li>Temporary items are removed.</li><li>The Shop sells boons for pine nuts, at 100 pine nuts for each cell a boon takes up.</li><li>Bobbles are used for the skill tree only.</li><li>Droid boons are removed, so every boon is for the whole squad.</li><li>Pine nuts are earned from completing a stage, from survivors rescued and from hazards solved. Replaying a stage pays again.</li></ul></div>
 
           <h2>The loop</h2>
@@ -1755,15 +1758,16 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
 
           <h2>What is kept and what is lost</h2>
           <div class="tw"><table>
-            <thead><tr><th></th><th>How it is earned in the campaign</th><th>Failed campaign stage</th><th>Apocalypse run ends</th></tr></thead>
+            <thead><tr><th></th><th>How it is earned in the campaign</th><th>Failed campaign stage</th><th hidden>Apocalypse run ends</th></tr></thead>
             <tbody>
-              <tr><th>Bobbles</th><td>1 per star. A replay only pays for stars beyond the best result. Spent on the skill tree only</td><td>Kept. The failed attempt pays none</td><td>Kept</td></tr>
-              <tr><th>Pine nuts</th><td>Completing a stage, survivors rescued and hazards solved. A replay pays again</td><td>Kept</td><td>Lost</td></tr>
-              <tr><th>Boons</th><td>Bought with pine nuts at the Shop, or found in levels</td><td>Kept</td><td>Kept</td></tr>
-              <tr><th>Progress</th><td>Saved at each checkpoint</td><td>Back to the last checkpoint reached</td><td>Star total recorded as the score</td></tr>
+              <tr><th>Bobbles</th><td>1 per star. A replay only pays for stars beyond the best result. Spent on the skill tree only</td><td>Kept. The failed attempt pays none</td><td hidden>Kept</td></tr>
+              <tr><th>Pine nuts</th><td>Completing a stage, survivors rescued and hazards solved. A replay pays again</td><td>Kept</td><td hidden>Lost</td></tr>
+              <tr><th>Boons</th><td>Bought with pine nuts at the Shop, or found in levels</td><td>Kept</td><td hidden>Kept</td></tr>
+              <tr><th>Progress</th><td>Saved at each checkpoint</td><td>Back to the last checkpoint reached</td><td hidden>Star total recorded as the score</td></tr>
             </tbody>
           </table></div>
 
+          <div class="lofi-later">
           <h2>Apocalypse Mode</h2>
           <p>An endless mode, unlocked by finishing a full campaign run. A run repeats one loop for as long as the player survives.</p>
           <ol>
@@ -1777,11 +1781,13 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
             <li><b>Bobbles.</b> Stars are not turned into bobbles here. Each checkpoint passed pays 1 bobble, plus 1 more if all 9 stars since the last checkpoint were earned.</li>
             <li><b>Ending a run.</b> A run ends as soon as any stage is failed. Bobbles are kept. Pine nuts belong to the run and are lost. They never carry over to the campaign, and campaign pine nuts cannot be brought into a run.</li>
           </ul>
+          </div>
 
           <div class="callout"><h3>Using the lo-fi</h3><ul>
             <li>Hover or tap a red node on the map, then pass the stage with 1 to 3 stars or fail it.</li>
-            <li>Clear stage 3 to reach Checkpoint 1. The Shop opens, then the check-in.</li>
-            <li>Drag the Campaign stage slider to jump ahead. At 14 the campaign counts as finished, so the side quests and the Apocalypse tab appear.</li>
+            <li>Clear stage 3 (M3) to reach Checkpoint 1. The Shop opens, then the check-in.</li>
+            <li>At stage 4, pick M4A or its fork M4B. Clear M5 at stage 5 and the lo-fi ends with “To be continued”.</li>
+            <li>Drag the Campaign stage slider to jump to any stage from 1 to 5.</li>
             <li>Medkit in the top bar opens the medkit at the HQ. Reset starts a new save.</li>
           </ul></div>
           <div class="callout todo"><h3>Not in this lo-fi</h3><p>Missions, droid drafting, the skill tree and skill points, and boons found in levels. Bobbles are earned here but have nothing to be spent on yet, because the skill tree is not designed.</p></div>
@@ -1845,6 +1851,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
 
         <section class="docsec" data-doc="campaign">
           <p class="lead">The campaign is played on a map of a solarpunk Singapore. Each node is a stage, and the first playthrough is a path of 14 stages, split into four runs by checkpoints.</p>
+          <div class="callout"><h3>For now the lo-fi stops at M5</h3><ul><li>Only stages 1 to 5 are on the lo-fi map: M1, M2, M3 (Checkpoint 1), M4A with its fork M4B, and M5.</li><li>Clearing M5 shows “To be continued”. Stages 6 to 14 and the side quests are hidden until their missions are ready.</li></ul></div>
 
           <h2>Runs and checkpoints</h2>
           <div class="tw"><table>
@@ -1890,14 +1897,14 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
 
           <h2>Checkpoint check-in</h2>
           <ul>
-            <li><b>Campaign only.</b> It does not appear in Apocalypse Mode.</li>
+            <li class="lofi-later"><b>Campaign only.</b> It does not appear in Apocalypse Mode.</li>
             <li><b>When it appears.</b> Only at a checkpoint the player has just reached by clearing the run before it, not when they are sent back after a failed run.</li>
             <li><b>What it asks.</b> Two questions picked at random: one on competency and one on personality.</li>
             <li><b>How it is recorded.</b> The answers are kept as a separate metric. They do not change the Competency or Personality results earned through play, and they are hidden from the player.</li>
           </ul>
 
-          <h2>After the campaign</h2>
-          <ul>
+          <h2 class="lofi-later">After the campaign</h2>
+          <ul class="lofi-later">
             <li>Finishing stages 1 to 14 unlocks the blue icons on the map. Each one is a side quest with an alternative storyline.</li>
             <li>A side quest is a single stage with no checkpoint before or after it, so failing one only means trying again.</li>
             <li>A side quest pays the same as any other stage: its stars pay bobbles and its mission result pays pine nuts. <span class="r">changed 25 Nov</span></li>
@@ -1905,10 +1912,10 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
           </ul>
 
           <div class="callout"><h3>Using the lo-fi</h3><ul>
-            <li>Numbered nodes are the main path. Smaller B nodes on grey paths are the forks.</li>
-            <li>Hover or tap the pulsing node, then pass with 1 to 3 stars or fail. Where two nodes pulse, pick either route.</li>
-            <li>CP flags mark the checkpoints. The panel on the right tracks the four runs and logs every result.</li>
-            <li>Drag the Campaign stage slider to jump to any stage. At 14 the side quests appear.</li>
+            <li>Numbered nodes are the main path, from M1 at stage 1 to M5 at stage 5. The smaller 4B node on a grey path is the fork, M4B.</li>
+            <li>Hover or tap the pulsing node, then pass with 1 to 3 stars or fail. At stage 4 two nodes pulse: pick M4A or M4B.</li>
+            <li>The CP1 flag marks Checkpoint 1 after M3. The panel on the right tracks the runs and logs every result. Clearing M5 shows “To be continued”.</li>
+            <li>Drag the Campaign stage slider to jump to any stage from 1 to 5.</li>
           </ul></div>
         </section>
 
@@ -1959,8 +1966,8 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
             <tbody id="docStock"></tbody>
           </table></div>
 
-          <h2>In Apocalypse Mode</h2>
-          <ul>
+          <h2 class="lofi-later">In Apocalypse Mode</h2>
+          <ul class="lofi-later">
             <li>The Shop opens at the starting checkpoint and again after every 3 stages.</li>
             <li>Pine nuts belong to the run and are lost when it ends.</li>
             <li>Bobbles earned in a run are kept, for the skill tree.</li>
@@ -3899,6 +3906,12 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
 const NODES=[[35.0,16.6],[35.0,35.9],[21.9,56.9],[31.6,65.7],[34.0,79.8],[49.1,84.9],[46.5,57.2],[53.8,41.1],[46.1,32.3],[49.8,12.2],[66.8,27.6],[68.6,42.0],[73.0,54.9],[80.9,67.6]];
 const SIDE=[[41.2,23.0],[56.1,20.4],[67.0,15.5],[73.2,40.3],[61.5,44.8],[42.8,49.7],[53.8,54.4],[49.1,93]];
 const RUNS=[[1,3],[4,6],[7,10],[11,14]],CPS=[3,6,10];
+/* 23 Dec 2026: the lo-fi stops at M5. Stages 1-5 are the mission sheet's M1-M5 (stage 4's fork is M4B); clearing stage 5 shows "To be continued".
+   Stages 6-14, the side quests and Apocalypse Mode are hidden. Raise LAST and extend MIS and SHOWN_RUNS as more missions are ready. */
+const LAST=5,SHOWN_RUNS=[[1,3,"CP1"],[4,5,"To be continued"]];
+const MIS={1:"M1 · Firing Up",2:"M2 · Diagnostic Scan",3:"M3 · Reroute Path",4:"M4A · Crash Logs","4B":"M4B · Display Glitch",5:"M5 · Factory Reset"};
+const misOf=(s,alt)=>MIS[alt?s+"B":s]||"";
+const runShown=s=>SHOWN_RUNS.findIndex(r=>s>=r[0]&&s<=r[1]);
 /* fork nodes (grey paths on the map): an alternative way to clear that stage slot */
 const FORKS={4:[24.8,73.1],8:[38.5,42.0],11:[57.5,31.5],13:[80.5,52.0]};
 /* the personality metrics of the check-in, from the mission sheet's Info Catalogues tab (filled in by the build). Asked on 2 Dec 2026:
@@ -4011,8 +4024,9 @@ function renderHud(){
   $("tabCamp").setAttribute("aria-pressed",mode==="camp");$("tabApoc").setAttribute("aria-pressed",mode==="apoc");
   {const open=G.camp.done||mode==="apoc";$("tabApoc").disabled=!open;$("tabApoc").textContent=open?"APOCALYPSE 🔓":"APOCALYPSE 🔒"}
   if(mode==="camp"){
-    $("pA").innerHTML="Stage <b>"+Math.min(c.cur,14)+"</b>/14";$("pB").innerHTML="Run <b>"+(runOf(Math.min(c.cur,14))+1)+"</b>/4";
-    $("hStars").textContent=c.best.reduce((a,b)=>a+b,0)+"/42";
+    const st=Math.min(c.cur,LAST);
+    $("pA").innerHTML=c.cur>LAST?"<b>To be continued</b>":"Stage <b>"+st+"</b>/"+LAST+" · "+misOf(st);$("pB").innerHTML="Run <b>"+(runShown(st)+1)+"</b>/"+SHOWN_RUNS.length;
+    $("hStars").textContent=c.best.reduce((a,b)=>a+b,0)+"/"+(LAST*3);
   }else{
     $("pA").innerHTML="Stage <b>"+c.stage+"</b>";$("pB").innerHTML="Checkpoints <b>"+c.cps+"</b> · "+TIERS[Math.min(c.cps,4)];
     $("hStars").textContent=c.stars;
@@ -4027,25 +4041,26 @@ const cpName=()=>G.camp.cp===0?"the start (stage 1)":"Checkpoint "+(CPS.indexOf(
 function renderCamp(){
   const c=G.camp,box=$("nodes");box.innerHTML="";$("pathSvg").style.display="";
   $("sideTitle").textContent="Runs and checkpoints";
-  $("pAll").setAttribute("points",NODES.map(p=>p.join(",")).join(" "));
-  const dp=[];for(let k=1;k<=Math.min(c.cur,14);k++){if(k<c.cur)dp.push(c.via[k]?FORKS[k]:NODES[k-1]);else if(!FORKS[k])dp.push(NODES[k-1])}
+  $("pAll").setAttribute("points",NODES.slice(0,LAST).map(p=>p.join(",")).join(" "));
+  const dp=[];for(let k=1;k<=Math.min(c.cur,LAST);k++){if(k<c.cur)dp.push(c.via[k]?FORKS[k]:NODES[k-1]);else if(!FORKS[k])dp.push(NODES[k-1])}
   $("pDone").setAttribute("points",dp.map(p=>p.join(",")).join(" "));
-  $("pForks").innerHTML=Object.keys(FORKS).map(k=>{const pts=[NODES[k-2],FORKS[k],NODES[k]].map(p=>p.join(",")).join(" ");return '<polyline fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="6" vector-effect="non-scaling-stroke" points="'+pts+'"/><polyline fill="none" stroke="#666" stroke-width="3" stroke-dasharray="2 5" vector-effect="non-scaling-stroke" points="'+pts+'"/>'}).join("");
-  NODES.forEach((p,i)=>{
+  $("pForks").innerHTML=Object.keys(FORKS).filter(k=>+k<LAST).map(k=>{const pts=[NODES[k-2],FORKS[k],NODES[k]].map(p=>p.join(",")).join(" ");return '<polyline fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="6" vector-effect="non-scaling-stroke" points="'+pts+'"/><polyline fill="none" stroke="#666" stroke-width="3" stroke-dasharray="2 5" vector-effect="non-scaling-stroke" points="'+pts+'"/>'}).join("");
+  NODES.slice(0,LAST).forEach((p,i)=>{
     const s=i+1,b=document.createElement("button");b.type="button";
-    b.className="node"+(s<c.cur?(c.via[s]?" skip":" done"):s===c.cur?" cur":"");b.style.left=p[0]+"%";b.style.top=p[1]+"%";b.textContent=s;b.setAttribute("aria-label","Stage "+s);
+    b.className="node"+(s<c.cur?(c.via[s]?" skip":" done"):s===c.cur?" cur":"");b.style.left=p[0]+"%";b.style.top=p[1]+"%";b.textContent=s;b.setAttribute("aria-label","Stage "+s+" · "+misOf(s));b.title=misOf(s);
     if(s===c.cur)hoverable(b,()=>stagePop(s,b,false));
     box.appendChild(b);
     if(FORKS[s]){
       const f=document.createElement("button");f.type="button";
-      f.className="node fork"+(s<c.cur?(c.via[s]?" done":" skip"):s===c.cur?" cur":"");f.style.left=FORKS[s][0]+"%";f.style.top=FORKS[s][1]+"%";f.textContent=s+"B";f.setAttribute("aria-label","Stage "+s+" fork route");
+      f.className="node fork"+(s<c.cur?(c.via[s]?" done":" skip"):s===c.cur?" cur":"");f.style.left=FORKS[s][0]+"%";f.style.top=FORKS[s][1]+"%";f.textContent=s+"B";f.setAttribute("aria-label","Stage "+s+"B fork route · "+misOf(s,true));f.title=misOf(s,true);
       if(s===c.cur)hoverable(f,()=>stagePop(s,f,true));
       box.appendChild(f);
     }
     const ci=CPS.indexOf(s);
-    if(ci>=0||s===14){const f=document.createElement("div");f.className="flag"+(c.cur>s?"":" off");f.style.left=p[0]+"%";f.style.top=p[1]+"%";f.textContent=s===14?"END":"CP"+(ci+1)+" · SHOP";box.appendChild(f)}
+    if(ci>=0||s===LAST){const f=document.createElement("div");f.className="flag"+(c.cur>s?"":" off");f.style.left=p[0]+"%";f.style.top=p[1]+"%";f.textContent=s===LAST?"TO BE CONTINUED":"CP"+(ci+1)+" · SHOP";box.appendChild(f)}
   });
-  if(c.done){
+  /* side quests stay hidden while the lo-fi stops at M5 */
+  if(c.done&&LAST>=14){
     SIDE.forEach((p,i)=>{
       const b=document.createElement("button");b.type="button";b.className="node side"+(c.side[i]?" done":"")+(justUnlocked?" pop-in":"");
       b.style.left=p[0]+"%";b.style.top=p[1]+"%";b.style.animationDelay=(i*0.08)+"s";b.textContent=c.side[i]?"✓":"S"+(i+1);b.setAttribute("aria-label","Side quest "+(i+1));
@@ -4054,14 +4069,15 @@ function renderCamp(){
     });
     justUnlocked=false;
   }
-  $("runs").innerHTML=RUNS.map((r,i)=>{let s="";for(let k=r[0];k<=r[1];k++)s+='<span class="'+(k<c.cur?"on":k===c.cur?"now":"")+'"></span>';
-    return '<div class="run"><span class="lab">Run '+(i+1)+' ('+r[0]+'-'+r[1]+')</span><span class="bar">'+s+'</span><span>'+(i<3?"CP"+(i+1):"END")+'</span></div>'}).join("")+
-    (c.done?'<div class="run" style="color:var(--check)">Side quests: '+c.side.filter(Boolean).length+'/'+SIDE.length+' · Apocalypse unlocked</div>':'');
+  $("runs").innerHTML=SHOWN_RUNS.map((r,i)=>{let s="";for(let k=r[0];k<=r[1];k++)s+='<span class="'+(k<c.cur?"on":k===c.cur?"now":"")+'"></span>';
+    return '<div class="run"><span class="lab">Run '+(i+1)+' (M'+r[0]+'-M'+r[1]+')</span><span class="bar">'+s+'</span><span>'+r[2]+'</span></div>'}).join("")+
+    (c.cur>LAST?'<div class="run" style="color:var(--check)">M5 cleared · to be continued</div>':'')+
+    (c.done&&LAST>=14?'<div class="run" style="color:var(--check)">Side quests: '+c.side.filter(Boolean).length+'/'+SIDE.length+' · Apocalypse unlocked</div>':'');
 }
 function stagePop(s,el,alt){
-  const c=G.camp,r=runOf(s),left=3-c.best[s],pos=alt?FORKS[s]:NODES[s-1];
-  const p=openPop(pos[0],pos[1],'<h3>Stage '+s+(alt?'B · fork route':'')+'</h3><div class="muted" style="font-size:11px">Run '+(r+1)+' · stages '+RUNS[r][0]+' to '+RUNS[r][1]+(FORKS[s]?' · clear '+s+' or '+s+'B to move on':'')+'</div>'+
-    '<div class="rows">'+(alt?'<span>Route</span><span>A different incident in place of stage '+s+'</span>':'')+'<span>Bobbles</span><span>'+(left?"1 per new star (up to "+left+")":"No new stars left")+'</span><span>Pine nuts</span><span>'+PAY.stage+' for the stage, '+PAY.surv+' per survivor, '+PAY.haz+' for the hazard</span><span>If failed</span><span>Back to '+cpName()+'</span><span>Next</span><span>'+(CPS.includes(s)?"Checkpoint + Shop":s===14?"Campaign end":"Stage "+(s+1))+'</span></div>'+
+  const c=G.camp,r=runShown(s),left=3-c.best[s],pos=alt?FORKS[s]:NODES[s-1],R=SHOWN_RUNS[r];
+  const p=openPop(pos[0],pos[1],'<h3>Stage '+s+(alt?'B':'')+' · '+misOf(s,alt)+'</h3><div class="muted" style="font-size:11px">Run '+(r+1)+' · stages '+R[0]+' to '+R[1]+(FORKS[s]?' · clear '+misOf(s)+' or '+misOf(s,true)+' to move on':'')+'</div>'+
+    '<div class="rows">'+(alt?'<span>Route</span><span>The fork: a different mission in place of '+misOf(s)+'</span>':'')+'<span>Bobbles</span><span>'+(left?"1 per new star (up to "+left+")":"No new stars left")+'</span><span>Pine nuts</span><span>'+PAY.stage+' for the stage, '+PAY.surv+' per survivor, '+PAY.haz+' for the hazard</span><span>If failed</span><span>Back to '+cpName()+'</span><span>Next</span><span>'+(CPS.includes(s)?"Checkpoint + Shop":s===LAST?"To be continued":"Stage "+(s+1)+" · "+misOf(s+1))+'</span></div>'+
     tempHtml(c)+passBtns,el);
   wireTemps(p,c,()=>stagePop(s,el,alt));
   p.querySelectorAll(".pass").forEach(b=>b.onclick=()=>pass(s,+b.dataset.s,alt));p.querySelector(".fail").onclick=()=>fail(s,alt);
@@ -4071,11 +4087,26 @@ function pass(s,n,alt){
   c.seen[s]=true;if(again)c.replayPine+=pine;
   c.best[s]=Math.max(c.best[s],n);G.bob+=ns;c.pine+=pine;c.runBob+=ns;c.runPine+=pine;c.cur=s+1;
   if(alt)c.via[s]=true;else delete c.via[s];
-  log("Stage "+s+(alt?"B (fork)":"")+" "+stars(n)+": "+(ns?"+"+ns+" bobble"+(ns>1?"s":""):"no new stars")+", "+po.t+(again?" · replay, tracked":""));
+  log("Stage "+s+(alt?"B (fork)":"")+" · "+misOf(s,alt)+" "+stars(n)+": "+(ns?"+"+ns+" bobble"+(ns>1?"s":""):"no new stars")+", "+po.t+(again?" · replay, tracked":""));
   tickTemps(c);render();
   if(ns)bump("pBob","+"+ns);bump("pPine","+"+pine);
   if(CPS.includes(s))setTimeout(()=>checkpoint(s),450);
+  else if(s===LAST&&LAST<14)setTimeout(toBeContinued,450);
   else if(s===14)setTimeout(complete,450);
+}
+/* the end of the lo-fi while it stops at M5 */
+function toBeContinued(){
+  const c=G.camp;log("M5 cleared. To be continued.");
+  const o=$("over");o.style.display="flex";
+  o.innerHTML='<div class="card"><div class="muted" style="font-size:11px">'+misOf(LAST)+' cleared</div><h2 style="font-size:28px;margin:4px 0 10px">To be continued…</h2>'+
+    '<div class="reward"><span>Stars</span><span>'+c.best.reduce((a,b)=>a+b,0)+'/'+(LAST*3)+'</span></div>'+
+    '<div class="reward"><span>Bobbles</span><span>'+G.bob+'</span></div>'+
+    '<div class="reward"><span>Pine nuts</span><span>'+c.pine+'</span></div>'+
+    '<div class="muted" style="font-size:12px;margin:8px 0">The next missions are still being made.</div>'+
+    '<button class="act ghostb" id="tbcMap">Back to the map</button>'+
+    '<button class="act" id="tbcNew">Play again from M1</button></div>';
+  $("tbcMap").onclick=()=>{o.style.display="none"};
+  $("tbcNew").onclick=fullReset;
 }
 function checkpoint(s){
   const c=G.camp,n=CPS.indexOf(s)+1,first=c.cp<s;c.cp=s;
@@ -4117,7 +4148,7 @@ function roomClose(){if(!roomOpts)return;roomOpts=null;if(window.hubProto)hubPro
 function campRoom(n){
   const c=G.camp,nxt=c.cp+1,lv=window.hubProto&&hubProto.levelFor(nxt);
   openRoom({title:"Checkpoint "+n+" · Check Point",startLabel:"Start run "+(n+1),pine:()=>c.pine,
-    level:lv||{label:"Stage "+nxt,name:"",where:"",news:""},
+    level:lv||{label:"Stage "+nxt,name:misOf(nxt)+(FORKS[nxt]&&nxt<LAST?" or "+misOf(nxt,true):""),where:"",news:""},
     hello:"Checkpoint "+n+". Walk up to the Shop, the medkit, the TV or the Check-in and press Interact. Start leaves for run "+(n+1)+".",
     onShop:()=>openPrep({flow:true,shop:true,title:"Checkpoint "+n+" · Shop",cont:"Back to the Check Point",tier:n,onCont:()=>{}}),
     onKit:()=>openPrep({flow:true,shop:false,title:"Checkpoint "+n+" · Medkit",cont:"Back to the Check Point",tier:n,onCont:()=>{}}),
@@ -4166,7 +4197,7 @@ function fail(s,alt){
     '<button class="act" id="retry">Retry from stage '+back+'</button></div>';
   $("retry").onclick=()=>{o.style.display="none"};
   if(c.cp)$("shop").onclick=()=>{o.style.display="none";const n=CPS.indexOf(c.cp)+1,lv=window.hubProto&&hubProto.levelFor(back);
-    openRoom({title:"Checkpoint "+n+" · Check Point",startLabel:"Retry from stage "+back,pine:()=>c.pine,level:lv||{label:"Stage "+back,name:"",where:"",news:""},
+    openRoom({title:"Checkpoint "+n+" · Check Point",startLabel:"Retry from stage "+back,pine:()=>c.pine,level:lv||{label:"Stage "+back,name:misOf(back)+(FORKS[back]&&back<LAST?" or "+misOf(back,true):""),where:"",news:""},
       hello:"Back at checkpoint "+n+". Visit the Shop or the medkit, then Start to retry from stage "+back+".",
       onShop:()=>openPrep({flow:true,shop:true,title:"Checkpoint "+n+" · Shop",cont:"Back to the Check Point",tier:n,onCont:()=>{}}),
       onKit:()=>openPrep({flow:true,shop:false,title:"Checkpoint "+n+" · Medkit",cont:"Back to the Check Point",tier:n,onCont:()=>{}}),
@@ -4272,7 +4303,7 @@ function kitStage(){return mode==="apoc"?14:Math.min(G.camp.cur,14)}
 const stageText=(v,fin)=>"Stage "+v+(fin?" (finished)":"")+" · "+OPEN_BY_STAGE[v-1]+" of 20 cells open";
 let holding=null;
 function syncSliders(){
-  const v=Math.min(G.camp.cur,14);
+  const v=Math.min(G.camp.cur,LAST);
   ["stSl1","stSl2"].forEach(id=>{if(id!==holding)$(id).value=v});
   $("stOut1").textContent=stageText(v,G.camp.done);$("stOut2").textContent=stageText(v,G.camp.done);
   $("mapSlider").style.display=mode==="camp"?"":"none";
@@ -4286,6 +4317,7 @@ window.addEventListener("pointercancel",()=>{holding=null});
 function setStage(v){
   const c=G.camp;c.runBob=0;c.runPine=0;flowPrep=null;if(typeof roomClose==="function")roomClose();
   /* the slider simulates linear progress: 14 = campaign finished, so the branches show; anything lower hides them again */
+  v=Math.min(v,LAST);
   if(v>=14){c.cur=15;c.cp=10;if(!c.done){c.done=true;justUnlocked=true;log("Slider at 14: campaign finished. Side quests and Apocalypse Mode shown.")}}
   else{c.cur=v;Object.keys(c.via).forEach(k=>{if(+k>=v)delete c.via[k]});c.cp=CPS.filter(s=>s<v).pop()||0;if(c.done){c.done=false;log("Slider below 14: side quests and Apocalypse Mode hidden again.")}}
   $("over").style.display="none";
@@ -4510,7 +4542,7 @@ $("kitBtn").onclick=()=>openPrep({shop:false,title:"HQ · Medkit and inventory",
 $("reset").onclick=fullReset;
 
 /* ---------- mechanics library shell ---------- */
-const VIEWS={"annex2":{"t":"Annex 2 deliverables","s":"The grant milestones and their deliverables as a checklist: Milestone 1 (12 Nov 2026) and the Final Milestone (30 Apr 2027).","r":"Annex 2 · Project Scope and Deliverables","lofi":false,"cat":true},"overall":{"t":"Overall game lo-fi","s":"The whole loop between missions: map, checkpoints with the Check Point room (Shop, medkit, TV news, Start), check-in and Apocalypse Mode.","r":"","lofi":true},"medkit":{"t":"Medkit","s":"A 5 × 4 grid shared by the squad. Boons only work while they are packed in it.","r":"","lofi":true},"campaign":{"t":"Campaign","s":"14 stages on the map, split into four runs by checkpoints, with four forks.","r":"","lofi":true},"shop":{"t":"Shop","s":"Opens at every checkpoint and sells boons for pine nuts, at 100 for each cell.","r":"","lofi":true},"apocalypse":{"t":"Apocalypse Mode","s":"Endless mode: clear 3 stages, reach a checkpoint, shop, repeat. Any failed stage ends the run.","r":"","lofi":true},"mission-loop":{"t":"Mission loop","s":"The five-minute rescue: assess and search, prioritize, diagnose, manage hazards, treat and extract.","r":"","lofi":false},"hazards":{"t":"Hazard rules","s":"Designed challenges with a source, a trigger and behaviour the player can learn.","r":"","lofi":false},"interactions":{"t":"Level interactions","s":"What the player can use in a level: the environment, items, droid actions and NPCs.","r":"","lofi":false},"diagnosis":{"t":"Diagnosis and treatment","s":"The survivor menu, three diagnosis tools, the treatment minigames and survivor health.","r":"","lofi":false},"failure":{"t":"Failure","s":"Losing a survivor, making a poor decision and failing the mission are three different things.","r":"","lofi":false},"scoring":{"t":"Scoring","s":"Stars rate each mission. Competency and personality build into a report on the player.","r":"","lofi":false},"droids":{"t":"Droid rules","s":"Six droids with one ability each, instant switching and a skill tree.","r":"","lofi":false},"controls":{"t":"Controls","s":"Joystick on the left, one ability and interact button on the right.","r":"","lofi":false},"cosmetics":{"t":"Cosmetic rules","s":"Skins and HQ decorations that change how the game looks and never how it plays.","r":"","lofi":false},"monetization":{"t":"Monetization system","s":"This page will describe the monetization system.","r":"","lofi":false},"cat-hazards":{"t":"Hazards","s":"The hazard a level is built around, the dangers it leaves and its traps and opportunities.","r":"Mission sheet · Figma","lofi":false,"cat":true},"cat-items":{"t":"Environment Interactables","s":"Tools and information in a level that the player can pick up or use.","r":"Mission sheet · Figma","lofi":false,"cat":true},"cat-npcs":{"t":"NPCs","s":"People in a level, and the people a level unlocks.","r":"Mission sheet · Figma","lofi":false,"cat":true},"cat-obstacles":{"t":"Obstacles","s":"Furniture and debris in a level, grouped by how heavy they are to move.","r":"Mission sheet","lofi":false,"cat":true},"cat-victims":{"t":"Victims","s":"The three types of victim, and how an agitated victim is calmed and can become agitated again.","r":"Agenda 25 and 26 Nov","lofi":false,"cat":true},"levels":{"t":"Levels","s":"A directory of the levels: the tutorial, and each level from Level 1 on once its column in the mission sheet is ticked Confirmed.","r":"Mission sheet · Figma","lofi":false,"cat":true},"cat-missions":{"t":"Mission types","s":"The two mission types, Search & Save and Breakthrough: what each one is, its goal, and the levels that use it.","r":"Mission sheet","lofi":false,"cat":true},"cat-environments":{"t":"Environments","s":"Where levels take place: the districts and areas of the city, and the map of each area that has been drawn.","r":"Mission sheet · Figma","lofi":false,"cat":true},"cat-boons":{"t":"Boons","s":"The permanent boons the player packs in the medkit, and what they cost at the Shop.","r":"Lo-fi · Agenda 25 Nov","lofi":false,"cat":true},"cat-droids":{"t":"Droids","s":"The six playable droids: what each one does, its skill tree and where it shows up in the levels.","r":"Figma · Mission sheet","lofi":false,"cat":true},"cat-cosmetics":{"t":"Cosmetics","s":"What the player can buy with tokens to change how the HQ and the droids look.","r":"Mission sheet · Agenda 25 Nov","lofi":false,"cat":true},"lore-world":{"t":"World building","s":"The setting, the City of Pith and its districts, the Patchbots and the people of the city.","r":"Mission sheet","lofi":false,"cat":true},"lore-campaign":{"t":"Campaign narration","s":"The story of the campaign in order, as far as it is written.","r":"Mission sheet","lofi":false,"cat":true},"lore-missions":{"t":"Story by mission","s":"A directory of every mission: what its story tells, who is in it and what it unlocks.","r":"Mission sheet","lofi":false,"cat":true},"lore-present":{"t":"Presenting the lore","s":"The ways the game tells its story: cutscenes, the HQ, the environment, easter eggs and foreshadowing.","r":"Mission sheet notes","lofi":false,"cat":true},"cat-art":{"t":"Concept art","s":"The concept art boards for the world’s buildings, with the notes and colours written on each board.","r":"Concept Arts folder, shared drive","lofi":false,"cat":true},"cat-models":{"t":"3D assets","s":"The team’s own 3D models in a viewer: turn, zoom and light each one, and see its triangles and texture maps.","r":"3D folder, shared drive · Unity project","lofi":false,"cat":true},"cat-survey":{"t":"Personality test – Work in progress","s":"The personality test the player takes at the Check Point: what each question tests. The questions themselves will be collected here.","r":"Mission sheet · Info Catalogues","lofi":false,"cat":true},"checkpoint":{"t":"Check Point","s":"The room between missions: the Shop, the medkit, a TV with the next level’s news, and Start. Droids roam around.","r":"Sketch of 1 Dec 2026 · Mission sheet","lofi":false,"cat":true}};
+const VIEWS={"annex2":{"t":"Annex 2 deliverables","s":"The grant milestones and their deliverables as a checklist: Milestone 1 (12 Nov 2026) and the Final Milestone (30 Apr 2027).","r":"Annex 2 · Project Scope and Deliverables","lofi":false,"cat":true},"overall":{"t":"Overall game lo-fi","s":"The whole loop between missions, for now from M1 to M5: map, checkpoints with the Check Point room (Shop, medkit, TV news, Start) and check-in. Clearing M5 ends it with “To be continued”.","r":"","lofi":true},"medkit":{"t":"Medkit","s":"A 5 × 4 grid shared by the squad. Boons only work while they are packed in it.","r":"","lofi":true},"campaign":{"t":"Campaign","s":"For now the lo-fi map runs from M1 to M5: Checkpoint 1 after M3, a fork at stage 4 (M4A or M4B), then “To be continued”.","r":"","lofi":true},"shop":{"t":"Shop","s":"Opens at every checkpoint and sells boons for pine nuts, at 100 for each cell.","r":"","lofi":true},"apocalypse":{"t":"Apocalypse Mode","s":"Endless mode: clear 3 stages, reach a checkpoint, shop, repeat. Any failed stage ends the run.","r":"","lofi":true},"mission-loop":{"t":"Mission loop","s":"The five-minute rescue: assess and search, prioritize, diagnose, manage hazards, treat and extract.","r":"","lofi":false},"hazards":{"t":"Hazard rules","s":"Designed challenges with a source, a trigger and behaviour the player can learn.","r":"","lofi":false},"interactions":{"t":"Level interactions","s":"What the player can use in a level: the environment, items, droid actions and NPCs.","r":"","lofi":false},"diagnosis":{"t":"Diagnosis and treatment","s":"The survivor menu, three diagnosis tools, the treatment minigames and survivor health.","r":"","lofi":false},"failure":{"t":"Failure","s":"Losing a survivor, making a poor decision and failing the mission are three different things.","r":"","lofi":false},"scoring":{"t":"Scoring","s":"Stars rate each mission. Competency and personality build into a report on the player.","r":"","lofi":false},"droids":{"t":"Droid rules","s":"Six droids with one ability each, instant switching and a skill tree.","r":"","lofi":false},"controls":{"t":"Controls","s":"Joystick on the left, one ability and interact button on the right.","r":"","lofi":false},"cosmetics":{"t":"Cosmetic rules","s":"Skins and HQ decorations that change how the game looks and never how it plays.","r":"","lofi":false},"monetization":{"t":"Monetization system","s":"This page will describe the monetization system.","r":"","lofi":false},"cat-hazards":{"t":"Hazards","s":"The hazard a level is built around, the dangers it leaves and its traps and opportunities.","r":"Mission sheet · Figma","lofi":false,"cat":true},"cat-items":{"t":"Environment Interactables","s":"Tools and information in a level that the player can pick up or use.","r":"Mission sheet · Figma","lofi":false,"cat":true},"cat-npcs":{"t":"NPCs","s":"People in a level, and the people a level unlocks.","r":"Mission sheet · Figma","lofi":false,"cat":true},"cat-obstacles":{"t":"Obstacles","s":"Furniture and debris in a level, grouped by how heavy they are to move.","r":"Mission sheet","lofi":false,"cat":true},"cat-victims":{"t":"Victims","s":"The three types of victim, and how an agitated victim is calmed and can become agitated again.","r":"Agenda 25 and 26 Nov","lofi":false,"cat":true},"levels":{"t":"Levels","s":"A directory of the levels: the tutorial, and each level from Level 1 on once its column in the mission sheet is ticked Confirmed.","r":"Mission sheet · Figma","lofi":false,"cat":true},"cat-missions":{"t":"Mission types","s":"The two mission types, Search & Save and Breakthrough: what each one is, its goal, and the levels that use it.","r":"Mission sheet","lofi":false,"cat":true},"cat-environments":{"t":"Environments","s":"Where levels take place: the districts and areas of the city, and the map of each area that has been drawn.","r":"Mission sheet · Figma","lofi":false,"cat":true},"cat-boons":{"t":"Boons","s":"The permanent boons the player packs in the medkit, and what they cost at the Shop.","r":"Lo-fi · Agenda 25 Nov","lofi":false,"cat":true},"cat-droids":{"t":"Droids","s":"The six playable droids: what each one does, its skill tree and where it shows up in the levels.","r":"Figma · Mission sheet","lofi":false,"cat":true},"cat-cosmetics":{"t":"Cosmetics","s":"What the player can buy with tokens to change how the HQ and the droids look.","r":"Mission sheet · Agenda 25 Nov","lofi":false,"cat":true},"lore-world":{"t":"World building","s":"The setting, the City of Pith and its districts, the Patchbots and the people of the city.","r":"Mission sheet","lofi":false,"cat":true},"lore-campaign":{"t":"Campaign narration","s":"The story of the campaign in order, as far as it is written.","r":"Mission sheet","lofi":false,"cat":true},"lore-missions":{"t":"Story by mission","s":"A directory of every mission: what its story tells, who is in it and what it unlocks.","r":"Mission sheet","lofi":false,"cat":true},"lore-present":{"t":"Presenting the lore","s":"The ways the game tells its story: cutscenes, the HQ, the environment, easter eggs and foreshadowing.","r":"Mission sheet notes","lofi":false,"cat":true},"cat-art":{"t":"Concept art","s":"The concept art boards for the world’s buildings, with the notes and colours written on each board.","r":"Concept Arts folder, shared drive","lofi":false,"cat":true},"cat-models":{"t":"3D assets","s":"The team’s own 3D models in a viewer: turn, zoom and light each one, and see its triangles and texture maps.","r":"3D folder, shared drive · Unity project","lofi":false,"cat":true},"cat-survey":{"t":"Personality test – Work in progress","s":"The personality test the player takes at the Check Point: what each question tests. The questions themselves will be collected here.","r":"Mission sheet · Info Catalogues","lofi":false,"cat":true},"checkpoint":{"t":"Check Point","s":"The room between missions: the Shop, the medkit, a TV with the next level’s news, and Start. Droids roam around.","r":"Sketch of 1 Dec 2026 · Mission sheet","lofi":false,"cat":true}};
 /* a mechanic without a lo-fi only has its Rules tab */
 const shown=()=>VIEWS[view].lofi?tab:"rules";
 function paintShell(setHash){
@@ -4548,6 +4580,8 @@ function pinShop(){
   if(seeded)say("Demo wallet added so you can try buying: 800 pine nuts.");
 }
 function go(v,t,quiet){
+  /* Apocalypse Mode is hidden while the lo-fi stops at M5 */
+  if(v==="apocalypse"&&LAST<14)v="overall";
   if(!VIEWS[v])v="overall";
   if(t)tab=t;
   view=v;
@@ -4622,7 +4656,7 @@ window.addEventListener("hashchange",fromHash);
 (function(){
   const q=$("libQ"),res=$("libRes"),lib=document.querySelector(".lib");
   const norm=s=>s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim();
-  const navs=[...document.querySelectorAll(".navb")].map(b=>({b,t:norm(b.textContent),g:b.closest(".navgrp")}));
+  const navs=[...document.querySelectorAll(".navb:not(.lofi-later)")].map(b=>({b,t:norm(b.textContent),g:b.closest(".navgrp")}));
   const heads=[...document.querySelectorAll(".navg")];
   /* every entry of every page's own list, with where it lives */
   const deep=[];
