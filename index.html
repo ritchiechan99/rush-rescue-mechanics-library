@@ -677,6 +677,7 @@ details.closing>summary .fp-open{background:none;color:inherit}
 .mref-lv{flex-basis:100%;margin:6px 0 0;font-size:12.5px;color:var(--muted)}
 .mref-lv a{font-weight:700}
 .mref table small{font-weight:400;color:var(--muted)}
+.lvdir .lvg.lvg-sub{font-size:10.5px;opacity:.8;padding-left:10px}
 /* parts of the game hidden while the lo-fi stops at M5 (23 Dec 2026) */
 .navb[hidden],#tabApoc[hidden],.tw th[hidden],.tw td[hidden],.lofi-later{display:none!important}
 .zoomer{position:fixed;inset:0;z-index:60;display:none;overflow:auto;background:rgba(20,20,20,.94);padding:44px 20px 20px;cursor:zoom-out}
@@ -1587,7 +1588,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
 <body>
 <div class="shell">
   <nav class="lib" aria-label="Mechanics library">
-    <div class="brand"><b>Rush Rescue</b><span>Mechanics library</span><small class="siteupd" title="When this page was last updated">Updated 23 Dec, 11:19 AM SGT</small></div>
+    <div class="brand"><b>Rush Rescue</b><span>Mechanics library</span><small class="siteupd" title="When this page was last updated">Updated 23 Dec, 11:29 AM SGT</small></div>
     <div class="libsearch" role="search">
       <input type="search" id="libQ" placeholder="Search" aria-label="Search the library: pages and what is in them" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd>
       <div class="libres" id="libRes" hidden></div>
@@ -8124,7 +8125,80 @@ window.protoHud=function(rootId,cfg){
       if(old)old.replaceWith(box);else{const hd=all.querySelector(".lvhead");hd?hd.after(box):all.prepend(box)}
     });
     missionTypes(G,LV);environments(G,LV);levelLinks(G);
+    try{dirEntries(G,LV)}catch(e){console.error("Catalog sidebar entries could not be built",e)}
   }
+  /* ---- every entry gets its own button in the catalog's sidebar and its own page ---- */
+  const slug=s=>s.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g,"");
+  const GEN_HEAD={hazard:"Hazards in the levels",item:"Interactables in the levels",npc:"NPCs in the levels",obstacle:"Obstacles in the levels",victim:"Victims by level",env:"Places by level"};
+  function entryPage(title,chips,body){
+    return '<header class="lvhead"><h2>'+E(title)+'</h2><p class="lvchips">'+chips.map(c=>'<span class="lvchip">'+E(c)+'</span>').join("")+'</p></header><div class="lvpane on" data-t="main">'+body+'</div>';
+  }
+  function usesTable(e,key){
+    return '<div class="tw"><table class="wide lvall"><thead><tr><th scope="col">Level</th>'+(key==="obstacle"?'<th scope="col">Weight</th>':'')+'<th scope="col">On the map</th><th scope="col">'+CATS[key].col+'</th></tr></thead><tbody>'+
+      e.uses.map(x=>'<tr><th scope="row">'+lvFull(x.L)+'</th>'+(key==="obstacle"?'<td>'+(WORD[x.w]||'<span class="tbd">Not set</span>')+'</td>':'')+'<td>'+E(x.n)+(x.count>1?' ×'+x.count:'')+'</td><td>'+(E(x.desc)||'<span class="tbd">Nothing written on the map yet</span>')+'</td></tr>').join("")+'</tbody></table></div>';
+  }
+  function dirEntries(G,LV){
+    if(typeof DIRS==="undefined")return;
+    const docOf={hazard:"cat-hazards",item:"cat-items",npc:"cat-npcs",obstacle:"cat-obstacles",victim:"cat-victims",env:"cat-environments"};
+    Object.keys(docOf).forEach(key=>{
+      const v=docOf[key],d=DIRS[v];if(!d)return;
+      const w=d.wrap,nav=w.querySelector(".lvdir"),main=w.querySelector(".lvmain");if(!nav||!main)return;
+      /* clear what an earlier run made */
+      w.querySelectorAll(".gen").forEach(x=>{if(x.classList.contains("lvpanel"))d.ids.delete(x.dataset.lv);x.remove()});
+      const entries=[];/* {id,label,sub,group,title,chips,body} */
+      if(CATS[key]){
+        const C=CATS[key];
+        Object.values(G.by).filter(e=>e.uses.some(x=>C.types.includes(x.type))).forEach(e=>{
+          const ws=[...e.ws],ty=[...e.types].find(t=>C.types.includes(t));
+          const group=key==="obstacle"?(WORD[ws[0]]||"Weight not set"):key==="item"?(C.grp[ty]||""):"";
+          entries.push({id:slug(e.name),label:e.name,sub:e.uses.map(x=>x.L.id).join(", "),group,
+            title:e.name,chips:[TAGNAME[ty]||ty].concat(ws.map(x=>WORD[x]||x)).concat(e.uses.map(x=>x.L.id)),body:usesTable(e,key)});
+        });
+        if(key==="victim"){entries.length=0;
+          G.all.forEach(({L,items})=>{const vs=Object.keys(items).filter(n=>items[n].type==="survivor");if(!vs.length)return;const tot=victimCount(items);
+            entries.push({id:"lv"+slug(L.lv),label:L.id,sub:tot+" victim"+(tot>1?"s":""),group:"",title:"Victims in "+L.name,chips:[tot+" victim"+(tot>1?"s":""),L.type].filter(Boolean),
+              body:'<p><a href="#level-'+L.lv+'-map">Open '+E(L.name)+' on its map</a></p><div class="tw"><table class="wide lvall"><thead><tr><th scope="col">Victim</th><th scope="col">Condition and situation</th></tr></thead><tbody>'+
+                vs.map(n=>{const k=people(n,items[n],vs.length===1),dd=clean(n,items[n].desc),vague=!dd||dd.toLowerCase()===n.toLowerCase()||/^victims?$/i.test(dd);
+                  return '<tr><th scope="row">'+E(n)+(k>1?' ×'+k:'')+'</th><td>'+(vague?'<span class="tbd">Injury still to be decided</span>':E(dd))+'</td></tr>'}).join("")+'</tbody></table></div>'})});
+        }else entries.sort((a,b)=>(key==="obstacle"?["Light","Medium","Heavy","Fixed","Weight not set"].indexOf(a.group)-["Light","Medium","Heavy","Fixed","Weight not set"].indexOf(b.group):a.group.localeCompare(b.group))||a.label.localeCompare(b.label));
+      }else if(key==="env"){
+        const feat=(items,ts)=>Object.keys(items).filter(n=>ts.includes(items[n].type));
+        G.all.forEach(({L,items})=>{
+          entries.push({id:"lv"+slug(L.lv),label:L.id,sub:L.place||"",group:"",title:L.name,chips:[L.place,L.type].filter(Boolean),
+            body:'<p><a href="#level-'+L.lv+'-map">Open '+E(L.name)+' on its map</a></p><div class="tw"><table class="camp def"><tbody>'+
+              '<tr><th scope="row">Place</th><td>'+(E(L.place)||'<span class="tbd">Not set</span>')+'</td></tr>'+
+              '<tr><th scope="row">Mission type</th><td>'+E(L.type)+'</td></tr>'+
+              '<tr><th scope="row">Spaces and routes</th><td>'+(feat(items,["terrain","area","decor"]).map(E).join(", ")||"")+'</td></tr>'+
+              '<tr><th scope="row">Extraction and markers</th><td>'+(feat(items,["trigger","marker"]).map(E).join(", ")||"")+'</td></tr>'+
+              '<tr><th scope="row">Victims</th><td>'+victimCount(items)+'</td></tr></tbody></table></div>'});
+        });
+      }
+      if(!entries.length)return;
+      /* buttons: one heading, then sub-headings by group where there are groups */
+      let h='<div class="lvg gen">'+E(GEN_HEAD[key])+'</div>',lastG=null;
+      entries.forEach(en=>{
+        if(en.group&&en.group!==lastG){h+='<div class="lvg gen lvg-sub">'+E(en.group)+'</div>';lastG=en.group}
+        /* a thing that already has a hand-made page keeps it: its button opens that page, and the level details are added to it */
+        const own=d.ids.has(en.id)&&!w.querySelector('.lvpanel.gen[data-lv="'+en.id+'"]');
+        if(own){const p=w.querySelector('.lvpanel[data-lv="'+en.id+'"]'),pane=p&&p.querySelector(".lvpane");
+          if(pane){const b=document.createElement("div");b.className="gen-in";b.innerHTML='<h3 class="dsub">In the levels now</h3>'+en.body;pane.querySelectorAll(".gen-in").forEach(x=>x.remove());pane.prepend(b)}}
+        else{const s=document.createElement("section");s.className="lvpanel gen";s.dataset.lv=en.id;s.innerHTML=entryPage(en.title,en.chips,en.body);main.appendChild(s);d.ids.add(en.id)}
+        h+='<button type="button" class="lvb gen" data-lv="'+E(en.id)+'"><b>'+E(en.label)+'</b><span>'+E(en.sub)+'</span></button>';
+      });
+      const t=document.createElement("template");t.innerHTML=h;
+      const first=nav.querySelector('.lvb[data-lv="all"]');
+      if(first)first.after(t.content);else nav.prepend(t.content);
+      nav.querySelectorAll(".lvb.gen").forEach(b=>{b.onclick=()=>dirGo(v,b.dataset.lv)});
+      /* names in the overview table open their entry */
+      w.querySelectorAll('.lvpanel[data-lv="all"] .mref tbody th[scope="row"]').forEach(th=>{if(th.querySelector("a"))return;const id=slug(th.textContent);if(d.ids.has(id))th.innerHTML='<a href="#'+d.prefix+'-'+id+'">'+E(th.textContent)+'</a>'});
+      /* keep the open entry, or open the one in the address once it exists */
+      const m=/^#([a-z]+)-([a-z0-9]+)/.exec(location.hash||"");
+      if(m&&m[1]===d.prefix&&d.ids.has(m[2])){if(typeof view!=="undefined"&&view!==v&&typeof go==="function")go(v,null,true);pickEntry(v,m[2])}
+      else if(!d.ids.has(d.cur))pickEntry(v,"all");
+      else pickEntry(v,d.cur,d.tab);
+    });
+  }
+  const TAGNAME={hazard:"Hazard",tool:"Tool",door:"Door",npc:"NPC",obstacle:"Obstacle",survivor:"Victim"};
   run();
   let t=0;document.addEventListener("mv:ready",()=>{clearTimeout(t);t=setTimeout(run,150)});
 })();
