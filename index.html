@@ -667,6 +667,10 @@ details.closing>summary .fp-open{background:none;color:inherit}
   .lvb{width:auto;border-color:var(--ink)}
   .lvpair{display:flex;gap:6px}
   .lvpair .lvb{border-style:solid;border-color:var(--ink)}
+  /* Levels stay a vertical list with full names on phones too */
+  .lvwrap[data-prefix="level"] .lvdir{flex-direction:column;overflow-x:visible}
+  .lvwrap[data-prefix="level"] .lvb{width:100%}
+  .lvwrap[data-prefix="level"] .lvb>span:not(.lvx){display:block;white-space:normal}
 }
 .zoomer{position:fixed;inset:0;z-index:60;display:none;overflow:auto;background:rgba(20,20,20,.94);padding:44px 20px 20px;cursor:zoom-out}
 .zoomer.on{display:block}
@@ -1576,7 +1580,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
 <body>
 <div class="shell">
   <nav class="lib" aria-label="Mechanics library">
-    <div class="brand"><b>Rush Rescue</b><span>Mechanics library</span><small class="siteupd" title="When this page was last updated">Updated 23 Dec, 10:51 AM SGT</small></div>
+    <div class="brand"><b>Rush Rescue</b><span>Mechanics library</span><small class="siteupd" title="When this page was last updated">Updated 23 Dec, 10:54 AM SGT</small></div>
     <div class="libsearch" role="search">
       <input type="search" id="libQ" placeholder="Search" aria-label="Search the library: pages and what is in them" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd>
       <div class="libres" id="libRes" hidden></div>
