@@ -678,6 +678,8 @@ details.closing>summary .fp-open{background:none;color:inherit}
 .mref-lv a{font-weight:700}
 .mref table small{font-weight:400;color:var(--muted)}
 .lvdir .lvg.lvg-sub{font-size:10.5px;opacity:.8;padding-left:10px}
+/* on phones the sidebar is a sideways strip: the level groups stay as small labels inside it */
+@media (max-width:900px){.lvdir .lvg.gen{display:flex;align-items:center;flex:none;white-space:nowrap;font-size:10.5px;padding:0 4px 0 8px;margin:0;border-left:2px solid var(--line)}}
 /* parts of the game hidden while the lo-fi stops at M5 (23 Dec 2026) */
 .navb[hidden],#tabApoc[hidden],.tw th[hidden],.tw td[hidden],.lofi-later{display:none!important}
 .zoomer{position:fixed;inset:0;z-index:60;display:none;overflow:auto;background:rgba(20,20,20,.94);padding:44px 20px 20px;cursor:zoom-out}
@@ -1588,7 +1590,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
 <body>
 <div class="shell">
   <nav class="lib" aria-label="Mechanics library">
-    <div class="brand"><b>Rush Rescue</b><span>Mechanics library</span><small class="siteupd" title="When this page was last updated">Updated 23 Dec, 11:29 AM SGT</small></div>
+    <div class="brand"><b>Rush Rescue</b><span>Mechanics library</span><small class="siteupd" title="When this page was last updated">Updated 23 Dec, 11:34 AM SGT</small></div>
     <div class="libsearch" role="search">
       <input type="search" id="libQ" placeholder="Search" aria-label="Search the library: pages and what is in them" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd>
       <div class="libres" id="libRes" hidden></div>
@@ -4682,9 +4684,12 @@ window.addEventListener("hashchange",fromHash);
   const heads=[...document.querySelectorAll(".navg")];
   /* every entry of every page's own list, with where it lives */
   const deep=[];
-  document.querySelectorAll(".lvwrap[data-prefix]").forEach(w=>{const pre=w.dataset.prefix,sec=w.closest(".docsec"),doc=sec&&sec.dataset.doc,page=doc&&VIEWS[doc]?VIEWS[doc].t:"";
-    w.querySelectorAll(".lvdir .lvb[data-lv]").forEach(b=>{if(b.dataset.lv==="all")return;const lab=(b.querySelector("b")||b).textContent.trim();
-      deep.push({lab,t:norm(lab),page,hash:"#"+pre+"-"+b.dataset.lv})})});
+  /* rebuilt when the catalogs add the entries read from the levels */
+  function buildDeep(){deep.length=0;const seen=new Set();
+    document.querySelectorAll(".lvwrap[data-prefix]").forEach(w=>{const pre=w.dataset.prefix,sec=w.closest(".docsec"),doc=sec&&sec.dataset.doc,page=doc&&VIEWS[doc]?VIEWS[doc].t:"";
+      w.querySelectorAll(".lvdir .lvb[data-lv]").forEach(b=>{if(b.dataset.lv==="all")return;const lab=(b.querySelector("b")||b).textContent.trim(),hash="#"+pre+"-"+b.dataset.lv;
+        if(seen.has(hash))return;seen.add(hash);deep.push({lab,t:norm(lab),page,hash})})})}
+  buildDeep();document.addEventListener("catalogs:built",buildDeep);
   let folds=null;   /* which groups were folded before the search, put back when it is cleared */
   const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
   const mark=(lab,w)=>{const i=norm(lab).indexOf(w);return i<0||lab.length!==norm(lab).length?esc(lab):esc(lab.slice(0,i))+"<mark>"+esc(lab.slice(i,i+w.length))+"</mark>"+esc(lab.slice(i+w.length))};
@@ -8009,13 +8014,16 @@ window.protoHud=function(rootId,cfg){
   /* everything outlined on a level's map: name -> {type, weight, desc, count} */
   function mapItems(p){
     const out={},mv=p&&p.querySelector(".mv");if(!mv)return out;
+    const img=mv.querySelector(".mv-inner img, img"),IW=img?+img.getAttribute("width")||1:1,IH=img?+img.getAttribute("height")||1:1;
+    /* a figure is a roughly square outline; the wide flat boxes are the map's text labels for the same thing */
+    const isFig=s=>{const w=parseFloat(s.style.width)*IW,h=parseFloat(s.style.height)*IH;return !(w&&h)||w/h<=1.8};
     mv.querySelectorAll(".mv-spot").forEach(s=>{
       const n=s.dataset.n;if(!n)return;
-      if(out[n]){out[n].count++;return}
+      if(out[n]){out[n].count++;if(isFig(s))out[n].figs++;return}
       const t=document.createElement("template");t.innerHTML=s.dataset.d||"";
       const tag=t.content.querySelector(".mv-tag[class*='t-']"),wt=t.content.querySelector(".mv-tag[class*='w-']"),ps=t.content.querySelector("p");
       const ty=tag?(tag.className.match(/t-(\w+)/)||[])[1]:"",w=wt?(wt.className.match(/w-(\w+)/)||[])[1]:"";
-      out[n]={type:ty||"",w:w||"",desc:ps?ps.textContent.trim():"",count:1};
+      out[n]={type:ty||"",w:w||"",desc:ps?ps.textContent.trim():"",count:1,figs:isFig(s)?1:0};
     });
     return out;
   }
@@ -8028,7 +8036,7 @@ window.protoHud=function(rootId,cfg){
     return /[a-z]{3}s$/.test(k)&&!/ss$/.test(k)?k.slice(0,-1):k};
   /* how many victims a survivor outline stands for: a numbered or described victim is one person, and a plural label
      (or the only survivor label on a map) is one person per outline */
-  const people=(n,it,solo)=>/victims|survivors/i.test(n)||solo?it.count:1;
+  const people=(n,it,solo)=>/victims|survivors/i.test(n)||solo?(it.figs||it.count):1;
   const victimCount=items=>{const v=Object.keys(items).filter(n=>items[n].type==="survivor");return v.reduce((a,n)=>a+people(n,items[n],v.length===1),0)};
   /* strip "Victim 1:" style prefixes the Figma labels repeat */
   const clean=(n,d)=>{let t=d||"";if(t.toLowerCase().startsWith(n.toLowerCase()))t=t.slice(n.length).replace(/^[\s:·–-]+/,"");return t};
@@ -8126,6 +8134,7 @@ window.protoHud=function(rootId,cfg){
     });
     missionTypes(G,LV);environments(G,LV);levelLinks(G);
     try{dirEntries(G,LV)}catch(e){console.error("Catalog sidebar entries could not be built",e)}
+    document.dispatchEvent(new CustomEvent("catalogs:built"));
   }
   /* ---- every entry gets its own button in the catalog's sidebar and its own page ---- */
   const slug=s=>s.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g,"");
@@ -8175,19 +8184,24 @@ window.protoHud=function(rootId,cfg){
       }
       if(!entries.length)return;
       /* buttons: one heading, then sub-headings by group where there are groups */
-      let h='<div class="lvg gen">'+E(GEN_HEAD[key])+'</div>',lastG=null;
+      let h='',lastG=null,made=0;
       entries.forEach(en=>{
-        if(en.group&&en.group!==lastG){h+='<div class="lvg gen lvg-sub">'+E(en.group)+'</div>';lastG=en.group}
-        /* a thing that already has a hand-made page keeps it: its button opens that page, and the level details are added to it */
+        /* a thing that already has a hand-made page keeps it and its own button (now showing its levels); the level details are added to that page */
         const own=d.ids.has(en.id)&&!w.querySelector('.lvpanel.gen[data-lv="'+en.id+'"]');
         if(own){const p=w.querySelector('.lvpanel[data-lv="'+en.id+'"]'),pane=p&&p.querySelector(".lvpane");
-          if(pane){const b=document.createElement("div");b.className="gen-in";b.innerHTML='<h3 class="dsub">In the levels now</h3>'+en.body;pane.querySelectorAll(".gen-in").forEach(x=>x.remove());pane.prepend(b)}}
-        else{const s=document.createElement("section");s.className="lvpanel gen";s.dataset.lv=en.id;s.innerHTML=entryPage(en.title,en.chips,en.body);main.appendChild(s);d.ids.add(en.id)}
-        h+='<button type="button" class="lvb gen" data-lv="'+E(en.id)+'"><b>'+E(en.label)+'</b><span>'+E(en.sub)+'</span></button>';
+          if(pane){const b=document.createElement("div");b.className="gen-in";b.innerHTML='<h3 class="dsub">In the levels now</h3>'+en.body;pane.querySelectorAll(".gen-in").forEach(x=>x.remove());pane.prepend(b)}
+          const ob=nav.querySelector('.lvb[data-lv="'+en.id+'"]:not(.gen)'),os=ob&&ob.querySelector("span:not(.lvx)");
+          if(os&&en.sub){if(!os.dataset.was)os.dataset.was=os.textContent;os.textContent=en.sub}
+          return}
+        const s=document.createElement("section");s.className="lvpanel gen";s.dataset.lv=en.id;s.innerHTML=entryPage(en.title,en.chips,en.body);main.appendChild(s);d.ids.add(en.id);
+        if(en.group&&en.group!==lastG){h+='<div class="lvg gen lvg-sub">'+E(en.group)+'</div>';lastG=en.group}
+        h+='<button type="button" class="lvb gen" data-lv="'+E(en.id)+'"><b>'+E(en.label)+'</b><span>'+E(en.sub)+'</span></button>';made++;
       });
-      const t=document.createElement("template");t.innerHTML=h;
-      const first=nav.querySelector('.lvb[data-lv="all"]');
-      if(first)first.after(t.content);else nav.prepend(t.content);
+      if(made){
+        const t=document.createElement("template");t.innerHTML='<div class="lvg gen">'+E(GEN_HEAD[key])+'</div>'+h;
+        const first=nav.querySelector('.lvb[data-lv="all"]');
+        if(first)first.after(t.content);else nav.prepend(t.content);
+      }
       nav.querySelectorAll(".lvb.gen").forEach(b=>{b.onclick=()=>dirGo(v,b.dataset.lv)});
       /* names in the overview table open their entry */
       w.querySelectorAll('.lvpanel[data-lv="all"] .mref tbody th[scope="row"]').forEach(th=>{if(th.querySelector("a"))return;const id=slug(th.textContent);if(d.ids.has(id))th.innerHTML='<a href="#'+d.prefix+'-'+id+'">'+E(th.textContent)+'</a>'});
