@@ -8023,7 +8023,8 @@ window.protoHud=function(rootId,cfg){
   const lvFull=L=>'<a href="#level-'+L.lv+'-map">'+E(L.name)+'</a>';
   /* one entry per thing and kind: "Crowd" and "Crowd NPCs", "Sofa" and "Sofas" merge; a hazard fridge and an obstacle fridge stay apart */
   const KIND={tool:"item",door:"item"};
-  const normName=n=>n.toLowerCase().replace(/[’']/g,"").replace(/\s+npcs?$/,"").replace(/\s+/g," ").trim().replace(/(?<=[a-z]{3})(?<!s)s$/,"");
+  const normName=n=>{const k=n.toLowerCase().replace(/[’']/g,"").replace(/\s+npcs?$/,"").replace(/\s+/g," ").trim();
+    return /[a-z]{3}s$/.test(k)&&!/ss$/.test(k)?k.slice(0,-1):k};
   /* how many victims a survivor outline stands for: a numbered or described victim is one person, and a plural label
      (or the only survivor label on a map) is one person per outline */
   const people=(n,it,solo)=>/victims|survivors/i.test(n)||solo?it.count:1;
