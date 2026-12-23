@@ -1582,7 +1582,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
 <body>
 <div class="shell">
   <nav class="lib" aria-label="Mechanics library">
-    <div class="brand"><b>Rush Rescue</b><span>Mechanics library</span><small class="siteupd" title="When this page was last updated">Updated 23 Dec, 11:00 AM SGT</small></div>
+    <div class="brand"><b>Rush Rescue</b><span>Mechanics library</span><small class="siteupd" title="When this page was last updated">Updated 23 Dec, 11:06 AM SGT</small></div>
     <div class="libsearch" role="search">
       <input type="search" id="libQ" placeholder="Search" aria-label="Search the library: pages and what is in them" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd>
       <div class="libres" id="libRes" hidden></div>
@@ -1850,17 +1850,17 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
         </section>
 
         <section class="docsec" data-doc="campaign">
-          <p class="lead">The campaign is played on a map of a solarpunk Singapore. Each node is a stage, and the first playthrough is a path of 14 stages, split into four runs by checkpoints.</p>
+          <p class="lead">The campaign is played on a map of a solarpunk Singapore. Each node is a stage, and for now the playthrough is a path of 5 stages, M1 to M5, split into two runs by Checkpoint 1.</p>
           <div class="callout"><h3>For now the lo-fi stops at M5</h3><ul><li>Only stages 1 to 5 are on the lo-fi map: M1, M2, M3 (Checkpoint 1), M4A with its fork M4B, and M5.</li><li>Clearing M5 shows “To be continued”. Stages 6 to 14 and the side quests are hidden until their missions are ready.</li></ul></div>
 
           <h2>Runs and checkpoints</h2>
           <div class="tw"><table>
             <thead><tr><th class="num">Run</th><th>Stages</th><th>Ends at</th></tr></thead>
             <tbody>
-              <tr><td class="num">1</td><td>1 to 3</td><td>Checkpoint 1</td></tr>
-              <tr><td class="num">2</td><td>4 to 6</td><td>Checkpoint 2</td></tr>
-              <tr><td class="num">3</td><td>7 to 10</td><td>Checkpoint 3</td></tr>
-              <tr><td class="num">4</td><td>11 to 14</td><td>End of campaign</td></tr>
+              <tr><td class="num">1</td><td>1 to 3 (M1, M2, M3)</td><td>Checkpoint 1</td></tr>
+              <tr><td class="num">2</td><td>4 to 5 (M4A or M4B, then M5)</td><td>To be continued</td></tr>
+              <tr class="lofi-later"><td class="num">3</td><td>7 to 10</td><td>Checkpoint 3</td></tr>
+              <tr class="lofi-later"><td class="num">4</td><td>11 to 14</td><td>End of campaign</td></tr>
             </tbody>
           </table></div>
           <ul>
@@ -1872,8 +1872,8 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
 
           <h2>Forks <span class="r">Mission sheet 27 Nov</span></h2>
           <ul>
-            <li>The path forks at stages 4, 8, 11 and 13, as in the mission sheet. The map offers a second route as a grey path, marked 4B, 8B, 11B and 13B. <span class="r">changed 27 Nov</span></li>
-            <li>The player chooses the main stage or its fork. Clearing either one moves them on, so a playthrough is still 14 stages long.</li>
+            <li>The path forks at stage 4, as in the mission sheet: M4A is the main stage, and M4B is the second route, a grey path marked 4B. <span class="r">changed 23 Dec</span></li>
+            <li>The player chooses the main stage or its fork. Clearing either one moves them on to M5, so a playthrough is still 5 stages long.</li>
             <li>Every fork stage is a different stage from the one it replaces, with its own mission, location and hazards.</li>
             <li>The same rules apply to a fork: failing it sends the player back to the last checkpoint, and its stars count for that stage.</li>
           </ul>
@@ -1881,7 +1881,7 @@ html,body{font-family:var(--fb);font-size:14px;line-height:1.4}
           <h2>Stars and rewards</h2>
           <ul>
             <li>Each stage is rated 0 to 3 stars. Stars decide rewards, not whether the stage is passed.</li>
-            <li>Every star is worth 1 bobble. A replay only pays for stars beyond the player's best on that stage, so the campaign pays up to 42 bobbles. Bobbles are spent on the skill tree only. <span class="r">changed 25 Nov</span></li>
+            <li>Every star is worth 1 bobble. A replay only pays for stars beyond the player's best on that stage, so M1 to M5 pay up to 15 bobbles. Bobbles are spent on the skill tree only. <span class="r">changed 25 Nov</span></li>
             <li>Pine nuts are earned from completing a stage, from each survivor rescued and from each hazard solved. Replaying a stage pays pine nuts again, and what replays pay should be tracked. <span class="r">changed 25 Nov</span></li>
           </ul>
 
@@ -3973,7 +3973,9 @@ const stars=n=>"★".repeat(n);
 /* what one completed stage pays. Missions are not played here, so the survivors rescued and the hazard are picked at random */
 function payout(){const sv=2+rnd(3),hz=rnd(2),p=PAY.stage+sv*PAY.surv+hz*PAY.haz;return{p,t:"+"+p+" pine nuts ("+PAY.stage+" stage, "+sv+" survivors × "+PAY.surv+(hz?", hazard solved "+PAY.haz:", hazard not solved")+")"}}
 function log(t){const d=document.createElement("div");d.textContent=t;$("log").prepend(d)}
+let passT=0;
 function fullReset(){
+  clearTimeout(passT);
   BOONS.forEach(b=>setShape(b,b.base));Object.keys(byId).forEach(k=>{if(byId[k].temp)delete byId[k]});
   G={sandbox:false,bob:0,owned:new Set(),placed:{},asked:new Set(),prof:{n:0,P:0,A:0,R:0,T:0,S:0,soc:[0,0],brv:[0,0],cmp:[0,0]},camp:{via:{},cur:1,cp:0,best:Array(15).fill(0),pine:0,temps:[],seen:{},replayPine:0,done:false,side:Array(SIDE.length).fill(false),runBob:0,runPine:0},apoc:null};
   mode="camp";justUnlocked=false;sel=null;flowPrep=null;autoSand=false;if(typeof roomClose==="function")roomClose();$("log").innerHTML="";$("over").style.display="none";$("popwrap").innerHTML="";closePrep();
@@ -4004,7 +4006,18 @@ function openPop(x,y,html,el){
   p.style.top="calc("+Math.min(Math.max(y,26),70)+"% - 120px)";
   p.innerHTML=html;
   p.addEventListener("mouseenter",()=>clearTimeout(hideT));p.addEventListener("mouseleave",schedHide);
-  $("popwrap").innerHTML="";$("popwrap").appendChild(p);return p;
+  $("popwrap").innerHTML="";$("popwrap").appendChild(p);
+  /* keep the popup inside the map, so it is not cut off on a phone */
+  const box=$("map"),bw=box.clientWidth,bh=box.clientHeight;
+  if(bw){
+    if(bw<272){p.style.width=(bw-8)+"px"}
+    const pw=p.offsetWidth,ph=p.offsetHeight,nx=x/100*bw,ny=y/100*bh;
+    let l=x<58?nx+26:nx-pw-26;l=Math.max(4,Math.min(l,bw-pw-4));
+    let t=Math.min(Math.max(ny,26),bh*.7)-120;t=Math.max(4,Math.min(t,bh-ph-4));
+    p.style.left=l+"px";p.style.top=t+"px";
+    if(ph>bh-8){p.style.top="4px";p.style.maxHeight=(bh-8)+"px";p.style.overflowY="auto"}
+  }
+  return p;
 }
 function hoverable(el,fn){el.addEventListener("mouseenter",fn);el.addEventListener("click",fn);el.addEventListener("focus",fn);el.addEventListener("mouseleave",schedHide)}
 function tempHtml(c){
@@ -4057,7 +4070,8 @@ function renderCamp(){
       box.appendChild(f);
     }
     const ci=CPS.indexOf(s);
-    if(ci>=0||s===LAST){const f=document.createElement("div");f.className="flag"+(c.cur>s?"":" off");f.style.left=p[0]+"%";f.style.top=p[1]+"%";f.textContent=s===LAST?"TO BE CONTINUED":"CP"+(ci+1)+" · SHOP";box.appendChild(f)}
+    /* the end flag only shows once M5 is cleared */
+    if(ci>=0||(s===LAST&&c.cur>LAST)){const f=document.createElement("div");f.className="flag"+(c.cur>s?"":" off");f.style.left=p[0]+"%";f.style.top=p[1]+"%";f.textContent=s===LAST?"TO BE CONTINUED":"CP"+(ci+1)+" · SHOP";box.appendChild(f)}
   });
   /* side quests stay hidden while the lo-fi stops at M5 */
   if(c.done&&LAST>=14){
@@ -4090,9 +4104,11 @@ function pass(s,n,alt){
   log("Stage "+s+(alt?"B (fork)":"")+" · "+misOf(s,alt)+" "+stars(n)+": "+(ns?"+"+ns+" bobble"+(ns>1?"s":""):"no new stars")+", "+po.t+(again?" · replay, tracked":""));
   tickTemps(c);render();
   if(ns)bump("pBob","+"+ns);bump("pPine","+"+pine);
-  if(CPS.includes(s))setTimeout(()=>checkpoint(s),450);
-  else if(s===LAST&&LAST<14)setTimeout(toBeContinued,450);
-  else if(s===14)setTimeout(complete,450);
+  /* the card after a stage waits 450 ms; Reset or the slider cancels it (passT) */
+  clearTimeout(passT);
+  if(CPS.includes(s))passT=setTimeout(()=>checkpoint(s),450);
+  else if(s===LAST&&LAST<14)passT=setTimeout(toBeContinued,450);
+  else if(s===14)passT=setTimeout(complete,450);
 }
 /* the end of the lo-fi while it stops at M5 */
 function toBeContinued(){
@@ -4299,7 +4315,7 @@ function closePrep(){$("prep").classList.remove("open","hq","pin");prep=null}
 $("sandBtn").onclick=()=>{autoSand=false;setSandbox(!G.sandbox)};
 $("demoBtn").onclick=()=>{const c=ctx();G.bob+=5;c.pine+=500;log("Demo currency: +500 pine nuts, +5 bobbles.");renderHud();renderPrep();bump("sBob","+5");bump("sPine","+500")};
 $("prepCont").onclick=()=>{const f=prep&&prep.onCont;closePrep();if(f)f()};
-function kitStage(){return mode==="apoc"?14:Math.min(G.camp.cur,14)}
+function kitStage(){return mode==="apoc"?14:Math.min(G.camp.cur,LAST)}
 const stageText=(v,fin)=>"Stage "+v+(fin?" (finished)":"")+" · "+OPEN_BY_STAGE[v-1]+" of 20 cells open";
 let holding=null;
 function syncSliders(){
@@ -4315,7 +4331,7 @@ function syncSliders(){
 window.addEventListener("pointerup",()=>{if(holding){holding=null;syncSliders()}});
 window.addEventListener("pointercancel",()=>{holding=null});
 function setStage(v){
-  const c=G.camp;c.runBob=0;c.runPine=0;flowPrep=null;if(typeof roomClose==="function")roomClose();
+  const c=G.camp;clearTimeout(passT);c.runBob=0;c.runPine=0;flowPrep=null;if(typeof roomClose==="function")roomClose();
   /* the slider simulates linear progress: 14 = campaign finished, so the branches show; anything lower hides them again */
   v=Math.min(v,LAST);
   if(v>=14){c.cur=15;c.cp=10;if(!c.done){c.done=true;justUnlocked=true;log("Slider at 14: campaign finished. Side quests and Apocalypse Mode shown.")}}
